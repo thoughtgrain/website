@@ -117,6 +117,9 @@
       </header>
 
       <div class="note-reader__body prose">
+        
+        </figure>
+        {{/if}}
         <p class="note-reader__lede">Add as many MDX files as you like to <code>src/content/notes/</code>. They render in file order — keep the numeric <code>01-</code>, <code>02-</code> prefix and the most recent at the bottom (or invert the convention; build.js sorts by filename).</p>
         
         <hr class="note-reader__rule">
@@ -127,6 +130,11 @@
 
       <nav class="note-reader__nav" aria-label="Between notes">
         <div>
+          
+          <a href="../../notes/a-photo-note/" class="note-reader__nav-link">
+            <span class="kicker">&larr; Earlier</span>
+            <span>An image note</span>
+          </a>
           
         </div>
         <div class="note-reader__nav-right">
@@ -147,6 +155,13 @@
             <a href="../../notes/your-first-note/">
               <span class="t-small t-caps note-reader__related-date">Jan 01</span>
               <span>Your first note</span>
+            </a>
+          </li>
+          
+          <li>
+            <a href="../../notes/a-photo-note/">
+              <span class="t-small t-caps note-reader__related-date">Jan 03</span>
+              <span>An image note</span>
             </a>
           </li>
           
