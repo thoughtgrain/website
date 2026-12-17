@@ -1,0 +1,182 @@
+/* smith.css: the Smith product page (/projects/smith/, layout: smith).
+
+   Full-width sections instead of the reader column, the site's own paper,
+   ink and type, and Smith's green as the one accent, so the page and the app
+   in its screenshots read as the same thing. Contrast notes are against the
+   site's --bg in each theme. */
+
+.smith {
+  /* Light: 48% green on paper is about 6:1, and white on it about 6:1. */
+  --sm-green: oklch(48% 0.110 160);
+  --sm-green-hover: oklch(42% 0.105 160);
+  --sm-on-green: #ffffff;
+  --sm-shadow: 0 1px 2px oklch(20% 0.01 60 / 0.06), 0 18px 48px oklch(20% 0.01 60 / 0.12);
+  padding-bottom: 32px;
+}
+[data-theme="dark"] .smith {
+  /* Dark: a light green for text and buttons, with dark text on the button. */
+  --sm-green: oklch(80% 0.120 160);
+  --sm-green-hover: oklch(86% 0.110 160);
+  --sm-on-green: var(--ink-900);
+  --sm-shadow: 0 1px 2px oklch(0% 0 0 / 0.4), 0 18px 48px oklch(0% 0 0 / 0.45);
+}
+
+/* ---- Frames ---- */
+.sm-wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; }
+.sm-wrap--wide { max-width: 1240px; }
+.sm-wrap--narrow { max-width: 780px; }
+@media (max-width: 480px) { .sm-wrap { padding: 0 16px; } }
+
+.sm-back { padding-top: 32px; }
+
+.sm-kicker {
+  margin: 0 0 12px;
+  font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.02em;
+  color: var(--sm-green);
+}
+
+/* ---- Buttons: real links, 44px tall, a visible focus ring ---- */
+.sm-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.sm-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 20px; border-radius: 999px;
+  font-family: var(--font-body); font-size: 16px; font-weight: 600;
+  text-decoration: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.sm-btn--primary { background: var(--sm-green); color: var(--sm-on-green); }
+.sm-btn--primary:hover { background: var(--sm-green-hover); color: var(--sm-on-green); text-decoration: none; }
+.sm-btn--quiet { color: var(--fg); box-shadow: inset 0 0 0 1px var(--border-strong); }
+.sm-btn--quiet:hover { box-shadow: inset 0 0 0 1px var(--fg-muted); color: var(--fg); text-decoration: none; }
+.sm-btn:focus-visible { outline: 2px solid var(--sm-green); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .sm-btn { transition: none; } }
+
+/* ---- Screenshots ---- */
+.sm-img {
+  display: block; width: 100%; height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--sm-shadow);
+  background: var(--bg-raised);
+}
+.sm-caption {
+  margin-top: 12px;
+  font-family: var(--font-body); font-size: 14px; line-height: 1.5;
+  color: var(--fg-muted);
+}
+.sm-caption strong { color: var(--fg); font-weight: 600; }
+
+/* ---- Hero ---- */
+.sm-hero { padding: 48px 0 0; }
+.sm-hero__text { max-width: 880px; }
+.sm-hero__title {
+  margin: 0;
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(40px, 6.2vw, 76px); line-height: 1.02; letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--fg);
+}
+.sm-hero__lead {
+  margin: 24px 0 0; max-width: 640px;
+  font-family: var(--font-body); font-size: clamp(18px, 2vw, 21px); line-height: 1.5;
+  color: var(--fg-muted);
+  text-wrap: pretty;
+}
+.sm-note { margin: 16px 0 0; font-size: 14px; color: var(--fg-muted); }
+.sm-hero__img { margin-top: 56px; }
+
+/* ---- Facts row ---- */
+.sm-facts {
+  list-style: none; margin: 96px auto 64px; padding-bottom: 0; padding-top: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 32px;
+}
+.sm-fact { display: flex; flex-direction: column; gap: 6px; padding-top: 16px; border-top: 2px solid var(--fg); }
+.sm-fact__title { font-family: var(--font-display); font-size: 22px; line-height: 1.2; color: var(--fg); }
+.sm-fact__text { font-size: 15px; line-height: 1.5; color: var(--fg-muted); }
+
+/* ---- Features ----
+   One idea per band. Bands alternate between the page and the sunken paper so
+   each feature reads as its own block, with a lot of room above and below. */
+.sm-feature { padding: 160px 0; scroll-margin-top: 24px; }
+.sm-feature:nth-of-type(even) { background: var(--bg-sunken); }
+.sm-feature__head { max-width: 780px; }
+.sm-feature__title {
+  margin: 0;
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(32px, 4.2vw, 52px); line-height: 1.06; letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.sm-feature__lead { margin: 20px 0 0; max-width: 620px; font-size: 19px; line-height: 1.55; color: var(--fg-muted); text-wrap: pretty; }
+.sm-figure { margin: 64px auto 0; }
+@media (max-width: 860px) {
+  .sm-feature { padding: 104px 0; }
+  .sm-figure { margin-top: 40px; }
+}
+
+/* ---- Close-ups: at most two, under the section's screen ---- */
+.sm-details {
+  margin-top: 56px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 48px 32px;
+  align-items: start;
+}
+.sm-detail { margin: 0; }
+.sm-detail--span { grid-column: 1 / -1; }
+
+/* ---- The smaller things ---- */
+.sm-more { padding: 160px 0 0; }
+.sm-section-title {
+  margin: 0 0 32px;
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(28px, 3.2vw, 38px); line-height: 1.1;
+}
+.sm-more__grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 0 40px;
+}
+.sm-more__item { display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 1px solid var(--border); }
+.sm-more__name { font-weight: 600; }
+.sm-more__text { font-size: 15px; line-height: 1.5; color: var(--fg-muted); }
+
+/* ---- First-person note ---- */
+.sm-note-block { margin-top: 160px; padding-top: 32px; border-top: 1px solid var(--border); }
+.sm-note-block__body { font-family: var(--font-display); font-size: 21px; line-height: 1.55; }
+.sm-note-block__body p { margin: 0 0 16px; }
+
+/* ---- Questions ---- */
+.sm-faq { padding: 160px 0 0; }
+.sm-q { border-top: 1px solid var(--border); }
+.sm-q:last-child { border-bottom: 1px solid var(--border); }
+.sm-q__summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 44px; padding: 16px 0;
+  font-size: 18px; font-weight: 600;
+}
+.sm-q__summary::-webkit-details-marker { display: none; }
+.sm-q__summary::after {
+  content: ''; flex: none; width: 10px; height: 10px;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-3px); transition: transform 120ms ease;
+}
+.sm-q[open] > .sm-q__summary::after { transform: rotate(-135deg) translateY(-3px); }
+.sm-q__summary:focus-visible { outline: 2px solid var(--sm-green); outline-offset: 2px; }
+.sm-q__answer { padding: 0 0 20px; color: var(--fg-muted); }
+.sm-q__answer p { margin: 0 0 12px; }
+@media (prefers-reduced-motion: reduce) { .sm-q__summary::after { transition: none; } }
+
+/* ---- Closing action ---- */
+.sm-cta { padding: 160px 0 48px; }
+.sm-cta__inner {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 64px; align-items: start;
+  padding-top: 48px; padding-bottom: 48px;
+  border-top: 2px solid var(--fg);
+}
+@media (max-width: 860px) { .sm-cta__inner { grid-template-columns: minmax(0, 1fr); } }
+.sm-cta__title {
+  margin: 0;
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(32px, 4vw, 48px); line-height: 1.05;
+}
+.sm-cta__lead { margin: 16px 0 28px; font-size: 18px; line-height: 1.55; color: var(--fg-muted); }
+.sm-cta__steps pre { margin: 0 0 12px; overflow-x: auto; }
+.sm-cta__steps p { margin: 0 0 12px; color: var(--fg-muted); }

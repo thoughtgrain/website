@@ -1,0 +1,313 @@
+---
+slug: smith
+title: "Smith"
+summary: "A calm place to work with AI on your own Mac: local models, your own files, and your tasks, writing and drawings in one app."
+kind: "Project"
+category: "Code"
+layout: "smith"
+plate: "terra"
+glyph: "S"
+label: "Desktop app"
+status: "In progress"
+year: "2026"
+tag1: "Agents"
+tag2: "Local AI"
+tag3: "macOS"
+repo: "https://github.com/thoughtgrain/smith"
+---
+
+<SmithHero
+  kicker="Smith for Mac"
+  title="A calm place to work with AI, on your own Mac."
+  lead="Smith runs models on your Mac, works with your own files and folders, and keeps your tasks, writing and drawings in one app. Nothing goes online unless you switch it on."
+  primaryLabel="Get Smith on GitHub"
+  primaryHref="https://github.com/thoughtgrain/smith"
+  secondaryLabel="See what it does"
+  secondaryHref="#home"
+  note="Free and open source. Built for Apple silicon Macs."
+  shot="smith/hero"
+  alt="Smith's Home screen: a dark mountain photo fills the window, with a small Help me learn tag, the heading What should we work on?, a chat box, start buttons for two of today's tasks, a new drawing and a new page, and three pills for things that need you, tasks due and where you left off. The sidebar lists chats, tasks, pages, writing and more."
+/>
+
+<SmithFacts>
+  <SmithFact title="Runs on your Mac" text="The default model is a local one. No account, no key, no sign-up." />
+  <SmithFact title="Off until you say so" text="Every setting that could send something off your Mac starts switched off." />
+  <SmithFact title="Built for everyone" text="Every screen meets WCAG 2.2 AA, in light and dark, and every drag has a keyboard path." />
+  <SmithFact title="Open source" text="Apache 2.0. Read the code, change it, build it yourself." />
+</SmithFacts>
+
+<SmithFeature
+  id="home"
+  kicker="Home"
+  title="Start the day with one question."
+  lead="Home opens on a picture you chose and asks what you want to work on. Today's tasks and what you usually make wait just under the box."
+  shot="smith/home-tasks-due"
+  alt="Home with the 4 tasks due pill opened, listing tasks with overdue dates in red, a high priority flag, and links to the chats each task came from."
+  caption="Open a pill to see what's due, with a link straight to the chat each task came from."
+>
+<SmithDetails>
+  <SmithDetail
+    shot="smith/home-learn"
+    alt="A Help me learn card over the Home picture. It reads: Last week Smith learned 1 thing. Ask before renaming more than one file, for all chats. You answered 1 and skipped 0."
+    title="It learns from what went wrong."
+    text="Once a day Smith asks about one moment, and keeps the lesson only if you answer."
+  />
+  <SmithDetail
+    shot="smith/set-home"
+    alt="Settings, Home: three switches, all on: Open Home when Smith starts, Ask me one question a day, and Take the accent colour from the picture, each with a one-line explanation."
+    title="Every part has a switch."
+    text="Each one says in a sentence what it does."
+  />
+</SmithDetails>
+</SmithFeature>
+
+<SmithFeature
+  id="chats"
+  kicker="Chats"
+  title="Ask once. The work lands where it belongs."
+  lead="One request can make a drawing, a page and a draft. Each opens in its own place in Smith, with a link back to the chat."
+  shot="smith/chat"
+  alt="A chat called Plan the trail app launch. The request asks to sketch the onboarding, compare three tents on a page and write up ridge notes. The reply says 3 steps completed, followed by three cards: Trail app onboarding, a drawing, Open in Draw; Tent comparison, a page, Open in Pages; Field notes from the ridge, a draft, Open in Writing."
+/>
+
+<SmithFeature
+  id="tasks"
+  kicker="Tasks"
+  title="See what matters, and when."
+  lead="Every open task on one map. Across is when: today, this week, later. Down is how much it matters. The top-left corner is Do now; the bottom-right is Maybe let go."
+  shot="smith/tasks-map"
+  alt="The Tasks map: a New task bar across the top, project chips, a grid with Today, This week and Later across and Matters more and Matters less down, each of the six places named (Do now, Give it a time, Keep in view, Fit in today, Fit in somewhere, Maybe let go) and holding task chips, and beside it Next up, Deadlines coming up, Being worked on in a chat and This evening."
+  caption="How much a task matters is its own priority, so Reminders on your phone stays in step. Without one, Smith guesses from its dates and says why."
+>
+<SmithDetails>
+  <SmithDetail
+    span
+    shot="smith/tasks-landing"
+    alt="The New task bar with Send the Opifex demo to Sam friday, an exclamation mark, at opifex and hash music typed in. The line under it reads: Lands in Give it a time, Fri, Dec 18, Opifex, #music."
+    title="It tells you where a task will land."
+    text="Type it the way you'd say it. “!” means it matters more. Before you press Return, the line underneath names the place on the map, the date, the project and the tags."
+  />
+  <SmithDetail
+    shot="smith/tasks-nextup"
+    alt="The Next up panel for Pack the stove and fuel: steps Stove, Fuel canister and Lighter, buttons Work on this, Done and Open, and a Move to grid of six buttons with Fit in somewhere selected."
+    title="Next up, with Move to."
+    text="Pick a task and it opens here with its steps. The six Move to buttons do what a drag does, in one click."
+  />
+  <SmithDetail
+    shot="smith/tasks-pickup"
+    alt="A task chip, Repot the rosemary, with a dashed outline, carried by the keyboard into the Do now place among other tasks."
+    title="Moves work from the keyboard."
+    text="Space picks a task up, the arrow keys carry it, Space puts it down. A screen reader hears each step."
+  />
+</SmithDetails>
+</SmithFeature>
+
+<SmithFeature
+  id="tasks-views"
+  kicker="Tasks, your way"
+  title="A map, a list, or a picture behind it."
+  lead="Filter the map to one project, switch to the list when you'd rather read down a page, or put the Home picture behind it all. Smith remembers what you chose."
+  shot="smith/tasks-picture"
+  alt="The Tasks map in front of a dark mountain photo, every panel frosted glass so the text stays readable, with the picture's name and controls in the header."
+  caption="Picture behind Tasks is a switch in Settings, off until you turn it on."
+>
+<SmithDetails>
+  <SmithDetail
+    shot="smith/tasks-project"
+    alt="The map filtered to the Ridge trip project: only its five tasks show, with the Ridge trip chip pressed."
+    title="One project at a time."
+    text="The chips above the map show just the trip, or just the app."
+  />
+  <SmithDetail
+    shot="smith/tasks-list"
+    alt="All tasks as a list: count tiles for Today, Upcoming, Anytime, Someday and Logbook, a New task field, tag filters, and Today, This Evening and Upcoming sections."
+    title="The list, one switch away."
+    text="Today, This Evening and the days ahead, with tags to filter by."
+  />
+  <SmithDetail
+    shot="smith/tasks-keys"
+    alt="The Keyboard shortcuts dialog listing N for New task, Tab, Return, Space, the arrow keys, Esc, M and the question mark, each with what it does."
+    title="Every key in one place."
+    text="Press ? for the list. N goes to New task from anywhere."
+  />
+</SmithDetails>
+</SmithFeature>
+
+<SmithFeature
+  id="writing"
+  kicker="Writing"
+  title="Write in plain files, with help that asks first."
+  lead="Drafts are Markdown files in a folder you pick. Suggestions come back as proposals you accept or skip, and can run on Apple's on-device model."
+  shot="smith/writing-margin"
+  alt="The Writing view with a draft called Field notes from the ridge open, and the Margin panel beside it inviting you to select a passage and ask for a note."
+  caption="The Margin reads along and leaves notes beside the draft. It never edits your words."
+/>
+
+<SmithFeature
+  id="draw"
+  kicker="Draw"
+  title="Sketch anything, from screens to paintings."
+  lead="Frames, shapes, text, a pen that branches and joins, auto layout, gradients and patterns. Missing labels and low contrast are flagged before you export, and a chat can draw with you."
+  shot="smith/draw-cubist"
+  alt="The Draw editor with a cubist-style painting called Musician, in pieces: a figure with a guitar broken into flat planes of blue stripes, ochre checks, dotted and triangle patterns, held together by ink lines, with its layers listed on the left."
+  caption="An original painting in the spirit of the cubists, made of patterned planes. The layers list is the canvas in words."
+>
+<SmithDetails>
+  <SmithDetail
+    shot="smith/draw-opifex"
+    alt="Draw showing the Opifex music app's Loom screen on an iPhone: eight tracks as rows of cells, the kick drum's sixteen steps with step five picked in yellow, and four coloured controls for pitch, length, swing and chance."
+    title="App screens, too."
+    text="The Loom screen of Opifex, my music app, redrawn layer by layer."
+  />
+  <SmithDetail
+    shot="smith/draw-cubist-select"
+    alt="The guitar's body selected on the canvas, with the inspector showing its size, position, constraints and a pattern fill."
+    title="Patterns are fills."
+    text="Dots, stripes, checks, waves, triangles and stars, each with its own colours, scale and angle."
+  />
+  <SmithDetail
+    shot="smith/draw-home"
+    alt="The Draw home with drawings as cards, including Opifex, Loom on iPhone and Musician, in pieces, each with its page and layer count."
+    title="Every drawing in one place."
+    text="Each one is a single file that saves itself."
+  />
+</SmithDetails>
+</SmithFeature>
+
+<SmithFeature
+  id="pages"
+  kicker="Pages"
+  title="Little pages for the things you're deciding."
+  lead="Ask a chat for a comparison, a board or a tracker, and it builds a page that stays. Pages can refresh themselves, and only read your chats or drafts after you say yes."
+  shot="smith/page-tent"
+  alt="A page called Tent comparison: three tents for a January ridge trip compared by weight, wind, pitch time, price and why, with Ridgeline 2 marked as the pick."
+  caption="A page a chat made while planning the trip. The numbers are sample ones."
+>
+<SmithDetails>
+  <SmithDetail
+    shot="smith/pages"
+    alt="The Pages view with four cards: Tent comparison and Studio board marked Interactive, and Balcony lamp and Rain boots under $150 marked Live."
+    title="All your pages."
+    text="Live ones refresh on a schedule."
+  />
+  <SmithDetail
+    shot="smith/page-grant"
+    alt="A page called Studio board with three columns, Recent chats, Drafts and Drawings, each reading Waiting for approval."
+    title="Nothing shows until you say yes."
+    text="This board wants to read your chats, drafts and drawings. Until you approve, it waits."
+  />
+</SmithDetails>
+</SmithFeature>
+
+<SmithFeature
+  id="shopping"
+  kicker="Shopping"
+  title="Compare and watch prices. The buying stays with you."
+  lead="A chat finds options and builds a picker. Watch it, and Smith checks each price daily or weekly, politely."
+  shot="smith/shop-watching"
+  alt="A Watching board for Balcony lamp, checked daily: three lamps with their price now, the change since watching (down $36 or 16 percent, no change, up $20 or 5.1 percent), a small price history line and when each was last checked."
+/>
+
+<SmithFeature
+  id="privacy"
+  kicker="Privacy"
+  title="You decide what leaves your Mac."
+  lead="Besides the models and sources you add, nothing goes anywhere unless you switch it on. Every switch starts off."
+  shot="smith/set-privacy"
+  alt="Settings, Privacy: switches for remote icons, sign-in relay, page sharing, Pi attribution, Pi model catalog and crash reports, each with a plain description, and every switch turned off."
+/>
+
+<SmithFeature
+  id="yours"
+  kicker="Make it yours"
+  title="Keep what you use. Turn off the rest."
+  lead="Switch off a feature and it leaves the sidebar, and nothing of it runs. Pick light, dark or a theme that keeps text readable."
+>
+<SmithDetails>
+  <SmithDetail
+    shot="smith/set-features"
+    alt="Settings, Features: Writing, Workbench, Draw, Shopping and Feed, each with a short description and a switch."
+    title="Features."
+    text="Writing, Workbench, Draw, Shopping and Feed each have a switch."
+  />
+  <SmithDetail
+    shot="smith/set-appearance"
+    alt="Settings, Appearance: Light, Dark and System mode buttons and a grid of colour themes including Default, Catppuccin, Dracula, Nord, Solarized and Tokyo Night."
+    title="Appearance."
+    text="Light, dark or system, and a set of themes."
+  />
+</SmithDetails>
+</SmithFeature>
+
+<SmithMore id="more" title="And the rest">
+  <SmithMoreItem title="Feed" text="The feeds you follow in one list, rated for signal versus hype by the on-device model as they arrive." />
+  <SmithMoreItem title="Workbench" text="Design on a React project's own code. Each edit becomes the smallest change to the source." />
+  <SmithMoreItem title="Quick Ask" text="A panel you open from any app to ask about what you've selected, or launch apps and files." />
+  <SmithMoreItem title="Smith in the terminal" text="The same chats as a full-screen terminal app, with a plain mode for VoiceOver." />
+  <SmithMoreItem title="35 one-job skills" text="Small passes for design, writing and accessibility, each carrying the rules it has to keep." />
+  <SmithMoreItem title="214 hand-drawn icons" text="Drawn on a 24-unit grid, with separate drawings for small sizes so they stay sharp." />
+</SmithMore>
+
+<SmithNote title="Why I made it">
+
+I wanted one app where AI helps with my actual day: the tasks, the writing, the sketches, the things I'm thinking of buying. I also wanted it to stay on my Mac unless I said otherwise, and to work for everyone, keyboard and screen reader included. Smith started as a fork of Craft Agents, and over time it became that app. I build it for myself first, and I'm sharing it in case it's useful to you too.
+
+</SmithNote>
+
+<SmithFaq id="questions" title="Questions">
+
+<SmithQ q="Do I need an account?">
+
+No. Smith starts on a local model with no key. You only need an account for a hosted model you choose to add.
+
+</SmithQ>
+
+<SmithQ q="Which models can I use?">
+
+Any local model served on your Mac, plus hosted ones with an API key: OpenAI, Anthropic, OpenRouter, Bedrock and more. Signing in with a Claude plan is an optional module that stays off until you turn it on.
+
+</SmithQ>
+
+<SmithQ q="Does it work offline?">
+
+With a local model, yes: chats, tasks, writing and drawing all work without the internet. Web search and hosted models need a connection.
+
+</SmithQ>
+
+<SmithQ q="What Mac do I need?">
+
+An Apple silicon Mac on macOS 15 or later. macOS 26 adds Apple's on-device model for writing and the Liquid Glass look.
+
+</SmithQ>
+
+<SmithQ q="How do I install it?">
+
+There's no signed download yet, so you build it with one script from the GitHub repo. It checks your Mac first, installs what's missing and puts Smith in Applications. macOS asks to confirm the first time you open it.
+
+</SmithQ>
+
+<SmithQ q="Is it accessible?">
+
+That's a goal from the start, not an add-on. Every screen meets WCAG 2.2 AA in both themes, every drag has a keyboard path, changes are announced to screen readers, and the words are plain.
+
+</SmithQ>
+
+</SmithFaq>
+
+<SmithCta
+  id="get"
+  title="Try Smith on your Mac."
+  lead="Free and open source. One script builds it and sets it up."
+  href="https://github.com/thoughtgrain/smith"
+  label="Get Smith on GitHub"
+>
+
+```bash
+git clone https://github.com/thoughtgrain/smith.git
+cd smith
+bash scripts/smith-mac-setup.sh
+```
+
+Add `--dry-run` to see what it would do first.
+
+</SmithCta>

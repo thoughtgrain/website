@@ -34,6 +34,8 @@ import '../css/site.css';
 import '../css/operator.css';
 // Minty's pages: its mint accent and its charts.
 import '../css/minty.css';
+// The Smith product page: its full-width sections and green accent.
+import '../css/smith.css';
 
 // The progressive enhancers query the DOM, so they use ready() rather than
 // assuming DOMContentLoaded is still ahead of them. They used to be imported

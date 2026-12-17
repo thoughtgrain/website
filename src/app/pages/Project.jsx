@@ -8,7 +8,8 @@
  * that walks through the server's sessions (see Demo.jsx). The dispatch is
  * here rather than in routes.jsx because the URL has the same shape for all
  * three. `minty` is the Minty project page (see Minty.jsx); its hands-on
- * figures are in an essay, linked from it.
+ * figures are in an essay, linked from it. `smith` is the Smith product page
+ * (see Smith.jsx).
  */
 
 import { content } from '../content.js';
@@ -20,6 +21,7 @@ import { Sprite } from '../components/operator/Sprite';
 import { machineById } from '../opxy.js';
 import { Demo, ProjectLinks } from './Demo';
 import { MintyStudy } from './Minty';
+import { SmithLanding } from './Smith';
 
 function PlainProject({ project }) {
   // Tags joined into one string rather than looped, so the meta row reads as a
@@ -101,6 +103,7 @@ export default function Project({ route }) {
 
   if (hasWalk(project)) return <Demo route={route} />;
   if (project.layout === 'minty') return <MintyStudy project={project} />;
+  if (project.layout === 'smith') return <SmithLanding project={project} />;
   if (project.layout === 'operator') return <OperatorProject project={project} />;
   return <PlainProject project={project} />;
 }

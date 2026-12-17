@@ -21,6 +21,8 @@
 import { demoComponents } from './demo-figures';
 import { screenFigures } from './operator/figures';
 import { mintyFigures } from './minty/figures';
+import { useScreenSrc } from './screens';
+import { smithComponents } from './smith';
 
 export function Dropcap({ text }) {
   return <p className="dropcap">{text}</p>;
@@ -67,6 +69,16 @@ export function Footnote({ id }) {
   );
 }
 
+export function Screenshot({ src, alt, caption }) {
+  const url = useScreenSrc(src);
+  return (
+    <figure className="app-shot">
+      <img className="app-shot__img" src={url} alt={alt} loading="lazy" decoding="async" />
+      {caption && <figcaption className="app-shot__caption">{caption}</figcaption>}
+    </figure>
+  );
+}
+
 /**
  * Passed to every MDX body as its `components` prop.
  *
@@ -75,10 +87,12 @@ export function Footnote({ id }) {
  * with that.
  */
 export const mdxComponents = {
-  Dropcap, Pullquote, PullquoteNoCite, MarginaliaPin, Footnote,
+  Dropcap, Pullquote, PullquoteNoCite, MarginaliaPin, Footnote, Screenshot,
   ...demoComponents,
   // The OP-XY case study's figures: screens looked up by machine and name.
   ...screenFigures,
   // Minty's figures: charts measured from its own DSP.
   ...mintyFigures,
+  // The Smith product page's sections (smith.jsx).
+  ...smithComponents,
 };
