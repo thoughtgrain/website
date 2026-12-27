@@ -26,6 +26,8 @@ toc:
     label: "Checking it against a real one"
   - id: "try-it"
     label: "Try it"
+  - id: "the-other-keyboards-in-magpie"
+    label: "The other keyboards in MAGPIE"
 ---
 
 A Rhodes is an electric piano, and you've probably heard one on a soul record from the seventies. It's soft and round when it's played gently. When it's played hard it gets a growl to it, which players call bark.
@@ -122,6 +124,12 @@ Then try changing it. Press **Play it** after each change:
 - **Remove the `^ 2` from the `pickup` line.** The hump gets wider, so there's less bending and less bark.
 - **Change the `0.78` in the `most` line to `0`.** Now every tine swings as far as the others, and the high notes bark too.
 
-There's also [`reeds.syn`](https://github.com/thoughtgrain/magpie/blob/main/firmware/modules/reeds.syn), which is a Wurlitzer, the other famous electric piano. It came out in 1954, before the full-size Rhodes, and was designed for teaching a whole classroom at once on headphones. Ray Charles used one on *What'd I Say*. It has a flat reed between two metal plates where the Rhodes has a tine and a magnet, so the code is similar with a different curve. There's more about both in [the MAGPIE docs](https://thoughtgrain.github.io/magpie/spec/24-the-real-ones/).
+## The other keyboards in MAGPIE
 
-Both of these are files that MAGPIE loads. In [the last post](../add-a-button-with-a-test/) we'll change MAGPIE's own code.
+[`reeds.syn`](https://github.com/thoughtgrain/magpie/blob/main/firmware/modules/reeds.syn) is a Wurlitzer, the other famous electric piano. It came out in 1954, before the full-size Rhodes, and was designed for teaching a whole classroom at once on headphones. Ray Charles used one on *What'd I Say*. It has a flat reed between two metal plates where the Rhodes has a tine and a magnet, so the code is similar with a different curve.
+
+[`piano.syn`](https://github.com/thoughtgrain/magpie/blob/main/firmware/modules/piano.syn) is a grand piano, with hammers hitting strings. That idea goes back to about 1700. A harpsichord plucks its strings, so every note is about as loud as the last, however you press the key. Bartolomeo Cristofori, an instrument maker in Florence, [built one with hammers](https://www.metmuseum.org/essays/the-piano-the-pianofortes-of-bartolomeo-cristofori-1655-1731), so a harder press made a louder note. People described it as playing *piano e forte*, soft and loud, and the name stuck.
+
+[`tonewheel.syn`](https://github.com/thoughtgrain/magpie/blob/main/firmware/modules/tonewheel.syn) is based on a Hammond organ. Laurens Hammond made electric clocks, and in 1935 he used a similar motor to turn a shaft of steel wheels, with each wheel making one note in front of a magnet. It's the same kind of pickup as the Rhodes. He [sold them to churches](https://www.lindahall.org/about/news/scientist-of-the-day/laurens-hammond/) as a cheaper pipe organ, until jazz players like Jimmy Smith took them up in the 1950s. The spinning speaker you usually hear with one was made by somebody else, Don Leslie, and Hammond [wouldn't make its organs work with it](https://www.sfjazz.org/onthecorner/five-things-know-about-hammond-b3-organ).
+
+All of these are files that MAGPIE loads. In [the last post](../add-a-button-with-a-test/) we'll change MAGPIE's own code.
