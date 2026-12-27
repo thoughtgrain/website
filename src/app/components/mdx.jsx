@@ -20,6 +20,7 @@
 
 import { demoComponents } from './demo-figures';
 import { screenFigures } from './operator/figures';
+import { magpieFigures } from './magpie/figures';
 import { mintyFigures } from './minty/figures';
 import { useScreenSrc } from './screens';
 import { smithComponents } from './smith';
@@ -93,6 +94,8 @@ export const mdxComponents = {
   ...screenFigures,
   // Minty's figures: charts measured from its own DSP.
   ...mintyFigures,
+  // The MAGPIE posts' figures: drums, a piano and a pad, worked out as you turn them.
+  ...magpieFigures,
   // The Smith product page's sections (smith.jsx).
   ...smithComponents,
 };

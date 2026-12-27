@@ -1,0 +1,253 @@
+---
+slug: add-a-button-with-a-test
+kind: Essay
+series: "Taking MAGPIE apart"
+seriesPart: 5
+title: "Add a button, and make the computer check it"
+summary: "MAGPIE can move your steps, double them and clear them. It can't play them backwards. It's about a dozen lines of code, the first try is wrong, and a test is what notices. This one's a real change to a real program."
+date: "27 December 2026"
+tag1: "Code"
+tag2: "Audio"
+tag3: "Interactive"
+toc:
+  - id: "find-somewhere-to-put-it"
+    label: "Find somewhere to put it"
+  - id: "say-what-should-happen"
+    label: "Say what should happen"
+  - id: "write-the-obvious-thing"
+    label: "Write the obvious thing"
+  - id: "be-told-youre-wrong"
+    label: "Be told you're wrong"
+  - id: "write-the-right-thing"
+    label: "Write the right thing"
+  - id: "or-ask-for-it"
+    label: "Or ask for it"
+  - id: "whats-still-missing"
+    label: "What's still missing"
+---
+
+So far we've been polite. We made a [drum](../make-a-drum-in-ten-lines/) and a [piano](../a-piano-from-a-wobbling-piece-of-metal/), and handed them to MAGPIE through the front door. This time we're going in through the wall.
+
+Here's what we'll add. You've got a pattern: sixteen steps, some with notes on them. You choose **REVERSE THE STEPS** from a menu, and it plays backwards. MAGPIE doesn't do this. I've left it out, so it's yours to add.
+
+You'll need MAGPIE on your computer, so do [part one](../get-magpie-running/) first if you skipped it. All the commands here are typed in `magpie/firmware`.
+
+## Find somewhere to put it
+
+When you add something to a program, the hardest part usually isn't writing it. It's working out *where it goes*. The trick is to find something that's nearly the same, and stand next to it.
+
+Tap SHIFT while you're on the steps, and a menu opens. One of the things in it is CLEAR STEPS. That's nearly the same: it's a menu line that does something to all the steps at once. So search the whole project for `CLEAR STEPS`.
+
+One of the results is in `src/ui/here_view.cpp`, and its neighbours look like this:
+
+```cpp
+menu_job("PATTERN x2", "S+PAD 3", 3);
+menu_job("CLEAR STEPS", "ERASE+SEQ", 125);
+```
+
+Even without knowing C++, you can see that it's a list of menu lines. There's a name, then the shortcut that does the same job. The number at the end says which shortcut that is.
+
+Ours has no shortcut, so it can't borrow one. Look a bit further down the same file and there's another kind, `job`, that carries its own instructions. Put this between those two lines:
+
+```cpp
+job("REVERSE THE STEPS", "", [this] { auto g = e_.lock(); reverse_steps(); });
+```
+
+The part in curly brackets is what happens when you choose it. First take the key, so the sound thread can't walk in while we're moving things (that's from [part two](../what-happens-when-you-hit-a-pad/)). Then do `reverse_steps`.
+
+Which doesn't exist. We've made a button that's wired to nothing.
+
+C++ likes to be told what things are called before you use them, and there's a file for that. Open `src/ui/app.hpp`, search for `void keep_steps`, and add a line underneath:
+
+```cpp
+void reverse_steps();
+```
+
+That's a promise: *there'll be a thing called this, and it gives nothing back.* Now we have to keep it.
+
+## Say what should happen
+
+Before we write it, let's decide what "working" means. I'd like you to do it in code.
+
+That sounds backwards. But think about how you'd check this by hand. You'd open the page, put some notes in, tap SHIFT, find the menu line, press it, and count squares. It's a minute's work, and you'd have to do it again after every change. By the fourth time you'd be skipping it.
+
+A **test** is a small program that does that for you, and never gets bored. Make a file called `tests/test_reverse.cpp`:
+
+```cpp
+#include "rig.hpp"
+
+TEST(reverse) {
+  Rig r; r.app.start();
+  const auto steps = [&] { auto g = r.e.lock(); return r.e.track(0).pattern; };
+
+  {  // a short note on step 1, and a long one on steps 5 to 8
+    auto g = r.e.lock();
+    r.e.replace(0, 0, "lattice");
+    auto& p = r.e.track(0).pattern;
+    p = engine::Pattern{};
+    p.rows[0][0].on = true; p.rows[0][0].note = 3;
+    p.rows[0][4].on = true; p.rows[0][4].note = 7; p.rows[0][4].span = 4;
+  }
+
+  r.send(tap(Button::Seq));
+  r.send(down(Button::Shift), 600);
+  r.send(up(Button::Shift), 80);
+  const auto here = [&] { return r.app.model().pop[r.app.model().pop_at]; };
+  for (int k = 0; k < 12 && here() != "REVERSE THE STEPS"; ++k) r.send({0xB0, 100, 1}, 20);
+  r.send(tap(Button::EncoderPush), 50);
+
+  CHECK(steps().rows[0][15].on && steps().rows[0][15].note == 3);
+  CHECK(steps().rows[0][8].on && steps().rows[0][8].note == 7);
+  CHECK(!steps().rows[0][11].on);
+}
+```
+
+It's the longest piece of code in these posts, and it's a story in three parts.
+
+**First, set the scene.** Get a pretend MPC, put a synth on it, and write two notes into the pattern. Computers count from zero, so step 1 is `[0]` and step 5 is `[4]`. Everybody finds this annoying, and then one day they don't.
+
+**Then, do what a person would do.** Press SEQ. Hold SHIFT for a moment and let go. Turn the big dial until the menu's on our line. Push it. Those are the same messages the real buttons send, so the test goes through everything a finger would.
+
+**Last, say what should be true.** The short note was first, so now it's last, on step 16. The long one covered 5 to 8, so backwards it covers 9 to 12. It should *start* on 9, and it shouldn't start on 12.
+
+I worked those out with a pencil. That's the point. You decide what's right **before** the code has a chance to talk you into something.
+
+## Write the obvious thing
+
+Now the thing itself. It goes in `src/ui/pattern_view.cpp`, where the other jobs on a pattern live. Look for a comment that's a long row of dashes with TIGHTEN on the end, and put this above it:
+
+```cpp
+void App::reverse_steps() {
+  if (!step_sequenced()) { say("NO STEPS ON THIS TRACK", 900); return; }
+  auto& pat = e_.track(t_).pattern;
+  keep_steps("REVERSE");
+  for (auto& row : pat.rows) std::reverse(row.begin(), row.begin() + pat.length);
+  say("THE STEPS GO BACKWARDS NOW", 1200);
+}
+```
+
+A line at a time:
+
+1. If this track hasn't got steps, say so and stop. Loops, for example.
+2. Find the pattern for the track we're on, and call it `pat`.
+3. `keep_steps` takes a copy first. That's what makes UNDO work, and we got it for free by looking at how the neighbours do it.
+4. For each row, reverse it. A synth has one row, and the drums have one for each drum. `std::reverse` comes with C++, because we're not the first people to want something backwards.
+5. Say what happened.
+
+That's lovely. It's short, it reads like English, and I'd have bet money on it.
+
+## Be told you're wrong
+
+```
+make check ONLY="reverse"
+```
+
+The first time, this builds everything the tests need, which takes a few minutes. After that it's seconds. And then:
+
+```text
+FAILED: reverse
+FAIL tests/test_reverse.cpp:24  steps().rows[0][8].on && steps().rows[0][8].note == 7
+FAIL tests/test_reverse.cpp:25  !steps().rows[0][11].on
+```
+
+The short note is fine. The long one isn't on step 9. It's on step 12. Have a look, then switch to the short notes and see if you can tell.
+
+<ReverseLab caption="With short notes the two versions are the same. That's what makes this kind of mistake so easy to ship." />
+
+Here's what went wrong. We think of a long note as a *bar*, stretched over four squares. MAGPIE doesn't store it like that. It stores one step that says "a note starts here, and it's 4 long". The other three squares are empty.
+
+So when you flip the row, the *start* lands where the *end* should be, and the note runs off in the wrong direction.
+
+If you'd only tried it with drums, you'd never have seen it. Drums are all one step long. You'd have told your friends it worked, and one of them would have used a synth.
+
+**A failing test isn't bad news.** It's the cheapest possible moment to find out.
+
+## Write the right thing
+
+So how should it go? Say it in words first. *Take each note. Work out where it ends. Its end is its new start.*
+
+There's one wrinkle. If a long note runs into the next one, the next one cuts it off. So a note ends when it says it does, or when the next one starts, whichever comes first.
+
+Swap the `for` line for this:
+
+```cpp
+const engine::Pattern was = pat;
+for (int r = 0; r < static_cast<int>(pat.rows.size()); ++r) {
+  pat.rows[r].fill({});
+  int next = pat.length;
+  for (int s = pat.length - 1; s >= 0; --s) {
+    const auto& step = was.rows[r][s];
+    if (!step.on) continue;
+    const int lasts = std::clamp(static_cast<int>(std::ceil(step.steps())), 1, next - s);
+    pat.rows[r][pat.length - s - lasts] = step;
+    next = s;
+  }
+}
+```
+
+It's longer, but every line is one of the things we just said:
+
+- **`was`** is a copy to read from. If you read and write the same row at once, you end up reversing things you've already reversed.
+- **`fill({})`** wipes the row clean.
+- **`next`** remembers where the following note starts. That's why we walk from the last step to the first: by the time we reach a note, we've already seen the one after it.
+- **`lasts`** is how many steps the note covers. `ceil` rounds up, because half a step still takes up a square. `clamp` keeps it between 1 and the gap to the next note.
+- **`pat.length - s - lasts`** is where it goes. Try it with our long note: the pattern is 16 long, the note is at 4, and it lasts 4. 16 − 4 − 4 is 8, and 8 is step 9.
+
+Run it again:
+
+```text
+1 groups, 3 checks, 0 failed
+```
+
+Three things you said should be true, and three that are.
+
+Now build the page and try it for real:
+
+```
+make web
+python3 -m http.server -d build/web
+```
+
+Start the sound and press PLAY, so there's a beat going. Press SEQ, tap SHIFT, turn the dial to REVERSE THE STEPS, and push it. **That's a button that didn't exist this morning.**
+
+<Screenshot src="magpie-reverse" alt="MAGPIE's screen, 320 by 240 dots, white on black. A menu is open over the steps, listing jobs like GEN: WRITES STEPS and PATTERN x2. REVERSE THE STEPS is highlighted." caption="Ours is the one without a shortcut next to it." />
+
+## Or ask for it
+
+You could have had an AI assistant do all of that. It'd be quick, and it might well be right. But think about what *right* would've looked like if you'd typed "add a reverse button". It could easily have written the first version. That one compiles. It works on drums. It'd have told you, cheerfully, that it was done.
+
+What saved us was knowing what we wanted. So ask for that:
+
+```text
+Add REVERSE THE STEPS to the menu that a tap of SHIFT opens
+on the steps page. Read docs/23-the-code.md first, and copy
+how CLEAR STEPS does it.
+
+Write the test first, and show it to me before anything else.
+It should cover:
+- a one-step note on step 1, which ends up on step 16
+- a four-step note on steps 5 to 8, which ends up on 9 to 12
+- UNDO putting everything back
+
+Then make it pass. Don't change the test to do that.
+```
+
+The last line matters. When a test fails, there are two ways to make it pass, and one of them is cheating.
+
+Then read the test. You don't have to understand every line of the code it wrote, though it's good to try. But you do need to understand the test, because that's where you said what you meant. If the test is right and it passes, you know something. If all you've got is "done!", you don't.
+
+I don't think this makes knowing how to code matter less. The typing was never the hard part. The hard part is noticing that a long note has two ends.
+
+## What's still missing
+
+I haven't told you everything. In MAGPIE you can hold a step and turn a knob, and that step gets its own setting, so one note can be brighter than the rest. Those settings are stored next to the notes, in `pat.locks`, and our code doesn't move them. Reverse a pattern that has some, and the notes go one way while the settings stay behind.
+
+You've got everything you need to fix it:
+
+1. **Write the test.** Put a setting on step 5 with `p.set_lock(4, 0, 0, -1, 0.5f)`, reverse it, and say where it should end up.
+2. **Watch it fail.**
+3. **Make it pass.** `lasts` already tells you where each note went, and its settings should go with it.
+
+When it works, put it on a branch, push it to your own copy on GitHub, and [open a pull request](https://github.com/thoughtgrain/magpie/pulls). GitHub will run the tests for you, on a computer that isn't yours. I'd love to see it.
+
+That's the last one. You've gone from an empty folder to changing how an instrument works, and I hope that somewhere along the way the code stopped looking like a wall and started looking like a room. It's got my things all over it. Move them.

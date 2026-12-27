@@ -34,6 +34,8 @@ import '../css/site.css';
 import '../css/operator.css';
 // Minty's pages: its mint accent and its charts.
 import '../css/minty.css';
+// The MAGPIE posts' figures, on top of Minty's frame.
+import '../css/magpie.css';
 // The Smith product page: its full-width sections and green accent.
 import '../css/smith.css';
 

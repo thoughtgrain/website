@@ -1,0 +1,93 @@
+/* =========================================================================
+   The MAGPIE posts' figures.
+
+   They sit in Minty's frame (.mfig) with the site's own accent in place of
+   mint, because they belong to the essay and not to a product page. Only what
+   that frame doesn't have is here: steps to type, a grid of pads, bytes, a
+   strip of time, and a pattern.
+   ========================================================================= */
+
+.mfig[class*="mfig--pg-"] { --mc-accent: var(--accent); }
+.mfig[class*="mfig--pg-"] .demo__code { margin: 8px 0; }
+/* Bigger targets than Minty's: these are the main thing on the page to touch. */
+.mfig[class*="mfig--pg-"] :is(.mseg__btn, .mplay) { min-height: 32px; font-size: 12.5px; }
+.mfig[class*="mfig--pg-"] .mrange input { min-height: 28px; }
+.mfig[class*="mfig--pg-"] :is(.mseg__btn, .mplay, .pg-pads__pad, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.pg-wave { fill: var(--mc-accent); fill-opacity: 0.32; stroke: var(--mc-accent); stroke-width: 1; }
+
+/* ---- Setting up ---- */
+.mfig .pg-steps { max-width: none; margin: 0; padding: 0; list-style: none; counter-reset: pg; display: grid; gap: 22px; }
+.mfig .pg-steps > li { counter-increment: pg; position: relative; margin: 0; padding-left: 44px; min-width: 0; }
+.mfig .pg-steps > li::before {
+  content: counter(pg); position: absolute; left: 0; top: -2px;
+  font-family: var(--font-display); font-size: 28px; line-height: 1; color: var(--accent);
+}
+.mfig .pg-steps__head { margin: 0 0 4px; font-size: 18px; }
+.mfig :is(.pg-steps, .pg-other) p { margin: 0; max-width: 60ch; font-size: 15px; line-height: 1.5; color: var(--fg-muted); }
+.mfig .pg-other { margin-top: 14px; }
+
+.mfig .pg-flow { max-width: none; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1.2fr 1.2fr; gap: 0; border: 1px solid var(--border); border-radius: 6px; }
+.mfig .pg-flow li { margin: 0; padding: 16px; display: grid; gap: 4px; align-content: start; font-size: 14px; line-height: 1.4; color: var(--fg-muted); min-width: 0; overflow-wrap: anywhere; }
+.mfig .pg-flow li + li { border-left: 1px solid var(--border); }
+.mfig .pg-flow li b { font-size: 16px; font-weight: 600; color: var(--fg); }
+.mfig .pg-flow .is-doing { background: var(--bg-sunken); }
+.pg-flow__kicker { font-family: var(--font-mono); font-size: 11.5px; color: var(--fg-muted); }
+.mfig .pg-gives { margin: 10px 0 0; font-family: var(--font-display); font-size: 20px; }
+
+/* ---- Hitting a pad ---- */
+.pg-pad { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 28px; align-items: center; }
+.pg-pads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.pg-pads__pad {
+  aspect-ratio: 1; padding: 0; border: 1px solid var(--border-strong); border-radius: 6px;
+  background: var(--bg-sunken); color: var(--fg); font-family: var(--font-mono); font-size: 13px; cursor: pointer;
+}
+.pg-pads__pad:disabled { cursor: default; opacity: 1; }
+.pg-pads__pad:not(:disabled):hover { border-color: var(--fg); }
+.pg-pads__pad[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.pg-bytes { margin: 0; display: grid; gap: 14px; }
+.pg-bytes > div { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 16px; align-items: center; }
+.pg-bytes dt { font-family: var(--font-mono); font-size: 30px; line-height: 1; color: var(--fg); font-variant-numeric: tabular-nums; }
+.pg-bytes dd { margin: 0; font-size: 14px; line-height: 1.4; color: var(--fg-muted); }
+.pg-bytes dd b { display: block; font-weight: 600; font-size: 15px; color: var(--fg); }
+
+.mfig .pg-dots { max-width: none; margin: 4px 0 14px; padding: 0; list-style: none; display: flex; gap: 4px; }
+.mfig .pg-dots li { flex: 1; height: 6px; margin: 0; background: var(--border); }
+.mfig .pg-dots .is-done { background: var(--fg-subtle); }
+.mfig .pg-dots .is-here { background: var(--accent); }
+/* The tallest stop sets the height, so the page doesn't jump between them. */
+.pg-stop { min-height: 230px; }
+.mfig .pg-stop__does { margin: 0 0 6px; max-width: 58ch; font-size: 17px; line-height: 1.55; color: var(--fg); }
+.mfig .pg-list { margin: 10px 0 0; padding-left: 22px; font-size: 14.5px; line-height: 1.5; }
+.mfig .pg-list li { margin: 0 0 6px; font-size: inherit; }
+
+.pg-room { fill: var(--mc-context); fill-opacity: 0.14; }
+.pg-work { fill: var(--mc-accent); }
+.pg-screen { fill: none; stroke: var(--fg-subtle); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.pg-line { stroke: var(--fg); stroke-width: 1.5; }
+
+/* ---- Drums and tines ---- */
+.pg-code code > span { display: block; }
+.pg-code .is-new { box-shadow: inset 3px 0 0 var(--accent); padding-left: 10px; margin-left: -10px; color: var(--fg); font-weight: 600; }
+.pg-used { fill: none; stroke: var(--mc-accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.pg-swing { stroke: var(--mc-accent); stroke-width: 2; }
+.pg-bar { fill: var(--mc-context); fill-opacity: 0.4; }
+.pg-bar.is-loud { fill: var(--mc-accent); fill-opacity: 1; }
+
+/* ---- Backwards ---- */
+.pg-grid { display: block; width: 100%; height: auto; }
+.pg-cell { fill: var(--bg-sunken); stroke: var(--border-strong); stroke-width: 1; }
+.pg-note { fill: var(--fg-subtle); }
+.pg-note.is-long { fill: var(--mc-accent); }
+.mfig .pg-gridlabel { margin: 10px 0 4px; font-family: var(--font-mono); font-size: 12px; color: var(--fg-muted); }
+
+@media (max-width: 640px) {
+  .pg-pad { grid-template-columns: 1fr; gap: 20px; }
+  .pg-pads { max-width: 280px; }
+  .mfig .pg-flow { grid-template-columns: 1fr; }
+  .mfig .pg-flow li + li { border-left: 0; border-top: 1px solid var(--border); }
+  .mfig .pg-steps > li { padding-left: 32px; }
+  /* Drawn for 640 across, so the words in them would be tiny at phone width. */
+  .mfig[class*="mfig--pg-"] svg text { font-size: 17px; }
+  .mfig--pg-tine svg text { font-size: 14px; }
+}

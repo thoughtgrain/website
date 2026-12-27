@@ -1,0 +1,154 @@
+---
+slug: get-magpie-running
+kind: Essay
+series: "Taking MAGPIE apart"
+seriesPart: 1
+title: "Get a synthesizer running on your computer"
+summary: "MAGPIE is a drum machine, a sampler and a few synths, and all of it is text files you can change. You don't need to know how to code to start. Here's how to go from nothing to playing your own copy, by hand or with an AI helping."
+date: "27 December 2026"
+tag1: "Code"
+tag2: "Audio"
+tag3: "Interactive"
+toc:
+  - id: "you-can-start-right-now"
+    label: "You can start right now"
+  - id: "what-building-means"
+    label: "What building means"
+  - id: "the-way-in-by-hand"
+    label: "The way in, by hand"
+  - id: "change-one-word"
+    label: "Change one word"
+  - id: "the-way-in-with-ai"
+    label: "The way in, with AI"
+  - id: "when-it-breaks"
+    label: "When it breaks"
+---
+
+There's a small box from Akai called the MPC Sample. It has sixteen rubber pads, three knobs and a screen the size of a matchbox. You hit it and it makes drums.
+
+This month I replaced everything inside mine. Not the parts, the *program*: the thing that decides what a pad does, what the screen says, and what any of it sounds like. I called mine [MAGPIE](https://thoughtgrain.github.io/magpie/). And because a program is only writing, you can read it, and you can change it.
+
+That's what these five posts are for. By the end you'll have made a drum, built an electric piano, and added a button that does something new. I'm going to assume you've never written a line of code. If you have, you'll be quicker.
+
+## You can start right now
+
+Before you install anything: [here's MAGPIE in your browser](https://thoughtgrain.github.io/magpie/play/). Press **Start sound**, and hit some pads.
+
+That isn't a video or a demo of it. It's the same program that runs on the box, and there's a place at the bottom of the page to write your own sounds. Two of the next four posts happen entirely in there.
+
+So why put it on your own computer? Because the browser page lets you add things *to* MAGPIE. Having the code lets you change MAGPIE.
+
+## What building means
+
+A program starts out as text. Somebody types `if this pad is hit, start that sound`, in a very fussy kind of English, and saves it.
+
+A computer can't run that. It only understands long lists of tiny numbered instructions, far too dull for a person to write. So there's another program, called a **compiler**, that reads the text and writes out the instructions. Running it is called **building**.
+
+Here's the part I like. The same text can be built for completely different machines.
+
+<OneSource files={70} lines={27000} caption="The text doesn't change. Only the compiler's target does. That's why something you try in the browser works the same on the box." />
+
+If you've ever wondered what people mean by **source code**, it's the left-hand box. Everything else is made from it, and can be thrown away and made again.
+
+## The way in, by hand
+
+You'll be typing into a **terminal**: a window where you write a command, press Return, and the computer does it. It looks like something from a film about hackers. It's really just a way of asking for things by name instead of pointing at them.
+
+A few things nobody tells you:
+
+- **Paste is fine.** Nobody types these out.
+- **Silence is good news.** Most commands say nothing when they work.
+- **Wait for the prompt.** It's the little `$` or `%` at the start of the line. When it comes back, it's your turn.
+
+Pick your computer, then go down the list one line at a time.
+
+<SetupSteps caption="Tested from an empty folder on Linux, where the build took about two minutes. The first step for Mac and Windows is the usual one for each, but nobody's run this exact list on them yet. If something's wrong, tell me." />
+
+And there it is, in a browser tab, at an address that only exists on your computer. It looks exactly like the one on my website. It isn't. **This one's yours.**
+
+## Change one word
+
+Let's prove it.
+
+Open the `magpie` folder in any text editor that saves plain text. [VS Code](https://code.visualstudio.com) is free and most people use it. Use its search to look through the whole folder for this:
+
+```
+THE FIRST PAGE
+```
+
+You'll find it in a file called `buttons.cpp`, in a line that ends something like this:
+
+```cpp
+say(dir < 0 ? "THE FIRST PAGE" : "THE LAST PAGE", 600);
+```
+
+You can probably guess what it does. `say` puts words on the screen. The number is how long they stay, in thousandths of a second. So change the words, and only the words:
+
+```cpp
+say(dir < 0 ? "THAT'S AS FAR BACK AS IT GOES" : "THE LAST PAGE", 600);
+```
+
+Save it. Go back to the terminal, press Ctrl and C to stop the web page, and build it again:
+
+```
+make web
+python3 -m http.server -d build/web
+```
+
+Reload the page, press Start sound, and turn the big dial to the left.
+
+That's programming. You changed some text, a compiler turned it into instructions, and a machine did something it had never done before. Everything after this is only bigger.
+
+> **Want it back how it was?** Type `git restore .` and every file goes back to how you got it. You can't break anything you can't undo in one line, so try things.
+
+## The way in, with AI
+
+You can also do all of this by asking.
+
+There are two kinds of AI worth knowing apart. One lives in a chat window, and you copy things back and forth. The other can work inside a folder: it reads the files, runs commands, and sees what happened. For this, the second kind is a lot less work. Any of them will do.
+
+Get the code first, so it has something to look at, and open the assistant in that folder. Then say what you want, and say how you want it done:
+
+```text
+I'd like to build this project and open it in my browser.
+I've never done anything like this before.
+
+Read firmware/README.md first. Do one step at a time, and
+before each command tell me in a sentence what it does.
+If something fails, stop and explain it to me instead of
+trying five other things.
+```
+
+The second half matters more than the first. Left alone, an assistant will get you there and you'll have learned nothing, and the next time it breaks you'll be stuck in the same place.
+
+You can ask it to be a guide, too:
+
+```text
+Where does this project decide what happens when I press SEQ?
+Read docs/23-the-code.md first. Show me the file and the lines,
+and explain them to someone who doesn't code.
+```
+
+**By hand or by asking?** I'd do this first one by hand. It's a handful of commands, and afterwards you'll know what's going on when an assistant does it for you. After that, use whichever gets you to the interesting part.
+
+One habit is worth having from the start. When an assistant says it's done, don't take its word for it. Look at what it changed:
+
+```
+git diff
+```
+
+That prints every line that's different, with the old one in red, starting with a minus, and the new one in green, starting with a plus. If there's something in there you didn't ask for, ask about it. In the [last post](../add-a-button-with-a-test/) we'll get to the other way of checking, which is making the computer check for you.
+
+## When it breaks
+
+It will, and it isn't you. Here are the usual ones:
+
+- **`command not found: make`**: The tools from the first step aren't there yet, or the terminal was open before they were. Close it and open a new one.
+- **`No module named ziglang`**: It's looking in the wrong place. Type `source ~/magpie-tools/bin/activate` and try again. You need that once in every new terminal.
+- **`No rule to make target 'web'`**: You're in the wrong folder. Type `cd magpie/firmware`
+- **`Address already in use`**: An old web page is still being served. Find that terminal and press Ctrl and C.
+- **A page of red with `error:` in it**: Read the **first** one. The rest are usually the same mistake, echoing.
+
+That last one is the single most useful thing I know about programming. The computer tells you what's wrong at the top, and then panics for forty lines.
+
+Next: you hit a pad, and three thousandths of a second later there's a sound. [What happened in between?](../what-happens-when-you-hit-a-pad/)

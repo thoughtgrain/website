@@ -1,0 +1,106 @@
+---
+slug: what-happens-when-you-hit-a-pad
+kind: Essay
+series: "Taking MAGPIE apart"
+seriesPart: 2
+title: "What happens when you hit a pad"
+summary: "Your finger lands, and there's a sound. In between, a hit turns into three numbers, passes through six places in the code, and has to be ready before a deadline that comes round 344 times a second. Let's follow it."
+date: "27 December 2026"
+tag1: "Code"
+tag2: "Audio"
+tag3: "Interactive"
+toc:
+  - id: "three-numbers"
+    label: "Three numbers"
+  - id: "six-places"
+    label: "Six places"
+  - id: "nothing-has-made-a-sound-yet"
+    label: "Nothing has made a sound yet"
+  - id: "two-people-in-one-kitchen"
+    label: "Two people in one kitchen"
+  - id: "how-to-read-code-you-didnt-write"
+    label: "How to read code you didn't write"
+---
+
+Hit a drum and it makes a sound because you hit it. Hit a rubber pad and nothing should happen at all. There's no skin, no wood and no air to push. It's a rubber square.
+
+So when a sound does come out, *something* decided to make one. This post is a slow-motion replay of that decision. We won't write any code. We're going to read some, which is most of what programmers do all day.
+
+## Three numbers
+
+Under each pad is a sensor, and next to the sensors is a tiny chip whose only job is to watch them. When you hit one, the chip sends the main computer a message.
+
+You might expect something like "pad four was hit quite hard". What it sends is three numbers. Try it.
+
+<PadBytes caption="These are the real numbers. The language is called MIDI. It's from 1983, and nearly every electronic instrument still speaks it." />
+
+The numbers are written in **hexadecimal**, which is counting with sixteen digits instead of ten: after 9 comes A, then B, up to F. Programmers like it because each pair of digits is exactly one **byte**, the smallest piece of data a computer passes around. You don't need to be able to read it. You just need to not be scared of it when it turns up.
+
+Notice that the pads aren't numbered in any sensible order. Pad 1 is 37 and pad 2 is 36. That's how MPCs have done it since the eighties, and now everything has to know about it. Every old system has something like that in it somewhere.
+
+## Six places
+
+Those three numbers go into the program at one end, and a sound comes out of the other. On the way they pass through six places, and each one knows a bit more than the one before.
+
+<PadPath caption="The real files, with the code trimmed down to the line that matters. Dots mean I've left something out." />
+
+Read down the "in" line as you go. It starts in a folder called `hal`, moves to `ui`, and ends up in `engine`. Those are three separate worlds:
+
+- **`hal`** knows about the hardware, and nothing about music.
+- **`ui`** knows which screen you're on and what you meant.
+- **`engine`** knows about sound, and has never heard of a pad.
+
+Why bother? Because of what it lets you swap. In the browser there's no hardware, so the mouse sends the same three numbers and nothing after step one can tell the difference. And when a test wants to check that pad 4 plays a rim shot, it doesn't need a robot finger. It sends `99 52 64` and looks at what comes out.
+
+Good code is mostly this: **drawing lines so that each part can stay ignorant of the others.**
+
+My favourite of the six is **Doubt**. Your hands are bigger than the buttons. Turn a knob firmly and the whole panel shakes, and the sensors report hits that nobody made. For a while MAGPIE believed them, and it used to change screens by itself like a haunted house. Now it asks a few questions first.
+
+## Nothing has made a sound yet
+
+Look again at step five. The instrument was told a note has begun, and it *made a note of it*. That's all. If the program stopped there, you'd hear nothing.
+
+To see why, you need to know what digital sound is. It's a list of numbers that says where the speaker's cone should be, 44,100 times a second. Push it out, pull it back, push it out. If the list runs dry for even a moment, the cone stops where it is and you hear a click.
+
+So somebody has to keep writing that list, forever, without falling behind. MAGPIE writes it 128 numbers at a time. That's one block, and it lasts 2.9 thousandths of a second. Then the next one is due.
+
+<Deadline caption="STRIKE is the drums, LATTICE a synth, PIANO a grand piano. The sizes come from running them on the box. A whole picture takes about 50 milliseconds to reach the screen." />
+
+Turn everything on and there's still room to spare. Now switch the last control to **the same one**.
+
+The screen is slow. Sending it one picture takes longer than seventeen blocks of sound. If the same worker did both jobs, every new picture would leave a hole in the music. So there are two workers, and in a program they're called **threads**. One does the sound and nothing else. The other does everything you can see and touch.
+
+That's also why your note only gets written down. Your finger arrives on one thread, and the sound is made on the other. The next time a block is due, the sound thread looks at the note, sees something new, and starts playing it. That part of the wait is never more than 2.9 milliseconds, which is how long sound takes to cross a metre of air.
+
+## Two people in one kitchen
+
+Two workers sharing one kitchen will sooner or later reach for the same pan.
+
+Say you're swapping one effect for another. For an instant the old one is gone and the new one isn't in place. If the sound thread picks *that* instant to walk in, it reaches for an effect that isn't there and the whole thing falls over.
+
+So there's a key. If you're going to move the furniture, you have to be holding it:
+
+```cpp
+auto g = e_.lock();
+e_.track(t_).mix.mute = true;
+```
+
+The first line takes the key. The second mutes a track. The key goes back by itself when that piece of code ends. If someone else has it, you wait.
+
+But the sound thread *can't* wait long, because of the deadline. So it has its own rule. If the key isn't there, it waits for a moment, and if it still isn't there it plays one block of silence, faded so it doesn't click, and tries again next time. That's 2.9 milliseconds of nothing, and you'd be lucky to catch it.
+
+I think about this a lot. The perfect answer was impossible, so the question became: **what's the least bad thing that can happen, and can I make sure it's that one?**
+
+## How to read code you didn't write
+
+You've just followed one event through a program of 27,000 lines, and you looked at about ten of them. That's the trick to it. Nobody reads a program from top to bottom. You pick one thing that happens, and follow it.
+
+If you'd like to try that with something else, here's how I'd do it:
+
+1. **Find some words that are on the screen** when it happens, and search the whole project for them.
+2. **Look at the name of the function they're in.** Search for that, to see who calls it.
+3. **Keep going up** until you reach a button.
+
+There's [a map of the whole thing](https://thoughtgrain.github.io/magpie/spec/23-the-code/) for when you get lost, and it has a table that starts "I want to change…".
+
+Next: we've followed a hit all the way to "make a sound". So let's [make one](../make-a-drum-in-ten-lines/), out of nothing at all.

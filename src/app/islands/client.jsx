@@ -26,6 +26,7 @@ import { IslandTree } from './island';
 const GROUPS = {
   demos: () => import('../components/demos'),
   minty: () => import('../components/minty/live'),
+  magpie: () => import('../components/magpie/live'),
 };
 
 function readProps(el) {
