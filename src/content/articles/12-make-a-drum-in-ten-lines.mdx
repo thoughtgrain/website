@@ -22,6 +22,8 @@ toc:
     label: "The whole file"
   - id: "the-drum-machine-this-comes-from"
     label: "The drum machine this comes from"
+  - id: "how-i-compared-them-with-the-originals"
+    label: "How I compared them with the originals"
   - id: "play-it-in-magpie"
     label: "Play it in MAGPIE"
   - id: "things-to-change"
@@ -131,11 +133,25 @@ Other drum machines of the time did use recordings, and sounded more like a drum
 
 If you turn DECAY all the way up in the figure and take TONE down, you'll get something like the long 808 kick that people play bass lines with.
 
-MAGPIE has an 808 kit, and kits based on three more Roland machines. I made those drums the same way as this one, and measured them against recordings of the originals.
+MAGPIE has an 808 kit, and kits based on three more Roland machines. I made those drums the same way as this one.
 
 - **CR-78 (1978).** Earlier drum machines mostly sat on top of a home organ and played set rhythms like ROCK and BOSSA NOVA. This one had those too, but you could also [store four patterns of your own](https://articles.roland.com/?p=75463). It's on Blondie's *Heart of Glass*, and it's the quiet pattern that runs through Phil Collins's *In the Air Tonight*.
 - **TR-606 (1981).** It was [sold alongside the TB-303](https://articles.roland.com/?p=10196), a small machine for bass lines, so that the two could back up one musician. It has a thin, quick sound, with hats that hiss.
 - **TR-909 (1983).** The drums still come from circuits, but the hats and cymbals are short recordings. Roland [only made it for about a year](https://www.roland.com/uk/promos/roland_tr-909/). Used ones found their way to people making house and techno, and it's been the standard drum sound for both ever since.
+
+## How I compared them with the originals
+
+I used recordings of single hits from each machine, and a short script in [Python](https://www.python.org) with [NumPy](https://numpy.org), a library for doing sums on long lists of numbers. [ffmpeg](https://ffmpeg.org) turns a recording into that list, 44,100 numbers for each second. The script measures the real drum and mine the same way, so I can put the two sets of numbers side by side.
+
+It measures three things:
+
+- **Which pitches are in it.** A **Fourier transform** takes a piece of sound and tells you how loud each pitch in it is. For the 808's cowbell it shows two main tones, near 558 and 823 Hz.
+- **How the pitch moves.** Doing that on short pieces, one after another, shows a kick falling. The 909's starts around 280 Hz and gets to about 52. The CR-78's stays at 62.5 the whole way.
+- **How long it takes to fade.** That's the level of each short piece, from the hit to silence.
+
+Those numbers go into the file, and then I measure what comes out of MAGPIE and check it against the recording again. The recordings are only for measuring. None of them are in MAGPIE.
+
+The drum in this post is a simpler one for learning from, so I didn't match it to a recording.
 
 ## Play it in MAGPIE
 

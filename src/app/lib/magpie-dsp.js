@@ -99,9 +99,113 @@ export const tineAt = ({ hz = 131, hit, voice, bark = 50 }) => ({
   off: 0.12 + voice * 0.0072,
 });
 
-/** The first few harmonics of a steady wave, in dB below the loudest. */
-export function harmonics(samples, hz, count = 8) {
-  const n = Math.round(RATE / hz) * 8;
+/* --------------------------------------------------------------------- cz */
+
+/** How much of a wave the quick part gets. 1 is a plain sine, and tiny is bright. */
+const quickPart = (hz, bent) => Math.max(0.008, Math.min(1, hz / 9000)) ** bent;
+
+/**
+ * Where to read the sine, for a place in the wave. Both go from 0 to 1, but
+ * RESO's reading runs on through several sines in one wave.
+ */
+export function readAt(shape, place, bent, hz) {
+  const quick = quickPart(hz, bent);
+  const knee = quick / 2;
+  if (shape === 'square') {
+    const half = (place * 2) % 1;
+    return (Math.floor(place * 2) + Math.min(half / quick, 1)) / 2;
+  }
+  if (shape === 'pulse') return Math.min(place / quick, 1);
+  if (shape.startsWith('reso')) return place * (1 + bent * Math.max(1, Math.min(24, 6000 / hz)));
+  if (shape === 'double') return place < knee ? place / knee : 1 + (place - knee) / (1 - knee);
+  if (shape === 'sawpls') return place < 0.5 ? place : 0.5 + Math.min((place * 2 - 1) / quick, 1) / 2;
+  return place < knee ? (place * 0.5) / knee : 0.5 + ((place - knee) * 0.5) / (1 - knee);
+}
+
+/** The three RESOs fade out over each wave, each in its own way. */
+const FADES = {
+  reso: (place) => 1 - place,
+  reso2: (place) => 1 - Math.abs(place * 2 - 1),
+  reso3: (place) => Math.min(2 - place * 2, 1),
+};
+
+/** One sample of a bent sine. */
+export function bentSine(shape, place, bent, hz) {
+  const v = -Math.cos(2 * Math.PI * readAt(shape, place, bent, hz));
+  return FADES[shape] ? (v + 1) * FADES[shape](place) - 1 : v;
+}
+
+/** How bent the wave is, `age` seconds into a note: the file's first five lines. */
+export function bendAt(age, { bend = 0.9, settle = 0.7, bounce = false, beat = 0.6 } = {}) {
+  const fades = 0.05 ** (age / settle);
+  if (!bounce) return bend * fades;
+  const beats = age / (beat / 2);
+  return bend * (1 - (beats - Math.floor(beats))) ** 2 * fades ** 0.25;
+}
+
+/** The CZ post's file, playing one note. `still` keeps the bend where it is. */
+export function cz({ hz = 131, shape = 'saw', seconds = 1, ring = 0, still = false, ...move } = {}) {
+  const n = Math.round(seconds * RATE);
+  const out = new Float32Array(n);
+  const up = hz * 2 ** (31 / 12);
+  for (let i = 0; i < n; i += 1) {
+    const age = i / RATE;
+    const one = bentSine(shape, (age * hz) % 1, still ? move.bend : bendAt(age, move), hz);
+    out[i] = (one + (one * Math.sin(2 * Math.PI * ((age * up) % 1)) - one) * ring) * 0.5;
+  }
+  return out;
+}
+
+/**
+ * The same wave the way a CZ's chip makes it, for comparing. The recipe is from
+ * MAME's description of the uPD933: 2,048 places in a wave, 4,096 levels, and
+ * and nothing in between. The knee isn't rounded, so both have the same bend.
+ * This is written from that description, not copied from it.
+ */
+export function chipSine(shape, place, bent, hz) {
+  const at = Math.floor(place * 2048);
+  const knee = quickPart(hz, bent) * 1024;
+  const times = 1 + bent * Math.max(1, Math.min(24, 6000 / hz));
+  let to;
+  if (shape === 'square') to = Math.min(((at % 1024) * 1024) / knee, 1023) + (at >= 1024 ? 1024 : 0);
+  else if (shape === 'pulse') to = Math.min((at * 1024) / knee, 2047);
+  else if (shape === 'double') to = at < knee ? (at * 2048) / knee : ((at - knee) * 2048) / (2048 - knee);
+  else if (shape === 'sawpls') to = at < 1024 ? at : Math.min(1024 + ((at - 1024) * 1024) / knee, 2047);
+  else if (shape.startsWith('reso')) to = (at * times) % 2048;
+  else to = at < knee ? (at * 1024) / knee : 1024 + ((at - knee) * 1024) / (2048 - knee);
+  const level = Math.floor((4095 * (1 - Math.cos((2 * Math.PI * Math.floor(to)) / 2047))) / 2);
+  const fade = FADES[shape] ? FADES[shape](at / 2048) : 1;
+  return (level * fade) / 2047.5 - 1;
+}
+
+/** A steady note made by either one: `make` is bentSine or chipSine. */
+export function steady(make, shape, bent, hz, seconds = 0.1) {
+  const out = new Float32Array(Math.round(seconds * RATE));
+  for (let i = 0; i < out.length; i += 1) out[i] = make(shape, ((i / RATE) * hz) % 1, bent, hz) * 0.5;
+  return out;
+}
+
+/** Two bars of a bass line at 100 beats a minute: [step, how many steps, note]. */
+export const CZ_LINE = [[0, 6, 33], [6, 2, 45], [8, 5, 33], [14, 2, 43], [16, 6, 36], [22, 2, 48], [24, 4, 31], [28, 4, 43]];
+export const CZ_STEPS = 32;
+export const CZ_STEP = 0.15;
+
+export function czLine(options) {
+  const out = new Float32Array(Math.round(CZ_STEPS * CZ_STEP * RATE));
+  CZ_LINE.forEach(([at, long, key]) => {
+    const note = cz({ ...options, hz: 440 * 2 ** ((key - 69) / 12), seconds: long * CZ_STEP });
+    const from = Math.round(at * CZ_STEP * RATE);
+    const edge = 0.006 * RATE;
+    for (let i = 0; i < note.length && from + i < out.length; i += 1) {
+      out[from + i] = note[i] * Math.min(1, i / edge, (note.length - i) / edge);
+    }
+  });
+  return out;
+}
+
+/** The first few harmonics of a steady wave, in dB below the loudest. More waves measures them more exactly. */
+export function harmonics(samples, hz, count = 8, waves = 8) {
+  const n = Math.min(samples.length, Math.round((RATE / hz) * waves));
   const levels = [];
   for (let k = 1; k <= count; k += 1) {
     let a = 0;

@@ -1,0 +1,200 @@
+---
+slug: bend-a-sine-like-a-casio
+kind: Essay
+series: "Taking MAGPIE apart"
+seriesPart: 5
+title: "Bend a sine wave like a Casio"
+summary: "Casio's CZ synths from the 1980s made their sound by reading a sine wave at uneven speed. We'll write one in about twenty lines, make it wobble in time, and compare it with the chip from the original."
+date: "27 December 2026"
+tag1: "Code"
+tag2: "Audio"
+tag3: "Interactive"
+toc:
+  - id: "where-it-came-from"
+    label: "Where it came from"
+  - id: "read-a-sine-at-uneven-speed"
+    label: "Read a sine at uneven speed"
+  - id: "let-it-settle"
+    label: "Let it settle"
+  - id: "make-it-bounce"
+    label: "Make it bounce"
+  - id: "add-ring-modulation"
+    label: "Add ring modulation"
+  - id: "the-whole-file"
+    label: "The whole file"
+  - id: "the-full-version"
+    label: "The full version"
+  - id: "how-i-compared-it-with-the-original"
+    label: "How I compared it with the original"
+---
+
+Casio sold a line of synths in the 1980s called CZ. They have a sound of their own: buzzy basses that open and close, clanging bells, and sweeps that sound like a filter, although there's no filter in them.
+
+They do it with a sine wave and some simple sums, so it fits in a small file. We'll write one here. You can hear where we're going first:
+
+<CzFunk caption="Your browser works this out when you press the button, with the same sums as the file at the end of this post. I compared it with MAGPIE and the waves match." />
+
+Try **Stays**, then **Falls**, then **Bounces**. The notes don't change, only what happens to the wave during each one. After that, turn ring modulation on.
+
+## Where it came from
+
+Casio's first CZ, the CZ-101, came out at the end of 1984. It had 49 small keys, it could run on batteries, and it cost [under $500](https://www.perfectcircuit.com/signal/casio-cz-series), when most digital synths cost a lot more.
+
+It grew out of [a system Casio had built for the composer Isao Tomita](https://web.casio.com/emi/40th/contribution/). Yamaha had the patent on FM, which was how its DX7 made sounds, so Casio needed another way to get a lot of different sounds out of a small digital chip. It called its way **phase distortion**.
+
+Magazines printed tricks for it. [One in Sound On Sound in 1987](https://www.muzines.co.uk/articles/its-cee-zee/2490) gets a "wow" sound by opening and closing the wave over and over, a bit less each time. We'll do that one below.
+
+## Read a sine at uneven speed
+
+Imagine a sine wave drawn on paper, and your finger following it from left to right. If your finger moves at an even speed, you hear a sine. If it rushes the first half and takes its time over the second, it still arrives at the end when it should, so the note is the same, but the wave has a steep side and a gentle side. It sounds brighter.
+
+BEND is how much it rushes. Turn it up slowly:
+
+<PhaseLab caption="The dashed line is an even speed. RESONANCE doesn't have one, because it reads several sines in the time of one." />
+
+Here's that as a file for MAGPIE, with just the saw:
+
+```syn
+name   MY CZ
+about  A sine wave read at uneven speed
+
+knob   BEND   0 to 100    start 90   %
+
+bent   = bend / 100
+knee   = limit(note / 9000, 0.008, 1) ^ bent / 2
+place  = ramp(note)
+read   = if(place < knee, place * 0.5 / knee, 0.5 + (place - knee) * 0.5 / (1 - knee))
+out    = sin(2 * pi * read - pi / 2) * 0.5
+```
+
+- **`bent`** is BEND as a number from 0 to 1.
+- **`knee`** is where the rushing stops. It's a place in the wave, from 0 to 1. With no bend it's 0.5, which is halfway, so both halves get the same time. The more it's bent, the closer it gets to 0.
+- **`place`** goes from 0 to 1 once for each wave, as many times a second as the note needs.
+- **`read`** is where the finger is. Before the knee it covers the first half of the sine quickly. After the knee it covers the second half in the time that's left.
+- **`out`** looks up the sine at that point. The `- pi / 2` makes it start at the bottom, where a sine is flat for a moment, so there's no click when the speed changes.
+
+`knee` uses a power (`^`) because of how we hear. Going from 2 overtones to 4 sounds like about as big a step as going from 10 to 20. With a power, each part of the knob makes about the same amount of difference. The `note / 9000` part bends high notes less, because overtones above about 22,000 Hz can't be stored at this sample rate and come back as wrong notes.
+
+## Let it settle
+
+At the moment it's a steady buzz. A plucked string starts bright and gets duller, so the bend should fall during the note:
+
+```syn
+knob   SETTLE 50 to 4000  start 700  ms
+
+fades  = 0.05 ^ (age * 1000 / settle)
+bent   = bend / 100 * fades
+```
+
+`age` is how long the note has been playing, in seconds. After 700 ms, `fades` is down to 0.05, so almost all of the bend has gone and you're left with nearly a sine.
+
+On another synth you'd do this with a filter that closes. Casio called this part of the sound the DCW, for "digitally controlled wave".
+
+## Make it bounce
+
+For the "wow", the bend jumps back up on every half beat and falls again:
+
+```syn
+beats  = age / (beat / 2)
+into   = beats - floor(beats)
+wow    = (1 - into) ^ 2 * fades ^ 0.25
+```
+
+- **`beats`** counts half beats since the note started. `beat` is how long one beat of the song lasts, so this follows the tempo.
+- **`into`** is how far through the current half beat we are, from 0 to 1. `floor` rounds down, so taking it away leaves only the part after the decimal point.
+- **`wow`** starts at 1 on each half beat and falls to 0. The `fades ^ 0.25` makes each one a bit smaller than the last. The power of 0.25 slows that down, or you'd only hear the first two.
+
+On a real CZ you had to draw this by hand. Its envelopes had eight steps, so you'd set the wave up, down, up a bit less, down, and so on, and work out the timing for your song yourself.
+
+## Add ring modulation
+
+A CZ has two of these voices. Usually they're added together, but there's a button to multiply them instead, which is called **ring modulation**:
+
+```syn
+two    = sine(note * semitones(31))
+out    = mix(one, one * two, ring) * 0.5
+```
+
+When you multiply two waves you don't hear either of them. For every pair of pitches you get two new ones: the pitches added together, and the difference between them. If one voice is at 100 Hz and the other is at 599, you get 499 and 699. Those don't line up as overtones of a single note, and that's what metal sounds like. Bells and struck pipes do the same.
+
+The second voice here is a plain sine, 31 semitones up. That's two octaves and a fifth. Change it to 24 and it's exactly two octaves, which sounds much sweeter, because everything lines up again.
+
+## The whole file
+
+```syn
+name   MY CZ
+about  A sine wave read at uneven speed
+
+knob   BEND   0 to 100    start 90   %
+knob   SETTLE 50 to 4000  start 700  ms
+choice MOVE   FALL, BOUNCE
+knob   RING   0 to 100    start 0    %
+
+fades  = 0.05 ^ (age * 1000 / settle)
+beats  = age / (beat / 2)
+into   = beats - floor(beats)
+wow    = (1 - into) ^ 2 * fades ^ 0.25
+bent   = bend / 100 * if(move == 0, fades, wow)
+
+knee   = limit(note / 9000, 0.008, 1) ^ bent / 2
+place  = ramp(note)
+read   = if(place < knee, place * 0.5 / knee, 0.5 + (place - knee) * 0.5 / (1 - knee))
+one    = sin(2 * pi * read - pi / 2)
+
+two    = sine(note * semitones(31))
+out    = mix(one, one * two, ring) * 0.5
+```
+
+`MOVE` is a choice between two ways for the bend to go. The file sees it as a number, 0 for FALL and 1 for BOUNCE.
+
+To play it, open [MAGPIE in the browser](https://thoughtgrain.github.io/magpie/play/), press **Start sound**, and scroll down to **Write your own**. Paste the file in, press **Play it**, and play the pads on the lower rows.
+
+Then try changing it:
+
+- **Change `beat / 2` to `beat / 4`.** It bounces twice as fast.
+- **Change `semitones(31)` to `semitones(13)`.** The two voices are closer together, and it gets much rougher.
+- **Add `+ sine(5) * 0.1` to the end of the `bent` line.** The wave wobbles five times a second.
+
+## The full version
+
+The file above is one shape and one trick. MAGPIE has a longer one called **PHASE BEND**, with the other things a CZ could do:
+
+- **All eight waves.** Saw, square, pulse, a double sine, half a sine joined to a pulse, and three kinds of resonance.
+- **Two waves taking turns.** A CZ could play one shape, then another, then the first again, one wave at a time. Each pair takes twice as long to come round, so you also hear a note an octave down.
+- **Noise.** The second voice jumps between two pitches at random, 5,000 times a second.
+- **ZAP.** The note starts high and drops into place. A CZ did this with its pitch envelope.
+
+Find PHASE BEND in the list of sounds and try these:
+
+- **WOW BASS** is the bounce from this post.
+- **RING SLAP** and **RING CLAV** use ring modulation for the front of the note.
+- **ODD COUPLE** has two waves taking turns.
+- **QUACK** bounces a resonance wave.
+- **RING BELL** is ring modulation left to ring out.
+- **NIGHT WIND** is the noise.
+
+[The page about it](https://github.com/thoughtgrain/magpie/blob/main/docs/17-phase-bend.md) goes through the file.
+
+## How I compared it with the original
+
+A CZ makes its waves with sums, in a chip called the uPD933. That means there's something more exact to compare with than a recording. The people who write [MAME](https://github.com/mamedev/mame/blob/master/src/devices/sound/upd933.cpp), which keeps old machines working in software, have written down what that chip does for each of the eight waves, step by step.
+
+I used Python with NumPy again, like for [the drums](../make-a-drum-in-ten-lines/) and [the piano](../a-piano-from-a-wobbling-piece-of-metal/). A script works out each wave the way the chip does, and gets the same note from MAGPIE with the same amount of bend. It does a Fourier transform on both, which gives the level of each overtone, and takes the difference:
+
+```python
+piece  = np.hanning(32768) * wave[start:start + 32768]
+time   = np.arange(32768) / 44100
+levels = [abs(np.sum(piece * np.exp(-2j * np.pi * note * n * time))) for n in range(1, 17)]
+```
+
+You can do the same comparison here. Pick a wave and turn BEND:
+
+<CzCompare caption="Your browser is doing both sets of sums, and measuring them with a Fourier transform like the script does. The chip here is a short version I wrote from MAME's description." />
+
+Turn up **MAGPIE BENT LESS BY** to see what a mismatch looks like. The thin line moves away from the wide one, and the bars stop matching.
+
+With the script I did all eight waves at 21 amounts of bend, on the C below middle C. I counted every overtone that's within 40 dB of the loudest. The biggest difference was 0.3 dB, and it was on one of the quietest ones. It comes from the chip rounding everything to whole numbers, which leaves tiny steps in its waves. MAGPIE doesn't round, so its waves are smooth.
+
+This only covers the waves. The chip's output also goes through some electronics on its way out of the synth, and I haven't measured that, because I don't have recordings of a real one to measure. How the bend moves over time isn't copied either. MAGPIE has its own knobs for that.
+
+These have all been files that MAGPIE loads. In [the last post](../add-a-button-with-a-test/) we'll change MAGPIE's own code.

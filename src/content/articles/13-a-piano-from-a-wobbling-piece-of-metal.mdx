@@ -22,8 +22,8 @@ toc:
     label: "The code"
   - id: "low-notes-swing-further"
     label: "Low notes swing further"
-  - id: "checking-it-against-a-real-one"
-    label: "Checking it against a real one"
+  - id: "how-i-compared-it-with-a-real-one"
+    label: "How I compared it with a real one"
   - id: "try-it"
     label: "Try it"
   - id: "the-other-keyboards-in-magpie"
@@ -32,7 +32,7 @@ toc:
 
 A Rhodes is an electric piano, and you've probably heard one on a soul record from the seventies. It's soft and round when it's played gently. When it's played hard it gets a growl to it, which players call bark.
 
-I wanted one in MAGPIE. The electric pianos I had were made by ear, by adjusting a synth until it sounded about right, and next to a recording of a real Rhodes they weren't close. So I read about how the instrument works and wrote code that does the same thing.
+The one in MAGPIE is worked out from how the instrument makes its sound. This post goes through the main part of it, and how I compared it with a real one.
 
 ## Where it came from
 
@@ -106,11 +106,22 @@ At 200 Hz it's 1.7. Lower notes get more, up to a limit of 4, and higher notes g
 
 The 1.7 and the 0.78 come from measurements. I took recordings of a real Rhodes, worked out how far the tine must have been swinging on each note to give those overtones, and found the line that fitted best. There's nothing from the recordings in MAGPIE itself.
 
-## Checking it against a real one
+## How I compared it with a real one
 
-It's hard to judge this by ear, because you get used to whatever you've been listening to. So I compared the numbers. For the same notes, I measured how loud each overtone was in the recording and in my version, and took the difference.
+It's hard to judge this by ear, because you get used to whatever you've been listening to. So I used the same tools as for [the drums](../make-a-drum-in-ten-lines/): ffmpeg to read the recordings, and a Python script with NumPy to measure them.
 
-The electric pianos I'd made by ear were off by about 24 dB for each overtone on average. This one is off by about 6 dB, so it's much closer, but you could still tell them apart. A real one also has a wooden case, worn hammers and tines that aren't all quite in tune, and I haven't tried to copy those.
+For each note, the script takes a piece of the recording and does a Fourier transform on it, which gives a level for every pitch in it. Then it reads off the level at the note, at twice the note, three times and so on, because that's where the overtones are. It does the same to the note from MAGPIE, lines the two up so they're equally loud, and takes the difference.
+
+The part that reads the overtones looks like this:
+
+```python
+piece  = sound[start:start + 32768] * np.hanning(32768)
+levels = np.abs(np.fft.rfft(piece))
+pitch  = np.fft.rfftfreq(32768, 1 / 44100)
+overtones = [levels[np.abs(pitch - note * n).argmin()] for n in range(1, 9)]
+```
+
+On average, each overtone is about 6 dB away from the real one. That's close, but you could still tell them apart. A real one also has a wooden case, worn hammers and tines that aren't all quite in tune, and I haven't tried to copy those.
 
 ## Try it
 
@@ -126,10 +137,10 @@ Then try changing it. Press **Play it** after each change:
 
 ## The other keyboards in MAGPIE
 
-[`reeds.syn`](https://github.com/thoughtgrain/magpie/blob/main/firmware/modules/reeds.syn) is a Wurlitzer, the other famous electric piano. It came out in 1954, before the full-size Rhodes, and was designed for teaching a whole classroom at once on headphones. Ray Charles used one on *What'd I Say*. It has a flat reed between two metal plates where the Rhodes has a tine and a magnet, so the code is similar with a different curve.
+[`reeds.syn`](https://github.com/thoughtgrain/magpie/blob/main/firmware/modules/reeds.syn) is a Wurlitzer, the other famous electric piano. It came out in 1954, before the full-size Rhodes, and was designed for teaching a whole classroom at once on headphones. Ray Charles used one on *What'd I Say*. It has a flat reed between two metal plates where the Rhodes has a tine and a magnet, so the code is similar with a different curve. The recordings I measured for it were of an EP200.
 
-[`piano.syn`](https://github.com/thoughtgrain/magpie/blob/main/firmware/modules/piano.syn) is a grand piano, with hammers hitting strings. That idea goes back to about 1700. A harpsichord plucks its strings, so every note is about as loud as the last, however you press the key. Bartolomeo Cristofori, an instrument maker in Florence, [built one with hammers](https://www.metmuseum.org/essays/the-piano-the-pianofortes-of-bartolomeo-cristofori-1655-1731), so a harder press made a louder note. People described it as playing *piano e forte*, soft and loud, and the name stuck.
+[`piano.syn`](https://github.com/thoughtgrain/magpie/blob/main/firmware/modules/piano.syn) is a grand piano, with hammers hitting strings. That idea goes back to about 1700. A harpsichord plucks its strings, so every note is about as loud as the last, however you press the key. Bartolomeo Cristofori, an instrument maker in Florence, [built one with hammers](https://www.metmuseum.org/essays/the-piano-the-pianofortes-of-bartolomeo-cristofori-1655-1731), so a harder press made a louder note. People described it as playing *piano e forte*, soft and loud, and the name stuck. The one I measured is a Steinway.
 
 [`tonewheel.syn`](https://github.com/thoughtgrain/magpie/blob/main/firmware/modules/tonewheel.syn) is based on a Hammond organ. Laurens Hammond made electric clocks, and in 1935 he used a similar motor to turn a shaft of steel wheels, with each wheel making one note in front of a magnet. It's the same kind of pickup as the Rhodes. He [sold them to churches](https://www.lindahall.org/about/news/scientist-of-the-day/laurens-hammond/) as a cheaper pipe organ, until jazz players like Jimmy Smith took them up in the 1950s. The spinning speaker you usually hear with one was made by somebody else, Don Leslie, and Hammond [wouldn't make its organs work with it](https://www.sfjazz.org/onthecorner/five-things-know-about-hammond-b3-organ).
 
-All of these are files that MAGPIE loads. In [the last post](../add-a-button-with-a-test/) we'll change MAGPIE's own code.
+All of these are files that MAGPIE loads. In [the next post](../bend-a-sine-like-a-casio/) we'll write another one, a Casio synth from the eighties.

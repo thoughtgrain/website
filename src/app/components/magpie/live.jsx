@@ -14,7 +14,7 @@
 import { useMemo, useState } from 'react';
 
 import {
-  DRUM_STEPS, RATE, drum, harmonics, outline, pickup, tine, tineAt,
+  CZ_LINE, CZ_STEP, DRUM_STEPS, RATE, bendAt, bentSine, chipSine, cz, czLine, drum, harmonics, outline, pickup, readAt, steady, tine, tineAt,
 } from '../../lib/magpie-dsp.js';
 import { useAnnouncer, useLive } from '../minty/hooks';
 import { Frame, Range, Seg } from '../minty/parts';
@@ -439,7 +439,182 @@ export function TineLab({ caption }) {
   );
 }
 
-/* ---------------------------------------------------- 5: backwards, with a test */
+/* ---------------------------------------------------------------- 5: the CZ */
+
+const SHAPES = {
+  saw: ['Saw', 'It rushes up the first half of the sine and strolls through the second'],
+  square: ['Square', 'It rushes, waits at the top, rushes again and waits at the bottom'],
+  pulse: ['Pulse', 'It rushes through the whole sine, then waits for the next one'],
+  reso: ['Resonance', 'It keeps an even speed, but fits several sines into one wave and fades them out'],
+};
+const CZ_HZ = 130.81;
+
+/** A sine, read at uneven speed. */
+export function PhaseLab({ caption }) {
+  const live = useLive();
+  const [shape, setShape] = useState('saw');
+  const [bend, setBend] = useState(70);
+  const { said, say, sayLater } = useAnnouncer();
+  const player = usePlayer();
+  const bent = bend / 100;
+  const levels = useMemo(() => harmonics(cz({ hz: CZ_HZ, shape, bend: bent, still: true, seconds: 0.1 }), CZ_HZ, 16), [shape, bent]);
+  const strong = levels.filter((x) => x > -40).length;
+  const read = bend === 0
+    ? `BEND is at 0, so ${shape === 'reso' ? 'there’s one sine in each wave, fading as it goes' : 'it reads at an even speed and you get the sine back'}.`
+    : `${SHAPES[shape][1]}. ${strong === 16 ? 'All 16' : strong} of the first 16 overtones are loud enough to matter.`;
+  const places = Array.from({ length: 401 }, (_, i) => i / 401);
+  const most = shape === 'reso' ? 1 + bent * 24 : 1;
+  const path = places.map((p, i) => `${i ? 'L' : 'M'}${(p * 300).toFixed(1)},${(138 - (readAt(shape, p, bent, CZ_HZ) / most) * 116).toFixed(1)}`).join('');
+  const wave = [...places, ...places].map((p, i) => `${i ? 'L' : 'M'}${(340 + (i / 802) * 300).toFixed(1)},${(80 - bentSine(shape, p, bent, CZ_HZ) * 56).toFixed(1)}`).join('');
+  return (
+    <Frame
+      kind="pg-phase" live={live} said={said} caption={caption} readout={read}
+      table={{ head: ['overtone', 'level'], rows: levels.map((x, i) => [i ? `${i + 1} times the note` : 'the note itself', `${minus(x.toFixed(0))} dB`]) }}
+      controls={(
+        <>
+          <Range k="bend" label="BEND" value={bend} min={0} max={100} step={1} format={whole} onChange={(v) => { setBend(v); sayLater(`BEND ${v}`); }} />
+          <Seg k="shape" label="Shape" value={shape} options={Object.entries(SHAPES).map(([k, v]) => [k, v[0]])} onSelect={(v) => { setShape(v); say(`${SHAPES[v][0]}. ${SHAPES[v][1]}.`); }} />
+          <Play player={player} make={() => cz({ hz: CZ_HZ, shape, bend: bent, settle: 0.9, seconds: 2 })} label="Play a note" />
+        </>
+      )}
+    >
+      <div className="mfig__chart">
+        <svg viewBox="0 0 640 262" role="img" aria-label={`Left: how far through the sine it has read, across one wave. A straight diagonal is an even speed. Right: two turns of the wave that comes out. Below: its first 16 overtones. ${read}`}>
+          <text className="maxis" x="0" y="10">how far through the sine</text>
+          <text className="maxis" x="340" y="10">what comes out</text>
+          <line className="mgrid" x1="0" x2="300" y1="138" y2="138" />
+          <line className="mgrid" x1="340" x2="640" y1="80" y2="80" />
+          {shape !== 'reso' && <line className="pg-line" x1="0" x2="300" y1="138" y2="22" strokeDasharray="3 4" />}
+          <path className="mline mc-accent" d={path} />
+          <path className="mline mc-accent" d={wave} />
+          {levels.map((x, i) => {
+            const h = Math.max(1, (60 + x) * 1.45);
+            return (
+              <g key={i}>
+                <rect className={x > -40 ? 'pg-bar is-loud' : 'pg-bar'} x={i * 40 + 4} y={240 - h} width="32" height={h} />
+                <text className="mtick" x={i * 40 + 20} y="256" textAnchor="middle">{i ? i + 1 : 'note'}</text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    </Frame>
+  );
+}
+
+const CZ_MOVES = {
+  still: 'The wave stays as bent as it started, so every note is one steady buzz',
+  fall: 'Each note starts bright and settles, like a plucked string',
+  bounce: 'The bend opens again on every half beat, a bit less each time',
+};
+
+/** The same bass line, with the bend moving in different ways. */
+export function CzFunk({ caption }) {
+  const live = useLive();
+  const [move, setMove] = useState('bounce');
+  const [ring, setRing] = useState('off');
+  const { said, say } = useAnnouncer();
+  const player = usePlayer();
+  const how = { bend: 0.9, settle: 0.7, bounce: move === 'bounce', still: move === 'still' };
+  const read = `${CZ_MOVES[move]}.${ring === 'on' ? ' The second voice multiplies it, which adds the metal.' : ''}`;
+  const high = Math.max(...CZ_LINE.map((n) => n[2]));
+  const low = Math.min(...CZ_LINE.map((n) => n[2]));
+  return (
+    <Frame
+      kind="pg-funk" live={live} said={said} caption={caption} readout={read}
+      controls={(
+        <>
+          <Seg k="move" label="The bend" value={move} options={[['still', 'Stays'], ['fall', 'Falls'], ['bounce', 'Bounces']]} onSelect={(v) => { setMove(v); say(CZ_MOVES[v]); }} />
+          <Seg k="ring" label="Ring modulation" value={ring} options={[['off', 'No ring mod'], ['on', 'Ring mod']]} onSelect={(v) => { setRing(v); say(`Ring modulation ${v}`); }} />
+          <Play player={player} make={() => czLine({ ...how, ring: ring === 'on' ? 0.6 : 0 })} label="Play the bass line" />
+        </>
+      )}
+    >
+      <div className="mfig__chart">
+        <svg viewBox="0 0 640 190" role="img" aria-label={`Two bars of a bass line, eight notes. Under each note, how bent its wave is from start to end. ${read}`}>
+          <text className="maxis" x="0" y="10">the notes</text>
+          <text className="maxis" x="0" y="76">how bent the wave is</text>
+          <line className="mgrid" x1="0" x2="640" y1="184" y2="184" />
+          {CZ_LINE.map(([at, long, key]) => {
+            const x = at * 20;
+            const w = long * 20 - 3;
+            const top = Array.from({ length: 81 }, (_, i) => i / 80).map((q) => {
+              const age = q * 0.999 * long * CZ_STEP;
+              return `${(x + q * w).toFixed(1)},${(184 - (how.still ? how.bend : bendAt(age, how)) * 100).toFixed(1)}`;
+            });
+            return (
+              <g key={at}>
+                <rect className="pg-bar is-loud" x={x} y={50 - ((key - low) / (high - low)) * 30} width={w} height="6" />
+                <path className="pg-wave" d={`M${x},184L${top.join('L')}L${x + w},184Z`} />
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    </Frame>
+  );
+}
+
+const EIGHT = [['saw', 'Saw'], ['square', 'Square'], ['pulse', 'Pulse'], ['double', 'Double sine'], ['sawpls', 'Saw-pulse'], ['reso', 'Resonance 1'], ['reso2', 'Resonance 2'], ['reso3', 'Resonance 3']];
+const NEAR = -40;
+
+/** The CZ's chip and MAGPIE making the same wave, measured the way the post does it. */
+export function CzCompare({ caption }) {
+  const live = useLive();
+  const [shape, setShape] = useState('saw');
+  const [bend, setBend] = useState(75);
+  const [off, setOff] = useState(0);
+  const { said, say, sayLater } = useAnnouncer();
+  const player = usePlayer();
+  const bent = bend / 100;
+  const mine = Math.max(0, bent - off / 100);
+  const chip = useMemo(() => harmonics(steady(chipSine, shape, bent, CZ_HZ, 0.4), CZ_HZ, 16, 50), [shape, bent]);
+  const ours = useMemo(() => harmonics(steady(bentSine, shape, mine, CZ_HZ, 0.4), CZ_HZ, 16, 50), [shape, mine]);
+  const counted = chip.map((x) => x > NEAR);
+  const worst = Math.max(...chip.map((x, i) => (counted[i] ? Math.abs(x - ours[i]) : 0)));
+  const total = counted.filter(Boolean).length;
+  const apart = worst < 0.005 ? 'less than 0.01' : worst.toFixed(worst < 1 ? 2 : 1);
+  const read = `${total === 1 ? 'Only the note itself is' : `${total} of the first 16 overtones are`} loud enough to count. The biggest difference is ${apart} dB${worst > 1 ? ', which you could hear' : ', which is too small to hear'}.`;
+  const line = (make, b, mid, tall) => Array.from({ length: 802 }, (_, i) => `${i ? 'L' : 'M'}${(i / 801 * 640).toFixed(1)},${(mid - make(shape, (i / 401) % 1, b, CZ_HZ) * tall).toFixed(1)}`).join('');
+  return (
+    <Frame
+      kind="pg-compare" live={live} said={said} caption={caption} readout={read}
+      table={{ head: ['overtone', 'CZ chip', 'MAGPIE', 'difference'], rows: chip.map((x, i) => [i ? `${i + 1} times the note` : 'the note itself', `${minus(x.toFixed(2))} dB`, `${minus(ours[i].toFixed(2))} dB`, counted[i] ? `${Math.abs(x - ours[i]).toFixed(2)} dB` : 'too quiet to count']) }}
+      controls={(
+        <>
+          <Seg k="shape" label="Wave" value={shape} options={EIGHT} onSelect={(v) => { setShape(v); say(EIGHT.find(([k]) => k === v)[1]); }} />
+          <Range k="bend" label="BEND" value={bend} min={0} max={100} step={1} format={whole} onChange={(v) => { setBend(v); sayLater(`BEND ${v}`); }} />
+          <Range k="off" label="MAGPIE BENT LESS BY" value={off} min={0} max={30} step={1} format={whole} onChange={(v) => { setOff(v); sayLater(`MAGPIE bent less by ${v}`); }} />
+          <Play player={player} make={() => steady(chipSine, shape, bent, CZ_HZ, 1.2)} label="Play the chip" />
+          <Play player={player} make={() => steady(bentSine, shape, mine, CZ_HZ, 1.2)} label="Play MAGPIE" />
+        </>
+      )}
+    >
+      <div className="mfig__chart">
+        <svg viewBox="0 0 640 284" role="img" aria-label={`Two turns of the wave, the CZ chip’s as a wide pale line and MAGPIE’s as a thin line on top. Below, the first 16 overtones of each, side by side. ${read}`}>
+          <text className="maxis" x="0" y="10">the wave: wide line is the chip, thin line is MAGPIE</text>
+          <line className="mgrid" x1="0" x2="640" y1="76" y2="76" />
+          <path className="pg-chip" d={line(chipSine, bent, 76, 52)} />
+          <path className="mline mc-accent" d={line(bentSine, mine, 76, 52)} />
+          <text className="maxis" x="0" y="154">the overtones: chip on the left, MAGPIE on the right</text>
+          {chip.map((x, i) => {
+            const a = Math.max(1, (60 + x) * 1.6);
+            const b = Math.max(1, (60 + ours[i]) * 1.6);
+            return (
+              <g key={i}>
+                <rect className="pg-chipbar" x={i * 40 + 4} y={262 - a} width="15" height={a} />
+                <rect className="pg-bar is-loud" x={i * 40 + 21} y={262 - b} width="15" height={b} />
+                <text className="mtick" x={i * 40 + 20} y="278" textAnchor="middle">{i ? i + 1 : 'note'}</text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    </Frame>
+  );
+}
+
+/* ---------------------------------------------------- 6: backwards, with a test */
 
 const PATTERNS = {
   short: { label: 'Short notes', notes: [{ s: 0, n: 1 }, { s: 3, n: 1 }, { s: 4, n: 1 }, { s: 10, n: 1 }] },
@@ -493,5 +668,5 @@ export function ReverseLab({ caption }) {
 
 /** What islands/client.jsx hydrates for the `magpie/…` islands. */
 export const islands = {
-  SetupSteps, OneSource, PadBytes, PadPath, Deadline, FadeShape, DrumMaker, TineLab, ReverseLab,
+  SetupSteps, OneSource, PadBytes, PadPath, Deadline, FadeShape, DrumMaker, TineLab, PhaseLab, CzFunk, CzCompare, ReverseLab,
 };

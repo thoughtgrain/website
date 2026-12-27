@@ -74,6 +74,10 @@
 .pg-bar { fill: var(--mc-context); fill-opacity: 0.4; }
 .pg-bar.is-loud { fill: var(--mc-accent); fill-opacity: 1; }
 
+/* The chip in the CZ comparison: a wide line under MAGPIE's thin one. */
+.pg-chip { fill: none; stroke: var(--mc-context); stroke-opacity: 0.6; stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; }
+.pg-chipbar { fill: var(--mc-context); }
+
 /* ---- Backwards ---- */
 .pg-grid { display: block; width: 100%; height: auto; }
 .pg-cell { fill: var(--bg-sunken); stroke: var(--border-strong); stroke-width: 1; }
