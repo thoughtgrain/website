@@ -20,6 +20,8 @@ toc:
     label: "Add a click"
   - id: "the-whole-file"
     label: "The whole file"
+  - id: "the-drum-machine-this-comes-from"
+    label: "The drum machine this comes from"
   - id: "play-it-in-magpie"
     label: "Play it in MAGPIE"
   - id: "things-to-change"
@@ -120,6 +122,14 @@ out   = soft(body * 1.6 + click)
 The first five lines are the name, a description, and where the knobs start. The other five make the sound.
 
 It's written in a small language I made for MAGPIE, so it won't look exactly like other code you find. You can't crash MAGPIE with it. If you make a mistake it tells you which line, and the drum you had before keeps playing.
+
+## The drum machine this comes from
+
+This is close to how the kick works in the Roland TR-808, a drum machine from 1980. It didn't have recordings of drums in it. Each sound came from a small circuit, and the kick was a hum that dropped in pitch and faded out.
+
+Other drum machines of the time did use recordings, and sounded more like a drummer, so [not many people wanted an 808](https://www.roland.com/nz/promos/808day/). Roland made about 12,000 of them, and stopped when it couldn't get [one of the transistors](https://www.roland.com/ca/promos/808day/) any more. Then they turned up second-hand for much less than they'd cost new, and people making hip-hop and techno bought them. You can hear one on Afrika Bambaataa's *Planet Rock* and Marvin Gaye's *Sexual Healing*.
+
+If you turn DECAY all the way up in the figure and take TONE down, you'll get something like the long 808 kick that people play bass lines with. The MAGPIE docs have [more about the 808 and the other drum machines it copies](https://thoughtgrain.github.io/magpie/spec/24-the-real-ones/).
 
 ## Play it in MAGPIE
 

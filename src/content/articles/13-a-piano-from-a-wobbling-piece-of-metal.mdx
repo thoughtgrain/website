@@ -10,6 +10,8 @@ tag1: "Code"
 tag2: "Audio"
 tag3: "Interactive"
 toc:
+  - id: "where-it-came-from"
+    label: "Where it came from"
   - id: "how-a-rhodes-works"
     label: "How a Rhodes works"
   - id: "the-tine-by-itself"
@@ -29,6 +31,14 @@ toc:
 A Rhodes is an electric piano, and you've probably heard one on a soul record from the seventies. It's soft and round when it's played gently. When it's played hard it gets a growl to it, which players call bark.
 
 I wanted one in MAGPIE. The electric pianos I had were made by ear, by adjusting a synth until it sounded about right, and next to a recording of a real Rhodes they weren't close. So I read about how the instrument works and wrote code that does the same thing.
+
+## Where it came from
+
+Harold Rhodes was a piano teacher. During the Second World War he joined the US Army Air Corps, and gave piano lessons to wounded servicemen as part of their treatment. They couldn't get to a piano, so he built small ones they could play in bed, [using aluminum tubing left over from B-17 bombers](https://rhodesmusic.com/the-history-of-rhodes). Those weren't electric. The hammers hit pieces of tube, like a xylophone.
+
+After the war he made an electric version for schools, and later he worked with Leo Fender, who's better known for guitars. The full-size Fender Rhodes came out in 1965, and a model that bands could carry followed in 1970. You can hear a Rhodes on Miles Davis's *In a Silent Way*, The Doors' *Riders on the Storm* and Stevie Wonder's *You Are the Sunshine of My Life*.
+
+In the 1980s digital synths took over. They were lighter, and some came with an imitation of a Rhodes built in. The last of the originals was made in 1984. The one I measured for MAGPIE is from 1977.
 
 ## How a Rhodes works
 
@@ -112,6 +122,6 @@ Then try changing it. Press **Play it** after each change:
 - **Remove the `^ 2` from the `pickup` line.** The hump gets wider, so there's less bending and less bark.
 - **Change the `0.78` in the `most` line to `0`.** Now every tine swings as far as the others, and the high notes bark too.
 
-There's also [`reeds.syn`](https://github.com/thoughtgrain/magpie/blob/main/firmware/modules/reeds.syn), which is a Wurlitzer. It has a flat reed between two metal plates where the Rhodes has a tine and a magnet, so the code is similar with a different curve.
+There's also [`reeds.syn`](https://github.com/thoughtgrain/magpie/blob/main/firmware/modules/reeds.syn), which is a Wurlitzer, the other famous electric piano. It came out in 1954, before the full-size Rhodes, and was designed for teaching a whole classroom at once on headphones. Ray Charles used one on *What'd I Say*. It has a flat reed between two metal plates where the Rhodes has a tine and a magnet, so the code is similar with a different curve. There's more about both in [the MAGPIE docs](https://thoughtgrain.github.io/magpie/spec/24-the-real-ones/).
 
 Both of these are files that MAGPIE loads. In [the last post](../add-a-button-with-a-test/) we'll change MAGPIE's own code.
