@@ -4,7 +4,7 @@ kind: Essay
 series: "Taking MAGPIE apart"
 seriesPart: 2
 title: "What happens when you hit a pad"
-summary: "Your finger lands, and there's a sound. In between, a hit turns into three numbers, passes through six places in the code, and has to be ready before a deadline that comes round 344 times a second. Let's follow it."
+summary: "A pad on an MPC Sample only sends three numbers. This follows them through six pieces of code until they turn into sound, and explains why the sound and the screen have to run separately."
 date: "27 December 2026"
 tag1: "Code"
 tag2: "Audio"
@@ -12,95 +12,86 @@ tag3: "Interactive"
 toc:
   - id: "three-numbers"
     label: "Three numbers"
-  - id: "six-places"
-    label: "Six places"
-  - id: "nothing-has-made-a-sound-yet"
-    label: "Nothing has made a sound yet"
-  - id: "two-people-in-one-kitchen"
-    label: "Two people in one kitchen"
-  - id: "how-to-read-code-you-didnt-write"
-    label: "How to read code you didn't write"
+  - id: "six-places-in-the-code"
+    label: "Six places in the code"
+  - id: "where-the-sound-gets-made"
+    label: "Where the sound gets made"
+  - id: "when-two-threads-want-the-same-thing"
+    label: "When two threads want the same thing"
+  - id: "try-following-something-else"
+    label: "Try following something else"
 ---
 
-Hit a drum and it makes a sound because you hit it. Hit a rubber pad and nothing should happen at all. There's no skin, no wood and no air to push. It's a rubber square.
+If you hit a real drum, the skin moves the air and you hear it. If you hit a rubber pad you get a dull thud, and any other sound has to come from a program that noticed the hit and played something.
 
-So when a sound does come out, *something* decided to make one. This post is a slow-motion replay of that decision. We won't write any code. We're going to read some, which is most of what programmers do all day.
+In this post we'll follow one hit through MAGPIE's code, from the pad to the speaker. You won't need to write anything.
 
 ## Three numbers
 
-Under each pad is a sensor, and next to the sensors is a tiny chip whose only job is to watch them. When you hit one, the chip sends the main computer a message.
+There's a sensor under each pad, and a small chip that watches all of them. When you hit one, the chip sends three numbers to the main processor. Pick a pad to see which.
 
-You might expect something like "pad four was hit quite hard". What it sends is three numbers. Try it.
+<PadBytes caption="These are the numbers MAGPIE gets. They're MIDI, which synths and drum machines have used to talk to each other since 1983." />
 
-<PadBytes caption="These are the real numbers. The language is called MIDI. It's from 1983, and nearly every electronic instrument still speaks it." />
+They're written in **hexadecimal**, which counts in sixteens instead of tens: after 9 it goes A, B, C, up to F, and then 10. Programmers use it because two hexadecimal digits are exactly one **byte**, and a byte is the usual size for a small number in a computer. You don't have to learn to read it.
 
-The numbers are written in **hexadecimal**, which is counting with sixteen digits instead of ten: after 9 comes A, then B, up to F. Programmers like it because each pair of digits is exactly one **byte**, the smallest piece of data a computer passes around. You don't need to be able to read it. You just need to not be scared of it when it turns up.
+The pad numbers look out of order. Pad 1 sends 37 and pad 2 sends 36, because that's the layout Akai has used on its MPCs for years, and MAGPIE has a table to turn them back into 1 to 16.
 
-Notice that the pads aren't numbered in any sensible order. Pad 1 is 37 and pad 2 is 36. That's how MPCs have done it since the eighties, and now everything has to know about it. Every old system has something like that in it somewhere.
+## Six places in the code
 
-## Six places
+From there the hit goes through six pieces of code before you hear anything.
 
-Those three numbers go into the program at one end, and a sound comes out of the other. On the way they pass through six places, and each one knows a bit more than the one before.
+<PadPath caption="The file names are real. I've shortened the code to the lines that matter, and put dots where I left something out." />
 
-<PadPath caption="The real files, with the code trimmed down to the line that matters. Dots mean I've left something out." />
+The file names start with `hal`, then `ui`, then `engine`. Those are folders, and each one has a separate job:
 
-Read down the "in" line as you go. It starts in a folder called `hal`, moves to `ui`, and ends up in `engine`. Those are three separate worlds:
+- **`hal`** talks to the hardware. It turns the three numbers into "pad 4 went down, this hard".
+- **`ui`** knows which screen you're on, so it decides what pad 4 does there.
+- **`engine`** plays the music. It gets told to start a note, and doesn't know a pad was involved.
 
-- **`hal`** knows about the hardware, and nothing about music.
-- **`ui`** knows which screen you're on and what you meant.
-- **`engine`** knows about sound, and has never heard of a pad.
+Because they're separate, one can be swapped without changing the others. The browser version doesn't have any hardware, so your mouse click takes the place of the first step and the rest of the code runs as normal. The tests do something similar. To check that pad 4 plays the rim shot, a test sends `99 52 64` and looks at what the engine did.
 
-Why bother? Because of what it lets you swap. In the browser there's no hardware, so the mouse sends the same three numbers and nothing after step one can tell the difference. And when a test wants to check that pad 4 plays a rim shot, it doesn't need a robot finger. It sends `99 52 64` and looks at what comes out.
+The second step, **Doubt**, is there because of a bug. When you turn a knob firmly the whole panel shakes a little, and the chip sometimes reports a light hit on a pad you didn't touch. MAGPIE used to believe it, and would jump to another screen while you were turning a knob. Now it ignores hits that are too light, and it's stricter while a knob is moving.
 
-Good code is mostly this: **drawing lines so that each part can stay ignorant of the others.**
+## Where the sound gets made
 
-My favourite of the six is **Doubt**. Your hands are bigger than the buttons. Turn a knob firmly and the whole panel shakes, and the sensors report hits that nobody made. For a while MAGPIE believed them, and it used to change screens by itself like a haunted house. Now it asks a few questions first.
+In step five the instrument is told to start a note, but nothing plays yet. It only stores the note. The sound is made in step six, by a different part of the program that's always running.
 
-## Nothing has made a sound yet
+Digital sound is a list of numbers, 44,100 of them for every second, and each one says where the speaker cone should be at that moment. The speaker can't wait for the next number. If the list runs out, even briefly, you hear a click.
 
-Look again at step five. The instrument was told a note has begun, and it *made a note of it*. That's all. If the program stopped there, you'd hear nothing.
+MAGPIE makes the numbers 128 at a time. Each block of 128 lasts 2.9 milliseconds, so it has 2.9 milliseconds to work out the next one.
 
-To see why, you need to know what digital sound is. It's a list of numbers that says where the speaker's cone should be, 44,100 times a second. Push it out, pull it back, push it out. If the list runs dry for even a moment, the cone stops where it is and you hear a click.
+<Deadline caption="STRIKE is the drums, LATTICE is a synth, and PIANO is a grand piano. The widths are based on how long each one takes on an MPC Sample. Sending a full picture to the screen takes about 50 milliseconds." />
 
-So somebody has to keep writing that list, forever, without falling behind. MAGPIE writes it 128 numbers at a time. That's one block, and it lasts 2.9 thousandths of a second. Then the next one is due.
+The sounds fit with plenty of time left. Now set the last control to **The same one**.
 
-<Deadline caption="STRIKE is the drums, LATTICE a synth, PIANO a grand piano. The sizes come from running them on the box. A whole picture takes about 50 milliseconds to reach the screen." />
+Sending one picture to the screen takes as long as seventeen blocks of sound. If the program did one thing at a time, the sound would stop every time the screen changed. So MAGPIE does both at once, using two **threads**. A thread is a part of a program that runs at the same time as the other parts. One thread makes the sound and does nothing else, and another handles the buttons, the pads and what's on the screen.
 
-Turn everything on and there's still room to spare. Now switch the last control to **the same one**.
+That's why the note had to be stored in step five. The thread that handles the pads writes it down, and the sound thread finds it when it starts its next block, at most 2.9 milliseconds later.
 
-The screen is slow. Sending it one picture takes longer than seventeen blocks of sound. If the same worker did both jobs, every new picture would leave a hole in the music. So there are two workers, and in a program they're called **threads**. One does the sound and nothing else. The other does everything you can see and touch.
+## When two threads want the same thing
 
-That's also why your note only gets written down. Your finger arrives on one thread, and the sound is made on the other. The next time a block is due, the sound thread looks at the note, sees something new, and starts playing it. That part of the wait is never more than 2.9 milliseconds, which is how long sound takes to cross a metre of air.
+Running two threads causes a new problem. Suppose you swap one effect for another. For a moment the old effect has gone and the new one isn't in place yet. If the sound thread tries to use it at that moment, the program crashes.
 
-## Two people in one kitchen
-
-Two workers sharing one kitchen will sooner or later reach for the same pan.
-
-Say you're swapping one effect for another. For an instant the old one is gone and the new one isn't in place. If the sound thread picks *that* instant to walk in, it reaches for an effect that isn't there and the whole thing falls over.
-
-So there's a key. If you're going to move the furniture, you have to be holding it:
+To prevent that, there's a **lock**. Only one thread can hold it at a time, and you have to be holding it to change anything the sound uses:
 
 ```cpp
 auto g = e_.lock();
 e_.track(t_).mix.mute = true;
 ```
 
-The first line takes the key. The second mutes a track. The key goes back by itself when that piece of code ends. If someone else has it, you wait.
+The first line takes the lock, and the second mutes a track. The lock is released automatically at the end of that block of code. If the other thread has it, you wait until it's free.
 
-But the sound thread *can't* wait long, because of the deadline. So it has its own rule. If the key isn't there, it waits for a moment, and if it still isn't there it plays one block of silence, faded so it doesn't click, and tries again next time. That's 2.9 milliseconds of nothing, and you'd be lucky to catch it.
+The sound thread can't wait for long, because its next block is due. If it can't get the lock in time, it plays one silent block and tries again on the next. It fades into the silence so you don't hear a click, and 2.9 milliseconds is short enough that you probably won't notice.
 
-I think about this a lot. The perfect answer was impossible, so the question became: **what's the least bad thing that can happen, and can I make sure it's that one?**
+## Try following something else
 
-## How to read code you didn't write
+You've now seen how a hit gets from the pad to the speaker, and you only had to look at a few lines in each file. You can do the same with anything else MAGPIE does:
 
-You've just followed one event through a program of 27,000 lines, and you looked at about ten of them. That's the trick to it. Nobody reads a program from top to bottom. You pick one thing that happens, and follow it.
+1. Do the thing, and look for words on the screen when it happens.
+2. Search the code for those words. They're in capitals, as you see them.
+3. Look at the name of the function they're in, and search for that to find what calls it.
+4. Repeat until you get to a button, a knob or a pad.
 
-If you'd like to try that with something else, here's how I'd do it:
+There's also [a guide to working on the code](https://thoughtgrain.github.io/magpie/spec/23-the-code/), with more of this and a list of what's in each file.
 
-1. **Find some words that are on the screen** when it happens, and search the whole project for them.
-2. **Look at the name of the function they're in.** Search for that, to see who calls it.
-3. **Keep going up** until you reach a button.
-
-When you want to go further, there's [a guide to working on the code](https://thoughtgrain.github.io/magpie/spec/23-the-code/). It has a first session to follow, what to read in which order, and a list of where everything is.
-
-Next: we've followed a hit all the way to "make a sound". So let's [make one](../make-a-drum-in-ten-lines/), out of nothing at all.
+In [the next post](../make-a-drum-in-ten-lines/) we'll write a sound for that pad to play.

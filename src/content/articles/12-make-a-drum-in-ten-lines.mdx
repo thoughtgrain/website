@@ -4,82 +4,74 @@ kind: Essay
 series: "Taking MAGPIE apart"
 seriesPart: 3
 title: "Make a drum in ten lines"
-summary: "A kick drum is a hum that dies away while its pitch falls, with a click on the front. That's the whole recipe, and each part is a line of text. Turn the knobs, hear it change, then write your own."
+summary: "A kick drum is a low hum that fades out, with a falling pitch and a click at the start. We'll build one a line at a time, then play it in MAGPIE in your browser."
 date: "27 December 2026"
 tag1: "Code"
 tag2: "Audio"
 tag3: "Interactive"
 toc:
-  - id: "a-wobble"
-    label: "A wobble"
-  - id: "a-fade"
-    label: "A fade"
-  - id: "a-fall"
-    label: "A fall"
-  - id: "a-click"
-    label: "A click"
-  - id: "the-ten-lines"
-    label: "The ten lines"
-  - id: "hear-it-on-the-real-thing"
-    label: "Hear it on the real thing"
-  - id: "make-it-yours"
-    label: "Make it yours"
+  - id: "start-with-a-hum"
+    label: "Start with a hum"
+  - id: "make-it-fade"
+    label: "Make it fade"
+  - id: "make-the-pitch-fall"
+    label: "Make the pitch fall"
+  - id: "add-a-click"
+    label: "Add a click"
+  - id: "the-whole-file"
+    label: "The whole file"
+  - id: "play-it-in-magpie"
+    label: "Play it in MAGPIE"
+  - id: "things-to-change"
+    label: "Things to change"
 ---
 
-Press **Hit it**. (Turn your volume down a little first. Drums start loud.)
+Press **Hit it**. Turn your volume down a little first, because drums start loud.
 
-<DrumMaker start={3} caption="Your browser is working this out as you press the button. There's no recording. It's the same arithmetic MAGPIE does, and I checked: it's the same wave." />
+<DrumMaker start={3} caption="There's no recording here. Your browser works the sound out when you press the button, using the same sums as MAGPIE. I compared the two and the waves match." />
 
-That's a kick drum, and no drum was involved. By the end of this post you'll know what every line in that box means, and you'll have changed most of them.
+The box shows the code for that kick drum. We'll go through it one part at a time, and then you can load it into MAGPIE and change it. You don't need to install anything, because the [browser version](https://thoughtgrain.github.io/magpie/play/) can run it.
 
-You don't need to install anything. When it's time to try it on MAGPIE, we'll use [the one in the browser](https://thoughtgrain.github.io/magpie/play/).
+## Start with a hum
 
-## A wobble
-
-Go back up and choose **1 Wobble**.
-
-It's a hum, and there's one line doing the work:
+Choose **1 Wobble** in the figure. You should hear a low hum, or nothing at all if you're using a phone, because small speakers can't play a note this low. Headphones will help. The code is:
 
 ```drm
 body = sine(50)
 ```
 
-A sound is something moving back and forth quickly. `sine` is the smoothest way to do that, like a pendulum. The number is how many times a second it goes there and back, and we measure that in **hertz**, or Hz. Fifty is very low. A phone speaker can't do it at all, so if you hear nothing, find some headphones.
+Sound is something moving back and forth, and `sine` is the smoothest way to move back and forth. The 50 means it does it fifty times a second, which is written as 50 **hertz**, or 50 Hz.
 
-`body` is just a name I made up, so the next line has something to call it. In code that's a **variable**. You can name them anything, and good names are most of the difference between code you can read next month and code you can't.
+`body` is a name I chose for the result, so the next line can use it. A named value like this is called a **variable**. You could call it anything, but `body` will make more sense to you in a month than `x` will.
 
-## A fade
+## Make it fade
 
-Real things stop. Choose **2 Fade**, and now it's a thud.
+Choose **2 Fade**. Now it stops, and sounds like a soft thud.
 
-How should something fade? The obvious way is to take the same amount off each time: 100, 90, 80, 70. Try it.
+There's more than one way to fade a sound. You could take away the same amount each time, going 100, 90, 80, 70. Or you could halve it each time, going 100, 50, 25, 12. Compare them:
 
-<FadeShape caption="Flip between them and listen to the end of each one." />
+<FadeShape caption="Listen to how each one ends." />
 
-The straight line sounds *wrong*, doesn't it? Like a sound with its throat cut.
+The straight line sounds as if somebody switched it off. Halving sounds natural, because that's how a real drum fades: it loses the same fraction of what's left in each moment.
 
-Things in the world don't lose the same amount each moment. They lose the same **share**: half of what's left, then half of that, then half of that. Coffee cools that way, and so do echoes, and so does every drum ever hit. Your ears have heard it all your life, and they notice when it's missing.
-
-In the drum it looks like this:
+Here's the fade in the code:
 
 ```drm
 body = sine(50) * 0.001 ^ (age / decay)
 ```
 
-From the inside out:
+- `age` is how many seconds it's been since you hit the drum. MAGPIE works that out.
+- `decay` is where the DECAY knob is, in seconds.
+- `^` means "to the power of". At the start `age` is 0, and anything to the power of 0 is 1, so the hum is at full volume. When `age` reaches `decay` it's `0.001 ^ 1`, a thousandth of the volume, which you can't hear.
+- `*` multiplies the hum by that number, which turns it down.
 
-- `age` is how long ago you hit it, in seconds. MAGPIE keeps count for you.
-- `decay` is the DECAY knob, also in seconds.
-- `^` means "multiplied by itself this many times". So when `age` gets as far as `decay`, that's `0.001 ^ 1`, a thousandth, which is as good as silent.
-- `*` multiplies. Multiplying a sound by a number is a **volume control**, and here the number is a hand turning it down.
+So DECAY sets how long the drum takes to die away.
 
-So that line says: *hum at 50, and be gone by the time DECAY is up.* You wrote a knob into it, and you hardly noticed.
+## Make the pitch fall
 
-## A fall
+Choose **3 Fall**. It sounds like a kick drum now.
 
-Choose **3 Fall**. This is my favourite step, because it's where a thud turns into a kick.
-
-When a stick hits a drum, it stretches the skin. A tighter skin has a higher note. Then the skin relaxes, and the note drops back down. It takes a few hundredths of a second, far too quick to hear as a slide. You hear it as *punch*.
+When a beater hits a real drum, it stretches the skin for a moment. A tighter skin makes a higher note, so the note starts high and drops as the skin relaxes. That happens within a few hundredths of a second, so you don't hear a slide, only a harder start to the sound.
 
 ```drm
 drop  = 0.5 ^ (age / 0.012)
@@ -87,32 +79,30 @@ pitch = 50 + tone * 3 * drop
 body  = sine(pitch * tune) * 0.001 ^ (age / decay)
 ```
 
-`drop` is the same halving trick again. It starts at 1 and halves every twelve thousandths of a second. So `pitch` starts at 50 *plus something*, and the something melts away.
+`drop` starts at 1 and halves every 0.012 seconds. `pitch` uses it to add something to 50: with TONE at 50 it starts at 200 Hz, and falls back to 50 as `drop` gets close to 0. Then `body` uses `pitch` where it had a plain 50 before.
 
-How big is it? That's up to TONE. Take it down to 0 and you're back to the thud. Take it to 100 and it snaps.
+With TONE at 0 there's no fall, and you're back to the thud. At 100 it starts at 350 Hz and has a much sharper attack.
 
-You've now seen the most useful idea in this whole post: **work out a number, give it a name, and use it to move something else.** Nearly every sound you've ever liked is that, a few layers deep.
+`tune` is the TUNE knob. It's 1 when the knob's in the middle, and it moves the whole drum up or down.
 
-(`tune` is the TUNE knob. It's 1 unless you turn it, and multiplying by it moves the whole drum up or down.)
+A lot of sound design is done this way. You make a number that changes over time, and use it to control something: here, one controls the volume and another controls the pitch.
 
-## A click
+## Add a click
 
-Listen to step 3 on your phone. It's nearly gone, because small speakers can't move that slowly. Producers have known this for decades, and the fix is to put something high on the front.
+If you play step 3 on a phone, there's not much left of it. The usual fix is to add something high at the start, and that's what the last part does:
 
 ```drm
 click = noise() * 0.001 ^ (age / 0.004) * snap / 100
 out   = soft(body * 1.6 + click)
 ```
 
-`noise()` is hiss, like rain on a roof. This one's gone in four thousandths of a second. You don't hear it as hiss. You hear the beater get *harder*.
+`noise()` is hiss, like a radio between stations. This one fades out in 0.004 seconds, so it sounds like a click, or like the beater touching the skin. SNAP sets how loud it is.
 
-Then `out` is what goes to the speaker. The two parts are added together, and `soft` rounds off anything too loud, the way a small amplifier does when it's working hard. The `1.6` pushes the hum into it on purpose, and that's the warmth.
+`out` is what goes to the speaker. It adds the two parts together, and `soft` rounds off the loudest peaks, the way a small amplifier does when you turn it up. Multiplying `body` by 1.6 pushes it harder into that, which makes it a bit warmer.
 
-Turn SNAP to 0, then to 100, and it's two different drums.
+Try SNAP at 0 and then at 100.
 
-## The ten lines
-
-Here's all of it:
+## The whole file
 
 ```drm
 name  THUMP
@@ -127,33 +117,31 @@ click = noise() * 0.001 ^ (age / 0.004) * snap / 100
 out   = soft(body * 1.6 + click)
 ```
 
-The first five are paperwork: what it's called, and where its knobs start. The last five are a drum.
+The first five lines are the name, a description, and where the knobs start. The other five make the sound.
 
-This isn't C++ or Python, by the way. It's a tiny language I made for MAGPIE, with no loops, no memory and no way to crash. The worst thing you can write in it is something that sounds bad, and I've done that plenty.
+It's written in a small language I made for MAGPIE, so it won't look exactly like other code you find. You can't crash MAGPIE with it. If you make a mistake it tells you which line, and the drum you had before keeps playing.
 
-## Hear it on the real thing
+## Play it in MAGPIE
 
 1. Open [MAGPIE in the browser](https://thoughtgrain.github.io/magpie/play/) and press **Start sound**.
-2. Click **pad 1**, at the bottom left. That's the kick, and it's the drum you'll be replacing.
-3. Scroll down to **Write your own**. Clear the box, paste in the ten lines, and call the file `thump.drm`.
+2. Click **pad 1**, at the bottom left. That's the kick you're going to replace.
+3. Scroll down to **Write your own**. Clear the box, paste in the ten lines, and name the file `thump.drm`.
 4. Press **Play it**, then hit pad 1.
-5. Press **PLAY**. There's a beat in there already, and now it's *your* kick in it.
+5. Press **PLAY**. There's already a beat in there, and it uses your kick now.
 
-The knobs under the little screen are connected. Hold SHIFT and turn the first one, and that's DECAY. (Right-click SHIFT to keep it held down, or on a phone, press it until it stays.) It won't jump: nothing changes until the knob passes where the setting already is.
+The knobs work too. DECAY is the first knob with SHIFT held. To hold SHIFT down, right-click it, or press and hold it on a phone. The value won't move until the knob passes where the setting is now, so keep turning if nothing seems to happen.
 
-If you've got an MPC Sample running MAGPIE, press **Save the file** and put it in `MAGPIE/modules` on the card. Then hit the kick, press the right-hand button above the screen, and choose THUMP from the list.
+If you have an MPC Sample with MAGPIE on it, press **Save the file** and copy it to `MAGPIE/modules` on the SD card. Hit the kick, press the right-hand button above the screen, and choose THUMP from the list.
 
-## Make it yours
+## Things to change
 
-Change a number. Any of them. Then hit it again.
+- **The 50 in the `pitch` line** is the note it falls to. Try 40 for something deeper, or 90 for a tom.
+- **The 0.012** is how fast it falls. At 0.05 it's slow enough to hear as a slide.
+- **For a woodblock**, use two high notes that don't fit together, and set DECAY to 90: `body = (sine(900 * tune) + sine(1480 * tune)) * 0.001 ^ (age / decay)`
+- **To make each hit slightly different**, put `* (0.97 + random() * 0.06)` after `tune`. `random()` gives a new number between 0 and 1 on every hit, so this shifts the pitch by up to 3% either way.
 
-- **`50` in the `pitch` line** is how deep it is. 40 is a truck going past. 90 is a tom.
-- **`0.012`** is how fast it falls. Try `0.05`, and now you *can* hear the slide.
-- **Make it a woodblock.** Two notes that don't belong together: `body = (sine(900 * tune) + sine(1480 * tune)) * 0.001 ^ (age / decay)`, with DECAY at 90. Your ear stops hearing a note and starts hearing a *thing*.
-- **Make every hit different.** `random()` gives you a new number between 0 and 1 on each hit. Put `* (0.97 + random() * 0.06)` after `tune`, and it stops sounding like a machine.
+If you get an error, look for a missing bracket on the line it names. That's the most common one.
 
-If it says something's wrong, it tells you which line, and it's nearly always a missing bracket. Everyone does it, every day.
+The docs have [a slower tutorial](https://thoughtgrain.github.io/magpie/spec/21-tutorial-drum/) that makes a wooden block, and [a list of everything the language can do](https://thoughtgrain.github.io/magpie/spec/13-modules/). If you'd like an AI assistant to write one for you, it won't know this language, so [paste in these rules](https://thoughtgrain.github.io/magpie/spec/21-tutorial-drum/#the-other-way-with-ai) with your question.
 
-[The drum tutorial](https://thoughtgrain.github.io/magpie/spec/21-tutorial-drum/) goes slower than this one and makes a different drum, and [the reference](https://thoughtgrain.github.io/magpie/spec/13-modules/) has every word you're allowed to use. An AI assistant has never seen this language, so if you'd like one to write you a drum, the tutorial has [the rules to paste in first](https://thoughtgrain.github.io/magpie/spec/21-tutorial-drum/#the-other-way-with-ai).
-
-A drum has one note. Next, let's make something with a whole keyboard, [out of a wobbling piece of metal](../a-piano-from-a-wobbling-piece-of-metal/).
+[Next](../a-piano-from-a-wobbling-piece-of-metal/) we'll make something with more than one note: an electric piano.

@@ -71,7 +71,7 @@ const TOOLS = {
 const SAME = [
   { what: 'Get the code', lines: ['git clone https://github.com/thoughtgrain/magpie', 'cd magpie/firmware'], why: 'A folder called magpie, with every version of everything in it.' },
   { what: 'Get the builder', lines: ['python3 -m venv ~/magpie-tools', 'source ~/magpie-tools/bin/activate', 'pip install ziglang'], why: 'It goes in a folder of its own, so it can’t upset anything else. Delete the folder and it’s gone.' },
-  { what: 'Build it', lines: ['make web'], why: 'Go and make tea. The first time takes a few minutes, and it says nothing while it works.' },
+  { what: 'Build it', lines: ['make web'], why: 'The first time takes a few minutes, and it doesn’t show how far it’s got.' },
   { what: 'Open it', lines: ['python3 -m http.server -d build/web'], why: 'Then go to http://localhost:8000 in your browser. Ctrl and C stops it.' },
 ];
 
@@ -123,8 +123,8 @@ export function SetupSteps({ caption }) {
 
 const TARGETS = {
   browser: { label: 'A browser', cmd: 'make web', file: 'magpie.wasm', size: '2.1 MB', runs: 'Any browser, on anything', gives: 'Something you can play with a mouse' },
-  unit: { label: 'An MPC Sample', cmd: 'make package', file: 'magpie-0.7.4-sd.zip', size: 'about 1.5 MB', runs: 'The unit, from its SD card', gives: 'The real thing' },
-  tests: { label: 'The tests', cmd: 'make check', file: 'magpie-tests', size: 'only for you', runs: 'Your own computer', gives: 'A list of what still works' },
+  unit: { label: 'An MPC Sample', cmd: 'make package', file: 'magpie-0.7.4-sd.zip', size: 'about 1.5 MB', runs: 'The unit, from its SD card', gives: 'The files that go on the SD card' },
+  tests: { label: 'The tests', cmd: 'make check', file: 'magpie-tests', size: 'only for you', runs: 'Your own computer', gives: 'A program that checks MAGPIE still works' },
 };
 
 /** One pile of code, three things it can turn into. */
@@ -196,7 +196,7 @@ const STOPS = [
   { name: 'Doubt', file: 'ui/app.cpp', does: 'Did you mean it? Turning a knob shakes the pads a little, so a very light hit doesn’t count, and while a knob is turning it has to be a firmer one.', code: `if (phantom(ev, now)) return;\nif (stray(ev, now)) {` },
   { name: 'Decide', file: 'ui/pads.cpp', does: 'The same pad does different jobs on different screens. This is where it finds out which one you’re on.', code: `switch (view_) {\n  case View::Sound: …\n    sound_pad(p, down, vel);\n    break;` },
   { name: 'Which note', file: 'ui/views.cpp', does: 'Pad 4 isn’t a note yet. It might be a rim shot, or a D sharp, or the fourth piece of a loop. It depends on the sound.', code: `int note = keys_note(p);\n…\nplay_note(note, vel);` },
-  { name: 'Start it', file: 'engine/sequencer.cpp', does: 'The track’s instrument is told a note has begun. Nothing makes a sound yet. It only remembers that it has something to play.', code: `src_on(tr, note, vel);` },
+  { name: 'Start it', file: 'engine/sequencer.cpp', does: 'The track’s instrument is told a note has begun. It stores the note, and doesn’t make any sound yet.', code: `src_on(tr, note, vel);` },
   { name: 'Make it', file: 'engine/engine.cpp', does: 'On another thread, the sound comes round for its next 128 samples. It finds the new note waiting, works it out, and adds it to the mix.', code: `tr.lane[0]->process(l, r, n, c);` },
 ];
 
@@ -240,7 +240,7 @@ export function Deadline({ caption }) {
   const read = (list, w) => {
     const used = WORK.filter(([n]) => list.includes(n)).reduce((a, [, c]) => a + c, 0);
     const ms = (PERIOD * used) / 100;
-    if (w === 'other') return `The sound takes ${ms.toFixed(1)} of the ${PERIOD.toFixed(1)} milliseconds. It’s done in time, every time.`;
+    if (w === 'other') return `The sound takes ${ms.toFixed(1)} of the ${PERIOD.toFixed(1)} milliseconds there are.`;
     return `Now it’s late. While the screen is being sent, about ${Math.floor(SCREEN / PERIOD)} blocks of sound in a row don’t get made. You’d hear a gap, twenty times a second.`;
   };
   const toggle = (n) => { const next = on.includes(n) ? on.filter((x) => x !== n) : [...on, n]; setOn(next); say(read(next, who)); };
@@ -293,8 +293,8 @@ export function FadeShape({ caption }) {
   };
   const line = (k) => Array.from({ length: 81 }, (_, i) => `${i ? 'L' : 'M'}${i * 8},${(8 + 120 * (1 - level(k, (i / 80) * secs, half))).toFixed(1)}`).join('');
   const read = (k, h) => (k === 'halves'
-    ? `Every ${Math.round(h * 1000)} thousandths of a second it’s half as loud as it was. It never quite gets to nothing, and you never notice it stop.`
-    : 'It loses the same amount each time, so it hits nothing and stops dead. It sounds switched off.');
+    ? `Every ${Math.round(h * 1000)} thousandths of a second it’s half as loud as it was. You can’t hear where it stops.`
+    : 'It loses the same amount each time, so it reaches nothing and stops suddenly.');
   return (
     <Frame
       kind="pg-fade" live={live} said={said} caption={caption} readout={read(kind, half)}
@@ -333,7 +333,7 @@ const DRUM_CODE = [
 const DRUM_SAYS = [
   'A steady hum at 50 wobbles a second. If your speakers are small you may not hear it at all.',
   'The same hum, dying away. It’s a thud now, but a soft one, like something behind a wall.',
-  'The pitch starts high and falls in a few hundredths of a second. That’s the moment it turns into a kick.',
+  'The pitch starts high and falls in a few hundredths of a second. It sounds like a kick now.',
   'A few thousandths of a second of hiss on the front, for the beater. Now you can hear it on a phone.',
 ];
 
@@ -471,7 +471,7 @@ export function ReverseLab({ caption }) {
   const notes = PATTERNS[which].notes.map((x, k) => ({ ...x, k }));
   const read = (w, c) => {
     if (c === 'fixed') return 'Every note takes up the same room as before, from the other end.';
-    return w === 'short' ? 'It works. With notes one step long, you’d never know anything was wrong.' : 'The long note was on steps 5 to 8, so backwards it should be on 9 to 12. It starts on 12 instead, and runs into the wrong place.';
+    return w === 'short' ? 'This is right, because every note is one step long.' : 'The long note was on steps 5 to 8, so backwards it should be on 9 to 12. It starts on 12 instead.';
   };
   return (
     <Frame

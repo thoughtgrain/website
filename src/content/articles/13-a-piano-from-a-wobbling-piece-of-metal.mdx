@@ -4,78 +4,71 @@ kind: Essay
 series: "Taking MAGPIE apart"
 seriesPart: 4
 title: "An electric piano from a wobbling piece of metal"
-summary: "I made my first electric pianos by ear, and they were all wrong. Then I stopped trying to copy the sound and copied the machine that makes it. It's one short file, and it explains why the real thing barks when you play hard."
+summary: "How a Rhodes makes its sound, and the three lines of code that copy it. You can try each part as you go."
 date: "27 December 2026"
 tag1: "Code"
 tag2: "Audio"
 tag3: "Interactive"
 toc:
-  - id: "inside-the-box"
-    label: "Inside the box"
-  - id: "the-dullest-sound-there-is"
-    label: "The dullest sound there is"
-  - id: "a-magnet-with-an-opinion"
-    label: "A magnet with an opinion"
-  - id: "writing-it-down"
-    label: "Writing it down"
-  - id: "the-low-notes-are-longer"
-    label: "The low notes are longer"
-  - id: "was-i-right"
-    label: "Was I right?"
+  - id: "how-a-rhodes-works"
+    label: "How a Rhodes works"
+  - id: "the-tine-by-itself"
+    label: "The tine by itself"
+  - id: "what-the-pickup-hears"
+    label: "What the pickup hears"
+  - id: "the-code"
+    label: "The code"
+  - id: "low-notes-swing-further"
+    label: "Low notes swing further"
+  - id: "checking-it-against-a-real-one"
+    label: "Checking it against a real one"
   - id: "try-it"
     label: "Try it"
 ---
 
-You know this sound even if you don't know its name. It's on half the soul records of the seventies: warm and round when it's played gently, and when someone digs in, it *growls*.
+A Rhodes is an electric piano, and you've probably heard one on a soul record from the seventies. It's soft and round when it's played gently. When it's played hard it gets a growl to it, which players call bark.
 
-It's a Rhodes. I wanted one in MAGPIE, so I did what I always do. I took a synth, turned knobs until it sounded about right, and moved on. Then I put it next to a recording of a real one, and mine sounded like a doorbell.
+I wanted one in MAGPIE. The electric pianos I had were made by ear, by adjusting a synth until it sounded about right, and next to a recording of a real Rhodes they weren't close. So I read about how the instrument works and wrote code that does the same thing.
 
-So I tried it the other way round. I stopped asking *what does it sound like?* and asked *what's it doing?*
+## How a Rhodes works
 
-## Inside the box
+There are no strings in a Rhodes. Each key flicks a thin metal rod called a **tine**, which is fixed at one end, and the other end wobbles.
 
-A piano has strings. A Rhodes has none. Behind each key is a thin steel rod, about as thick as a knitting needle, fixed at one end. It's called a **tine**. Press the key and a hammer flicks it, and the loose end wobbles.
+A tine is very quiet by itself, so there's a **pickup** in front of each one. That's a magnet with wire wound around it. When metal moves near the magnet, it makes a small electric current in the wire, and that goes to the amplifier.
 
-On its own you can barely hear that. So in front of each tine there's a small magnet wrapped in wire, called a **pickup**. When metal moves near it, electricity flows in the wire, and that goes to an amplifier.
+Those two parts make most of the sound, so those are the parts I copied.
 
-That's everything: **a stick that wobbles, and a magnet that notices.** Nothing in there growls. So where does the growl come from?
+## The tine by itself
 
-## The dullest sound there is
+A rod that's fixed at one end moves back and forth very smoothly, close to the sine wave we used for [the drum](../make-a-drum-in-ten-lines/).
 
-A rod that's fixed at one end moves the way a pendulum does. It's the smoothest wobble there is, which means it's a sine wave, the same hum we started the [drum](../make-a-drum-in-ten-lines/) with.
+In the figure, choose **The tine alone** and play a note. Then turn up HOW HARD and play it again.
 
-Below, choose **The tine alone** and play it. Then play it harder.
+<TineLab caption="This uses the same sums as the file in MAGPIE. I've left out the chime, the thump of the key and the tremolo, so you only hear the tine and the pickup." />
 
-<TineLab caption="The sums from the real file, worked out as you turn the knobs. I've left out the chime, the thump of the key and the tremolo, so you can hear this one idea on its own." />
+It gets louder, but the sound doesn't change. The bars at the bottom are the note and its **overtones**, which are higher notes mixed in with it. Here there's only the note.
 
-It gets louder, and that's all. One bar at the bottom, always the same. A better hammer or a better rod wouldn't change it. That's a *very* boring piano.
+Switch to **Through the pickup** and turn HOW HARD up slowly. More bars appear, and the note starts to bark.
 
-Now switch to **Through the pickup**, and turn HOW HARD slowly from left to right.
+## What the pickup hears
 
-There it is.
+The left side of the figure shows why. Across is where the tine is, with the magnet in the middle. The gray curve is how strongly the pickup responds when the tine is there.
 
-## A magnet with an opinion
+Right in front of the magnet there's no response, because a small move to the left looks the same to the magnet as a small move to the right. A bit to either side the response is strong. Further out it drops away again.
 
-Look at the left-hand picture. The grey curve is how much the pickup hears, depending on where the tine is.
+The thick line shows how much of the curve the tine is moving across.
 
-You'd think closer is louder, and that's nearly right. But look at the very middle. When the tine points straight at the magnet, moving it a little to one side is the same as moving it a little to the other. It cancels out, and the pickup hears nothing. A little off to one side, it hears a lot. Too far away, it hears nothing again.
+When you play softly, the tine only moves along a short piece of the curve. A short piece is almost straight, so the wave comes out nearly the same shape as it went in, and you hear a plain note.
 
-The thick part is how much of that curve the tine is swinging across.
+When you play hard, the tine swings up one side of the hump, over the top and down the other side. The wave gets bent on the way through, and bending a wave adds overtones. That's where the bark comes from.
 
-- **Play softly** and it only touches a short piece of the slope. A short piece of a curve is nearly a straight line, and a straight line doesn't change the shape of a wave. What goes in comes out: round and plain.
-- **Play hard** and it swings over the top of the hump and down the other side, and maybe across to the other hump as well. Now what comes out has been *bent*. A bent sine wave isn't a sine wave any more, and your ear hears every bend as extra notes stacked on top.
+This also gives you something else for free. When you hold a loud note on a real Rhodes, it barks at first and gets rounder as it fades. The code does that too, without a line to make it happen, because the tine swings less and less as it loses energy and ends up back on the straight part of the curve.
 
-Those extra notes are the growl. The bars at the bottom are them arriving.
+VOICE moves the magnet to one side. On a real one there's a screw for that on every note, and it's a big part of setting the instrument up.
 
-I love this. The sound everybody wants from this instrument isn't the metal, and it isn't the magnet. It's the metal swinging *too far for the magnet to follow*. It's a flaw. If the engineers had fixed it, nobody would remember the thing.
+## The code
 
-It explains something else, too. Let a hard note ring, and it starts out growling and ends up round. Nobody programmed that. The tine loses energy, swings less, and slides back onto the straight part of the curve by itself. When you copy the sound, you have to add that by hand. When you copy the machine, **it's just there.**
-
-Now try VOICE. That's where the magnet sits. On a real one there's a screw for it, one for each key, and technicians spend hours with a tiny screwdriver doing what you just did with a slider.
-
-## Writing it down
-
-Here's the heart of the file, with the chime left out. It's called `tines.syn`, and `.syn` means it plays notes instead of being one drum.
+These are the three lines that do it, with the chime left out. They're from a file called `tines.syn`. The `.syn` means it's an instrument you can play notes on, where the drum was `.drm`.
 
 ```syn
 turn   = ramp(note) * 6.283185
@@ -83,50 +76,42 @@ at     = going * sin(turn) + off
 pickup = 2 * at / (1 + at * at) ^ 2 * going * sin(turn + 1.570796)
 ```
 
-A line at a time:
+- **`turn`** is how far through one wobble the tine is. `ramp(note)` goes from 0 to 1 for each wobble, and multiplying by 6.283185 (two times pi) turns that into an angle, which is what `sin` needs.
+- **`at`** is where the tine is. `going` is how far it's swinging, and `off` is how far the magnet is from the middle. HOW HARD and VOICE changed those two in the figure.
+- **`pickup`** is what comes out of the wire. The part with the division in it is the gray curve. The rest is how fast the tine is moving, because a pickup only responds to movement.
 
-- **`turn`** is how far round the wobble we are. `ramp(note)` goes from 0 to 1 once per wobble, and 6.283185 is a full circle, in the units that `sin` likes.
-- **`at`** is where the tine is. `going` is how far it's swinging, and `off` is how far to the side the magnet sits. You turned both of those yourself a minute ago.
-- **`pickup`** is the grey curve. That `2 * at / (1 + at * at) ^ 2` is a formula for a hump on each side with nothing in the middle. The rest of the line is how *fast* the tine is moving, because a pickup doesn't notice where metal is. It notices it changing.
+You don't need to follow the math to use this. If you change a number, the figure should give you an idea of what it'll do.
 
-If the maths makes your eyes slide off the page, that's all right. You already understand it. You watched it move. The formula is only a short way of writing the picture down.
+## Low notes swing further
 
-## The low notes are longer
-
-One tine isn't a piano. Low notes have long rods and high notes have stubby ones, and a long rod swings much further.
-
-So a low note reaches the curvy part of the curve easily, and a high one hardly ever does. That's why the bottom of a Rhodes growls and the top tinkles. In the file it's one line:
+The tines for low notes are long, and the ones for high notes are short. Long ones swing further, so low notes bark easily and high ones hardly do. This line sets how far each note can swing:
 
 ```syn
 most   = min(4, 1.7 * (200 / note) ^ 0.78)
 ```
 
-Read it as: *at 200 Hz the swing is 1.7. Lower notes get more, higher ones get less, and never more than 4.*
+At 200 Hz it's 1.7. Lower notes get more, up to a limit of 4, and higher notes get less.
 
-I didn't guess those numbers. I measured recordings of a real Rhodes, note by note, worked out how far each tine must have been swinging to make that sound, and drew a line through the dots. The recordings aren't in MAGPIE. They were a ruler.
+The 1.7 and the 0.78 come from measurements. I took recordings of a real Rhodes, worked out how far the tine must have been swinging on each note to give those overtones, and found the line that fitted best. There's nothing from the recordings in MAGPIE itself.
 
-## Was I right?
+## Checking it against a real one
 
-How do you check a sound without fooling yourself? Ears get used to things. After an hour of work, everything you've made sounds wonderful.
+It's hard to judge this by ear, because you get used to whatever you've been listening to. So I compared the numbers. For the same notes, I measured how loud each overtone was in the recording and in my version, and took the difference.
 
-So I made the computer do it. It plays the same note on both, measures how loud each overtone is, and tells me how far apart they are. The ones I'd made by ear were wrong by about 24 dB for each overtone. That's fifteen times too strong, or too weak. This one is out by about 6.
-
-That isn't perfect. A real one has a wooden case, forty-year-old felt, and a tine that somebody bent in 1981. But it went from doorbell to piano, and three lines do most of the work.
+The electric pianos I'd made by ear were off by about 24 dB for each overtone on average. This one is off by about 6 dB, so it's much closer, but you could still tell them apart. A real one also has a wooden case, worn hammers and tines that aren't all quite in tune, and I haven't tried to copy those.
 
 ## Try it
 
-It's in MAGPIE, and you can open the file.
+1. Open [MAGPIE in the browser](https://thoughtgrain.github.io/magpie/play/) and press **Start sound**.
+2. Scroll down to **Write your own**, choose **Tines** from the list, and press **Play it**. The file is also [on GitHub](https://github.com/thoughtgrain/magpie/blob/main/firmware/modules/tines.syn).
+3. Play the pads. The lower ones bark the most.
 
-1. Go to [MAGPIE in the browser](https://thoughtgrain.github.io/magpie/play/) and press **Start sound**.
-2. Scroll down to **Write your own**, and choose **Tines** from the list. (It's [here](https://github.com/thoughtgrain/magpie/blob/main/firmware/modules/tines.syn) too.) Press **Play it**.
-3. Play the pads. It's most fun with your left hand low down and heavy.
+Then try changing it. Press **Play it** after each change:
 
-Then break it. Some things to try:
+- **Change the `0.12` in the `off` line to `0`, and turn VOICE all the way down.** The magnet is now exactly in the middle, and every note goes up an octave. The pickup can't tell left from right, so it counts each swing twice.
+- **Remove the `^ 2` from the `pickup` line.** The hump gets wider, so there's less bending and less bark.
+- **Change the `0.78` in the `most` line to `0`.** Now every tine swings as far as the others, and the high notes bark too.
 
-- **In the `off` line, change `0.12` to `0`, and turn VOICE all the way down.** The magnet points dead at the tine. Every note jumps up an octave. Can you see why, from the picture? (Both sides sound the same to it, so it hears two wobbles for every one.)
-- **Take out the `^ 2`** in the `pickup` line. The hump gets wider, and the growl turns mild.
-- **In `most`, change `0.78` to `0`.** Now every tine is the same length, and the high notes growl like the low ones. It's quite something, and it isn't a piano.
+There's also [`reeds.syn`](https://github.com/thoughtgrain/magpie/blob/main/firmware/modules/reeds.syn), which is a Wurlitzer. It has a flat reed between two metal plates where the Rhodes has a tine and a magnet, so the code is similar with a different curve.
 
-There's a sister file called [`reeds.syn`](https://github.com/thoughtgrain/magpie/blob/main/firmware/modules/reeds.syn). That's a Wurlitzer: a flat reed between two metal plates in place of a rod and a magnet. It's the same idea with a different curve, and it sounds like a different decade.
-
-So far we've been adding things *to* MAGPIE. Last one: let's [change MAGPIE itself](../add-a-button-with-a-test/), and make the computer prove we did it right.
+Both of these are files that MAGPIE loads. In [the last post](../add-a-button-with-a-test/) we'll change MAGPIE's own code.
