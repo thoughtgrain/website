@@ -25,13 +25,13 @@ demo: "operator-design-demo"
 
 On the OP-XY, a machine is a synth, an effect, or a player that sends notes to another track. When you select a machine, the screen shows that machine's page. The built-in pages by Teenage Engineering draw the thing you are editing: the drum page draws the drum, and the filter page draws the filter curve. When you turn a knob, part of the drawing moves, and the distance it moves roughly matches how much the sound changed.
 
-A machine ported from a Eurorack module can have no drawing. In that case, its page shows four parameter names and four values in the header, and the rest of the screen is empty.
+A machine ported from a Eurorack module can have no drawing. In that case, its page shows four parameter names and four values in the header, and the rest of the screen is empty. It works. It also looks like a spreadsheet cell in a room full of instruments.
 
 I use the same brief for every screen. Find the one object the sound acts on. Draw it in the device's greys. Make every knob move something visible, in proportion to the change in sound.
 
 <ScreenCells machine="kiln" cells="rest,playing" caption="Kiln models a struck ceramic bowl. The glaze control shortens the ring, and the crack control detunes it. Left: at rest. Right: while a note is playing. The drawing uses eight greys on black." />
 
-An agent draws most of the candidates, and there are thirty screens. In the first few rounds, the agent drew an orrery for a reverb five times in a row. A style guide did not prevent that, so I wrote rules that a program can check.
+An agent draws most of the candidates, and there are thirty screens. In the first few rounds, the agent drew an orrery for a reverb. Five times in a row. A style guide was not going to be enough, so I wrote rules that a program can check.
 
 ## Display limits and drawing rules
 
@@ -39,12 +39,12 @@ The device sets fixed limits on contrast, text size, shapes and redraw rate.
 
 <GreyRamp caption="The OP-XY's grey ramp, with each grey's contrast against the black screen. Text needs 4.5:1, so the darkest grey I use for text is #7d7d7d. Parts that carry meaning need 3:1. Darker greys are used only for backgrounds, meshes and fills." />
 
-- Text is at least 8 pixels tall. The font's licence does not let me install it on my laptop, so I cannot measure it there.
+- Text is at least 8 pixels tall. The font is one I cannot legally install on my laptop, so I cannot measure it there.
 - A drawing is made of bound shapes with at most 64 points each. Only a few of them can change outline.
 - The device can redraw about twenty nodes per frame before the frame rate drops.
 - Nothing moves at rest. When no note is playing, the screen is a still picture.
 
-I wrote these limits down before I built any tools. Each number links to the line in [open-xy](https://github.com/etcetc000/open-xy)'s documentation that it came from, pinned to a commit. The links show which rules come from the device and which ones I added.
+I wrote these limits down before I built any tools. Each number links to the line in [open-xy](https://github.com/etcetc000/open-xy)'s documentation that it came from, pinned to a commit. That sounds fussy. It is also how I can tell, months later, which rules come from the device and which ones I made up.
 
 I documented three more things the same way:
 
@@ -56,7 +56,7 @@ The server reads these documents, runs the checks they describe, and controls ch
 
 ## Why each pass has five variants
 
-When I asked for three ideas, I usually got one developed idea and two weak ones that made the first look better. I worked that way for weeks before I noticed the pattern.
+Try this: ask for three ideas and look at what comes back. Nine times out of ten, I got the first idea plus two weak ones that made the first look good. I did this to myself for weeks before I noticed.
 
 Every design pass now produces exactly five variants, and each one must be a different idea rather than a small change to another. Five variants include directions I would not have tried. Five also fit side by side at the device's actual size, so I can compare them directly.
 
@@ -78,23 +78,23 @@ If two variants are too similar, the pass is marked `needs_revision`. The weaker
 
 <ScreenPass machine="kiln" pass="02-subject" caption="Kiln's second subject pass. The five assigned directions were the mechanism, the material, a scene, an exploded view and a cutaway. The server compared ten pairs. I selected v1 because of how it would move, not how it looked at rest." />
 
-Each pass record is one file, stored next to the pictures. It lists every direction, every drawing, the overlap score for every pair, and the final state of the pass.
+If that sounds like a lot of paperwork, I thought so too, until I read a pass record back. Each record is one file, stored next to the pictures. It lists every direction, every drawing, the overlap score for every pair, and the final state of the pass.
 
 ## How a variant is selected
 
-A person selects the variant. The server does not.
+A person selects the variant. The server does not. I want to be clear about that, because it would have been easy to let it.
 
 `design_pass_select` records which variant was selected, who selected it, and why. It refuses a call that has no reason. `design_pass_reject` records that the person rejected all five, and closes the pass. The next pass can then use that reason as its brief. A reviewer can rank the five in the notes, and the notes state that a ranking is not a selection.
 
-I rejected all five variants in Kiln's first subject pass. They were a field of glaze tiles, a section with a star chart above it, a modal schematic, an oscilloscope trace, and an orrery of the bowl's modes. The reason I recorded was that none of the five land, and that I wanted five new, unique directions. The second pass, shown above, started from that reason.
+Kiln's first subject pass is my favourite example, because I turned the whole thing down. The five variants were a field of glaze tiles, a section with a star chart above it, a modal schematic, an oscilloscope trace, and an orrery of the bowl's modes. I can tell you exactly what I said, because it is in the file: none of the five land, five new unique directions. The second pass, shown above, started from that reason.
 
-<ScreenPass machine="kiln" pass="01-subject" caption="The rejected pass. All five variants are different directions, and all five passed the linter. None is easy to recognise as a bowl." />
+<ScreenPass machine="kiln" pass="01-subject" caption="The rejected pass. All five variants are different directions, and all five passed the linter. None of them is a bowl you would recognise from across the room." />
 
 ## Matching visual change to sound change
 
 The open-xy guidelines say that a control should be seen as much as it is heard. If a quiet control moves a large part of the drawing, the screen overstates its effect. If a loud control moves only a small mark, the screen understates it.
 
-Each control uses one visual channel: rotation, position, uniform scale, shape, shade or count. I score each control from one to five for how much it changes the sound, and that score sets how far the drawing must move. The channels have these minimums:
+Each control uses one visual channel: rotation, position, uniform scale, shape, shade or count. I score each control from one to five for how much it changes the sound, and that score sets how far the drawing must move. The minimums are numbers, not vibes:
 
 - Position: 24 pixels
 - Rotation: 30 degrees
@@ -120,13 +120,13 @@ The server is written in Python and uses only the standard library, so there are
 
 **Design passes.** These are the start, submit, select and reject tools described above.
 
-**Guideline updates.** When a screen shows that the guidelines need a change, such as a new pattern or a known problem, the change goes through a review process. One agent drafts the proposal. A second checks it against the constraints. A third checks that it matches the device's visual style. A script then checks the format, and a person approves it from a terminal. The documents do not change before that approval. The script also rejects any proposal that changes the number of variants from five.
+**Guideline updates.** When a screen shows that the guidelines need a change, such as a pattern that worked or a problem that cost me a week, the change goes through a review process. One agent drafts the proposal. A second checks it against the constraints. A third checks that it matches the device's visual style. A script then checks the format, and a person approves it from a terminal. The documents do not change before that approval. The script also rejects any proposal that tries to change the number five.
 
-A compact profile has sixteen tools with short descriptions, so it fits in the context window of a small local model. Screens are grey by default. A person can turn on colour in a config file, and an agent cannot. Red is always refused, because the device uses it to show recording.
+A compact profile has sixteen tools with short descriptions, so it fits in the context window of a small local model. Screens are grey by default. A person can turn on colour in a config file. An agent cannot, however nicely it asks. Red is always refused, because the device uses it to show recording.
 
 ## Demonstration
 
-[The demonstration](../operator-design-demo/) shows Kiln's session step by step, using the files the server wrote. It includes the briefs, the five drawings, the pair comparisons, the reviewer's ranking, my decision, and every knob from 0 to 100. It has the same steps for every other machine. Below them is the full set of <ScreensSummary />. Each one is shown at the device's actual size and links to the step that produced it.
+[The demonstration](../operator-design-demo/) shows Kiln's session step by step, using the files the server wrote, so you do not have to take my word for any of this. It includes the briefs, the five drawings, the pair comparisons, the reviewer's ranking, my decision, and every knob from 0 to 100. It has the same steps for every other machine. Below them is the full set of <ScreensSummary />. Each one is shown at the device's actual size and links to the step that produced it.
 
 <SeeItWork machine="kiln" href="../operator-design-demo/" />
 
