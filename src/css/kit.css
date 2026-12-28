@@ -78,6 +78,9 @@
 .tag--moss  { color: var(--moss-700); }
 .tag--terra { color: var(--terra-700); }
 .tag--accent { color: var(--accent); }
+/* The 700s are tuned for paper; on the dark background they fall under 4.5:1. */
+[data-theme="dark"] .tag--moss  { color: var(--marginalia-2); }
+[data-theme="dark"] .tag--terra { color: var(--terra-500); }
 
 /* ---- Kickers ----
    The smallest possible orientation label. Used sparingly. */

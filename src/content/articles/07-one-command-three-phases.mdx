@@ -112,7 +112,7 @@ Moving `build` to the top level fixes that case, and the client environment inhe
 
 But the real lesson was about the *shape* of the failure, not the fix. So I started testing the degraded path deliberately: build with the `builder` key removed, which simulates a host that doesn't support the Environment API, and check what comes out.
 
-| | before | after |
+| Output | before | after |
 | --- | --- | --- |
 | HTML files | all, unprocessed | all, bundled |
 | hashed assets | 0 | 3 |
@@ -164,7 +164,7 @@ Two details worth getting right. The nested SSR build runs with `configFile: fal
 
 The result, with `builder` and `environments` both stripped out:
 
-| | before the fallback | after |
+| Count | before the fallback | after |
 | --- | --- | --- |
 | routes built | 51 | 51 |
 | prerendered | 0 | **51** |

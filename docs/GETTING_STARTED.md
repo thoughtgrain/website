@@ -49,7 +49,7 @@ why the build did nothing for a while:
 - **`devDependencies`** are installed into `node_modules` for the build. That's
   for packages `vite.config.js` imports in Node.
 
-`@mdx-js/mdx`, `remark-frontmatter` and `remark-mdx-frontmatter` are all
+`@mdx-js/mdx`, `remark-frontmatter`, `remark-mdx-frontmatter` and `remark-gfm` are all
 imported by the config, so they belong in `devDependencies`. Declared as
 `dependencies` they never resolve, the config throws, and nothing bundles at
 all, which looks like "the markdown isn't compiling" because that's the first

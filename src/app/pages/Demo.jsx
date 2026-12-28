@@ -96,9 +96,13 @@ function faceOf(m) {
   return frames.find((c) => c.name === 'rest') || m.cells.find((c) => c.picked) || m.cells[0];
 }
 
+/** A link chip says which one is current; only a button can be pressed. */
 function Chip({ as: Tag = 'a', active, children, ...rest }) {
+  const state = Tag === 'button'
+    ? { 'aria-pressed': active ? 'true' : 'false' }
+    : { 'aria-current': active ? 'true' : undefined };
   return (
-    <Tag className={`filter-bar__btn${active ? ' is-active' : ''}`} aria-pressed={active ? 'true' : 'false'} {...rest}>
+    <Tag className={`filter-bar__btn${active ? ' is-active' : ''}`} {...state} {...rest}>
       {children}
     </Tag>
   );

@@ -442,6 +442,18 @@ body::after {
   top: -4px;
   max-width: 180px;
 }
+/* In an article the note hangs in the left gutter, level with where it was
+   written: the right one belongs to the sticky table of contents. The body has
+   to be the positioned ancestor, or the note is placed against the page and
+   ends up past its right edge, invisible and scrollable. */
+.reader__body { position: relative; }
+.reader__body .marginalia-pin--right {
+  top: auto;
+  right: 100%;
+  width: 180px;
+  margin-right: 28px;
+  text-align: right;
+}
 @media (max-width: 1200px) { .marginalia-pin--right { display: none; } }
 
 /* ============ PROJECT TILES ============
@@ -518,6 +530,9 @@ body::after {
 .reading-card__spine--terra { background: var(--terra-700); }
 .reading-card__spine--moss  { background: var(--moss-700); }
 .reading-card__spine--honey { background: var(--honey-600); }
+/* Honey is light in both themes, and cocoa becomes the bright accent in dark. */
+.reading-card__spine--honey .reading-card__spine-title,
+[data-theme="dark"] .reading-card__spine--cocoa .reading-card__spine-title { color: var(--ink-900); }
 .reading-card__body { padding: 14px 16px 14px 0; }
 .reading-card__body h4 { font-family: var(--font-display); font-size: 17px; margin: 0 0 2px; color: var(--ink-800); line-height: 1.2; }
 [data-theme="dark"] .reading-card__body h4 { color: var(--fg); }
@@ -697,9 +712,10 @@ body::after {
 
 .about__elsewhere { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-direction: column; gap: 14px; }
 .about__elsewhere li {
-  display: grid; grid-template-columns: 120px 1fr;
+  display: grid; grid-template-columns: 120px minmax(0, 1fr);
   gap: 16px; align-items: baseline;
   padding: 10px 0; border-bottom: 1px solid var(--rule);
+  overflow-wrap: anywhere;
 }
 .about__closing { padding-top: 24px; }
 
@@ -772,6 +788,22 @@ body::after {
   background: var(--rule);
   border: 0;
 }
+
+/* ============ TABLES IN PROSE ============
+   Markdown tables only; the figures bring their own. Cells wrap instead of
+   scrolling, which keeps native table semantics and still fits 320px. */
+.prose > table { width: 100%; margin: 0 0 1.5em; border-collapse: collapse; font-size: 0.9em; }
+.prose > table :is(th, td) {
+  padding: 0.6em 1em 0.6em 0;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.prose > table thead th { border-bottom-color: currentColor; }
+
+/* A code block that scrolls takes focus (js/scroll-focus.js). */
+pre:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ============ TOC with-reader tweaks ============ */
 .reader-with-toc { display: grid; grid-template-columns: 1fr min(var(--container), 100%) 1fr; gap: 0; padding: 56px var(--gutter) 80px; }
@@ -1654,7 +1686,7 @@ card-level link: underline the title on hover/focus */
 /* ---- Podcast grid ---- */
 .podcast-grid {
   list-style: none; padding: 0; margin: 48px 0 0;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 32px;
 }
 .podcast-card { display: grid; grid-template-columns: 140px 1fr; gap: var(--s-5); align-items: flex-start; }
@@ -2311,7 +2343,7 @@ card-level link: underline the title on hover/focus */
 .demo__code code { background: none; padding: 0; border: 0; white-space: pre; }
 
 .demo__path { margin: 0 0 10px; font-family: var(--font-mono); font-size: var(--t-small); }
-.demo__path-label { color: var(--fg-faint); }
+.demo__path-label { color: var(--fg-subtle); }
 
 .demo__facts { margin: 0; display: grid; gap: 8px; }
 .demo__facts > div {
@@ -2328,7 +2360,7 @@ card-level link: underline the title on hover/focus */
 .demo__tree { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 .demo__tree li { font-family: var(--font-mono); font-size: var(--t-small); color: var(--fg-muted); }
 
-.demo__note { margin: 12px 0 0; color: var(--fg-faint); max-width: none; }
+.demo__note { margin: 12px 0 0; color: var(--fg-subtle); max-width: none; }
 
 @media (max-width: 640px) {
   .demo { padding: 16px 14px 14px; }
