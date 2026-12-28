@@ -17,7 +17,7 @@ import Notes from './pages/Notes';
 import Note from './pages/Note';
 import Writing from './pages/Writing';
 import Article from './pages/Article';
-import Projects from './pages/Projects';
+import Projects, { Apps } from './pages/Projects';
 import Project from './pages/Project';
 import { Machine } from './pages/Demo';
 import Styles from './pages/Styles';
@@ -37,6 +37,8 @@ const ROUTES = [
   [/^\/(essays|studies)\/tag\/[^/]+\/$/, Writing],
   [/^\/(essays|studies)\/[^/]+\/$/, Article],
   [/^\/build\/[^/]+\/$/, Article],
+
+  [/^\/apps\/$/, Apps],
 
   [/^\/projects\/$/, Projects],
   [/^\/projects\/cat\/[^/]+\/$/, Projects],

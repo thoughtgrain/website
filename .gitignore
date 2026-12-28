@@ -12,6 +12,7 @@ dist/
 .generated-routes.json
 /index.html
 /about/
+/apps/
 /bookshelf/
 /build/
 /colophon/
