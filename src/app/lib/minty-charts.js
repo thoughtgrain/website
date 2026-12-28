@@ -177,15 +177,17 @@ export function lineChart(spec) {
       out.push(`<text class="mend" x="${(x(ex) + 8).toFixed(1)}" y="${y(clampY(ey)).toFixed(1)}" dominant-baseline="middle">${esc(s.label)}</text>`);
     }
   }
+  // A transparent plot-sized target, so the pointer is over the chart
+  // anywhere inside the axes, not only on a line. The crosshair itself is
+  // drawn by the component, in an overlay React owns. The dots go on top of
+  // it: they answer the pointer themselves, and couldn't from underneath.
+  out.push(`<rect class="mhit" x="${m.left}" y="${m.top}" width="${W - m.left - m.right}" height="${H - m.top - m.bottom}" fill="transparent"/>`);
+
   for (const d of spec.dots || []) {
     const tip = d.tip ? ` tabindex="0" role="img" aria-label="${esc(d.tip)}" data-tip="${esc(d.tip)}"` : '';
     out.push(`<circle class="mdot mc-${d.role || 'accent'}" cx="${x(d.x).toFixed(1)}" cy="${y(clampY(d.y)).toFixed(1)}" r="5"${tip}/>`);
   }
 
-  // A transparent plot-sized target, so the pointer is over the chart
-  // anywhere inside the axes, not only on a line. The crosshair itself is
-  // drawn by the component, in an overlay React owns.
-  out.push(`<rect class="mhit" x="${m.left}" y="${m.top}" width="${W - m.left - m.right}" height="${H - m.top - m.bottom}" fill="transparent"/>`);
   out.push('</svg>');
   return { svg: out.join(''), frame: { W, H, m } };
 }
