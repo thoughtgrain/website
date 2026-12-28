@@ -15,7 +15,7 @@ import FeedLink from '../components/FeedLink';
 
 /** Lifecycle buckets, in display order. */
 const GROUPS = [
-  { key: 'in-flight', label: 'In flight' },
+  { key: 'in-flight', label: 'In progress' },
   { key: 'shipped', label: 'Shipped' },
   { key: 'paused', label: 'Paused' },
 ];
