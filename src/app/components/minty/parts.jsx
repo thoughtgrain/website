@@ -147,11 +147,18 @@ const headOf = (spec, xv) => spec.x.format(xv) + (spec.x.label ? ` ${spec.x.labe
  */
 export function Chart({ spec, live, boxRef, hover = true, onSay, onSeek, overlay }) {
   const res = useMemo(() => lineChart(spec), [spec]);
+  // Kept between renders: React writes the markup in again whenever this
+  // element is new, which would swap a dot out from under the pointer, or drop
+  // keyboard focus, each time its tooltip opened.
+  const drawing = useMemo(() => <Html className="mfig__svg" html={res.svg} />, [res]);
   const tipRef = useRef(null);
   const keyIndex = useRef(null);
   const [tip, setTip] = useState(null);
   const { frame } = res;
   const reading = live && hover;
+  // A dot plot's lines only join its dots, so there's nothing to read along
+  // them: each dot is a Tab stop with its own tooltip instead.
+  const readable = spec.series.some((s) => s.label);
 
   // Place the tooltip once it has rendered and its width is known: beside
   // the pointer, flipped to the other side when it would run off the chart.
@@ -180,11 +187,12 @@ export function Chart({ spec, live, boxRef, hover = true, onSay, onSeek, overlay
   };
 
   const handlers = !reading ? {} : {
-    tabIndex: 0,
+    tabIndex: readable ? 0 : undefined,
     role: 'group',
-    'aria-label': 'Chart. Use the left and right arrow keys to read values.',
+    'aria-label': readable ? 'Chart. Use the left and right arrow keys to read values.' : 'Chart. Each dot can be focused to read its value.',
     onPointerMove: (e) => {
       if (e.target.hasAttribute && e.target.hasAttribute('data-tip')) return;
+      if (!readable) { setTip(null); return; }
       const px = pxFromEvent(e);
       if (px < frame.m.left || px > frame.W - frame.m.right) { setTip(null); return; }
       const hit = readAt(spec, frame, px);
@@ -194,7 +202,7 @@ export function Chart({ spec, live, boxRef, hover = true, onSay, onSeek, overlay
     onKeyDown: (e) => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       const main = mainSeries(spec);
-      if (!main) return;
+      if (!main || !readable) return;
       e.preventDefault();
       const n = main.points.length;
       const step = Math.max(1, Math.round(n / 40));
@@ -232,7 +240,7 @@ export function Chart({ spec, live, boxRef, hover = true, onSay, onSeek, overlay
 
   return (
     <div className="mfig__chart" data-chart="" ref={boxRef} {...handlers} {...seek}>
-      <Html className="mfig__svg" html={res.svg} />
+      {drawing}
       {(cross != null || drawn) && (
         <svg className="mfig__overlay" viewBox={`0 0 ${frame.W} ${frame.H}`} aria-hidden="true" focusable="false">
           {cross != null && <line className="mcross" x1={cross} x2={cross} y1={frame.m.top} y2={frame.H - frame.m.bottom} />}
