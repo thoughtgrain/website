@@ -338,7 +338,7 @@ export function Scores() {
         <div className="wscore" data-show-ctl={ctl.id} key={ctl.id}>
           <p className="wscore__head">
             <span className="wscore__name">{ctl.label.toLowerCase()}</span>
-            <span className="wscore__pips" aria-label={`score ${s.score} of 5`}>
+            <span className="wscore__pips" role="img" aria-label={`score ${s.score} of 5`}>
               {[1, 2, 3, 4, 5].map((n) => <span key={n} className={n <= s.score ? 'on' : ''} />)}
             </span>
           </p>

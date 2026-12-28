@@ -11,8 +11,8 @@
  *   <div class="filter-row" data-tag-filter>
  *     <span id="tag-filter-label-…" class="filter-row__label">…</span>
  *     <div class="filter-bar filter-bar--tags" role="group" aria-labelledby="…">
- *       <a data-tag="all"  href="…/" aria-pressed="true"  aria-current="page" class="filter-bar__btn is-active">All</a>
- *       <a data-tag="A11y" href="…/tag/a11y/" aria-pressed="false" class="filter-bar__btn">A11y</a>
+ *       <a data-tag="all"  href="…/" aria-current="page" class="filter-bar__btn is-active">All</a>
+ *       <a data-tag="A11y" href="…/tag/a11y/" class="filter-bar__btn">A11y</a>
  *       …
  *     </div>
  *     <p id="tag-filter-live-…" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
@@ -62,11 +62,11 @@ import { ready } from './ready.js';
         if (match) visible++;
       });
 
-      // Reflect pressed + current state on every chip.
+      // Reflect the current chip. They're links, so that's aria-current;
+      // aria-pressed is only valid on buttons.
       var chips = bar.querySelectorAll('[data-tag]');
       Array.prototype.forEach.call(chips, function (c) {
         var on = c.getAttribute('data-tag') === tag;
-        c.setAttribute('aria-pressed', on ? 'true' : 'false');
         c.classList.toggle('is-active', on);
         if (on) c.setAttribute('aria-current', 'page');
         else c.removeAttribute('aria-current');

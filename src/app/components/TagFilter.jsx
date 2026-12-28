@@ -21,7 +21,6 @@ function Chip({ href, label, tag, active }) {
       className={`filter-bar__btn${active ? ' is-active' : ''}`}
       href={href}
       data-tag={tag}
-      aria-pressed={active ? 'true' : 'false'}
       {...(active ? { 'aria-current': 'page' } : {})}
     >
       {label}

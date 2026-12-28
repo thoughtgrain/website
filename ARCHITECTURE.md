@@ -210,7 +210,7 @@ in `src/app/components/mdx.jsx`, passed to every body as its `components` prop.
 - `<Dropcap text="…" />` — display-typeface initial on the opening paragraph.
 - `<Pullquote text="…" cite="…" />` — bordered quote with attribution.
 - `<PullquoteNoCite text="…" />` — same, no attribution.
-- `<MarginaliaPin text="…" rotate="…" />` — note in the right gutter on wide viewports.
+- `<MarginaliaPin text="…" rotate="…" />` — note in the left gutter on wide viewports.
 - `<Footnote id="…" />` — superscript reference.
 
 To add one: export it from `mdx.jsx` and add it to `mdxComponents`. MDX throws
@@ -271,13 +271,15 @@ without escaping `<`, so a span like `` `/essays/<slug>/` `` put a real
 `<slug>` element into the DOM and the reader saw `/essays//`. Seven such ghost
 elements existed on one essay page alone. MDX escapes correctly.
 
-Three plugins make it work, and all three are load-bearing:
+Four plugins make it work, and all four are load-bearing:
 
 - `remark-frontmatter` — recognises the `---` block as frontmatter rather than
   a thematic break.
 - `remark-mdx-frontmatter` — exports it as `frontmatter` rather than leaving
   the slug, title and toc to render as visible body text.
-- `@vitejs/plugin-react`, after both, because by then it's JSX.
+- `remark-gfm` — pipe tables. MDX follows CommonMark, which has none, so
+  without it a table renders as a paragraph full of pipes.
+- `@vitejs/plugin-react`, after all of them, because by then it's JSX.
 
 ---
 
@@ -438,7 +440,7 @@ to a Pen created from the React/Vite template — not the whole repo. The
 generated entries sit at the top level, which is where the block's recursive
 `.html` discovery looks, but they don't need uploading: the config writes them.
 
-`package.json` declares three `devDependencies` and nothing else. CodePen
+`package.json` declares only `devDependencies`. CodePen
 installs `devDependencies` into `node_modules` for the build and turns
 `dependencies` into an `esm.sh` importmap for the browser — so the MDX packages
 `vite.config.js` imports have to be the former, not the latter.

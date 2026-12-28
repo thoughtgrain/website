@@ -15,7 +15,7 @@
  * Markup contract (rendered by src/app/pages/Demo.jsx):
  *
  *   <div data-screens-filter data-search="…/opxy/search.json">
- *     <div data-cat-bar>  <a data-cat="all|engines|…" aria-pressed>…</a>  </div>
+ *     <div data-cat-bar>  <a data-cat="all|engines|…" aria-current>…</a>  </div>
  *     <div data-js hidden>
  *       <div data-kind-bar> <button data-kind="all|frame|pass|cleaned|kept" aria-pressed> </div>
  *       <input data-q type="search">
@@ -92,7 +92,10 @@ import { ready } from './ready.js';
       if (!bar) return;
       Array.prototype.forEach.call(bar.querySelectorAll('[' + attr + ']'), function (chip) {
         var on = chip.getAttribute(attr) === value;
-        chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+        // Links carry aria-current; aria-pressed is only valid on buttons.
+        if (chip.tagName === 'BUTTON') chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+        else if (on) chip.setAttribute('aria-current', 'true');
+        else chip.removeAttribute('aria-current');
         chip.classList.toggle('is-active', on);
       });
     }
