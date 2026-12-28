@@ -80,7 +80,7 @@ function OperatorProject({ project }) {
         </div>
         <ProjectLinks
           project={project}
-          extra={demo ? <Link className="operator-links__a operator-links__a--demo" to={`/projects/${demo.slug}/`}>Watch it design a screen</Link> : null}
+          extra={demo ? <Link className="operator-links__a operator-links__a--demo" to={`/projects/${demo.slug}/`}>View the step-by-step demo</Link> : null}
         />
 
         {rest && (

@@ -91,7 +91,7 @@ export function ScreenMotion({ machine: id, name = 'motion', caption }) {
   const clip = m.motion.find((c) => c.name === name) || m.motion[0];
   if (!clip) return null;
   return (
-    <Figure caption={caption || `${clip.alt}. Silent; the drawing answers the sound.`} className="screen-figure--motion">
+    <Figure caption={caption || `${clip.alt}. The clip has no sound.`} className="screen-figure--motion">
       <Motion clip={clip} />
     </Figure>
   );
@@ -104,7 +104,7 @@ export function ScreenMotion({ machine: id, name = 'motion', caption }) {
  * to its target without the component knowing the slug: the case study
  * passes `../operator-design-demo/`.
  */
-export function SeeItWork({ href = 'demo/', machine: id, title = 'Watch it design a screen', text }) {
+export function SeeItWork({ href = 'demo/', machine: id, title = 'View the step-by-step demo', text }) {
   const m = machineById(id);
   const rest = m && m.cells.find((c) => c.kind === 'frame' && c.name === 'rest');
   return (
@@ -114,7 +114,7 @@ export function SeeItWork({ href = 'demo/', machine: id, title = 'Watch it desig
         <span className="see-it__kicker">The demonstration</span>
         <span className="see-it__title">{title}</span>
         <span className="see-it__dek">
-          {text || `${m ? `${m.name}\u2019s` : 'One'} session, one step at a time: what the server did at each, why that step exists, and the records to poke at. Then every machine, and every screen they produced.`}
+          {text || `${m ? `${m.name}\u2019s` : 'One'} session, step by step: what the server did, why each step exists, and the records it saved. The same page links to every other machine and every screen.`}
         </span>
         <span className="see-it__go" aria-hidden="true">&rarr;</span>
       </span>

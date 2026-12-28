@@ -93,7 +93,7 @@ export function SignalFlow() {
         <span className="mflow__label">control</span>
         <ol className="mflow__steps">{control.map((s) => <li key={s}>{s}</li>)}</ol>
       </div>
-      <figcaption className="mfig__cap">The detector hears the input 1.5 ms before the audio path does, so the compressor and the swell can act before an attack arrives instead of just after it.</figcaption>
+      <figcaption className="mfig__cap">The detector receives the input 1.5 ms before the audio path does, so the compressor and the swell can act before an attack arrives.</figcaption>
     </figure>
   );
 }
@@ -108,7 +108,7 @@ export function TryMinty({ to, title = 'Turn Minty’s knobs', text }) {
       <span className="mcard__led" aria-hidden="true" />
       <span className="mcard__text">
         <span className="mcard__title">{title}</span>
-        <span className="mcard__dek">{text || 'An essay with every chart measured from Minty’s own code: the curve under each knob, the EQ, the swell, and the renders to listen to.'}</span>
+        <span className="mcard__dek">{text || 'An essay with interactive charts measured from Minty’s own code. It covers the curve for each knob, the EQ, the swell and the audio renders.'}</span>
       </span>
       <span className="mcard__go" aria-hidden="true">&rarr;</span>
     </Link>

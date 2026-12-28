@@ -21,11 +21,11 @@ const READING_STATUS_LABEL = { now: 'Now reading', next: 'Queued', done: 'Finish
  * the content, so a link in the menu never 404s while a category is still empty.
  */
 export const MAKING_CATEGORIES = [
-  { slug: 'code', label: 'Code', dek: 'Software, libraries, scripts, and other things made by typing.' },
-  { slug: 'accessibility', label: 'Accessibility', dek: 'A11y work, audits, contrast tools, and pieces of the practice.' },
-  { slug: 'hardware', label: 'Hardware', dek: 'Physical objects, instruments, and circuits.' },
-  { slug: 'design', label: 'Design', dek: 'Visual work, type, identity, posters, and illustration.' },
-  { slug: 'experiments', label: 'Experiments', dek: 'Smaller scratch builds, prototypes, and weekend things.' },
+  { slug: 'code', label: 'Code', dek: 'Software, libraries and scripts.' },
+  { slug: 'accessibility', label: 'Accessibility', dek: 'Accessibility audits, contrast tools and related work.' },
+  { slug: 'hardware', label: 'Hardware', dek: 'Physical objects, instruments and circuits.' },
+  { slug: 'design', label: 'Design', dek: 'Type, identity, posters and illustration.' },
+  { slug: 'experiments', label: 'Experiments', dek: 'Prototypes and small test projects.' },
 ];
 
 /** The five standing pages with no collection behind them, plus the specimen. */

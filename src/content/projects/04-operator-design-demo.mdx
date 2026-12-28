@@ -1,7 +1,7 @@
 ---
 slug: operator-design-demo
-title: "Watch it design a screen"
-summary: "One OP-XY screen, from an idea to a set of frames, a step at a time: what the operator-design MCP server did at each step, why the step exists, and the records to poke at."
+title: "Operator design demo"
+summary: "How one OP-XY screen was designed, step by step: what the operator-design MCP server did at each step, why the step exists, and the records it saved."
 kind: "Project"
 category: "Design"
 layout: "walk"
@@ -19,37 +19,37 @@ repo: "https://github.com/thoughtgrain/operator-design"
 sdk: "https://github.com/etcetc000/open-xy"
 ---
 
-Here's a question to hold onto as we go: how do you get an agent to design something *with* you, without it quietly designing something else? My answer turned out to be a string of small steps, each one refusing to be skipped. Let's walk through them with <Name />, one at a time.
+This page shows how the OP-XY screen for <Name /> was designed. The process is a fixed series of steps, and each step must be finished before the next one starts. This keeps the agent working on the design I asked for.
 
-Every figure on this page is built from the files the [operator-design](https://github.com/thoughtgrain/operator-design) MCP server wrote while the session ran: the briefs, the drawings, the measurements, the decisions and the times they were made. The buttons don't change what happened. They let you look at it from the angles the process did.
+Every figure is built from files the [operator-design](https://github.com/thoughtgrain/operator-design) MCP server saved during the session: the briefs, drawings, measurements, decisions and timestamps. The buttons change which part of the record you see. They do not change the record.
 
-## Does it even need a screen?
+## Decide whether the machine needs a custom screen
 
-The very first question is whether to draw anything at all. Every OP-XY machine built with the [open-xy SDK](https://github.com/etcetc000/open-xy) gets a stock page for free: a header with its four control names and their values. For plenty of machines, that's all you need. A custom screen has to earn its place by having one thing the sound acts on, something you could point at.
+Every OP-XY machine built with the [open-xy SDK](https://github.com/etcetc000/open-xy) gets a stock page: a header with the names and values of its four controls. For many machines, that is enough. A machine gets a custom screen only if there is one physical object that the sound acts on.
 
-Flip between the two and ask yourself which one tells you more about the sound.
+Use the buttons to compare the stock page with the custom screen.
 
 <StockOrScreen />
 
-For <Name />, the brief answers in one sentence: <Field name="subject" />. If I can't write that sentence, the machine keeps the stock page and the protocol ends right there. That sounds like giving up, and it's the opposite. A screen that can't name its subject is worse than no screen.
+For <Name />, the brief names that object in one sentence: <Field name="subject" />. If I cannot write that sentence, the machine keeps the stock page and the process stops here.
 
-## Writing down what it sounds like
+## Describe the sound and the controls
 
-Before anyone draws, the machine gets described in words: what it is, what it sounds like, which controls it has and where they came from. Then the server runs its definition through the same rules [open-xy](https://github.com/etcetc000/open-xy) will enforce, so nothing gets designed on top of a control that's about to change.
+Before any drawing, the brief records what the machine is, what it sounds like, which controls it has, and where those controls came from. The server then checks the machine's definition against the rules in [open-xy](https://github.com/etcetc000/open-xy). This catches control changes before the design depends on them.
 
 <Intake />
 
-This is the paperwork step, and I've learned not to skip it. Every later step leans on it. The drawing has to be *of* this sound, and the knobs it shows have to be *these* knobs.
+Every later step uses this record. The drawing must represent this sound, and the controls it shows must match the machine's controls.
 
 <Reached when="scores">
 
-## How much does each knob matter?
+## Score how much each control changes the sound
 
-Here's the step that surprises people, because it's about listening rather than looking. Each control gets a score from one to five for how much it changes the sound across its whole range.
+This step is done by listening. Each control gets a score from one to five for how much it changes the sound across its full range.
 
-Why would a drawing care? Because later, every knob has to move something on screen, and *how far* it moves is set by this score. A knob that barely changes the sound shouldn't make the picture leap. A knob that transforms it shouldn't twitch. The score turns "proportional" from a feeling into a number.
+The score sets how far that control must move something on the screen. A control that barely changes the sound gets a small movement. A control that changes it a lot gets a large one.
 
-Pick a control to read what it does to the sound, and what its score commits the drawing to.
+Select a control to see its effect on the sound and how much visual change its score requires.
 
 <Scores />
 
@@ -57,115 +57,115 @@ On <Name />, <Field name="loudest" /> scored a <Field name="loudestScore" />, th
 
 <Reached when="frames">
 
-Hold onto that. It comes back when the frames do.
+The server uses these scores later, when it checks the frames.
 
 </Reached>
 
 </Reached>
 
-## Five directions, before a single line
+## Write five design briefs
 
-Now the drawing starts. Well, almost. First, `design_pass_start` writes five briefs.
+`design_pass_start` writes five briefs before anything is drawn.
 
-Each brief pairs a different angle on what the machine *is* (its mechanism, its material, a scene it lives in, a cutaway of it at work) with a different way of drawing. The five briefs go to five designer agents that work at the same time and never see each other's work.
+Each brief pairs one angle on the machine (its mechanism, its material, a scene it appears in, or a cutaway of it in use) with a different way of drawing. Five designer agents work on the briefs at the same time, and none of them can see the others' work.
 
-Why fix the directions before anything is drawn? Because if you ask for five ideas and let them emerge, you get one idea and four echoes of it. I did that to myself for weeks. Handing out the directions first is the only way I've found to get five honest attempts.
+The directions are assigned first because, when I asked for five ideas without them, I got one idea and four close copies. I worked that way for weeks. Assigning directions first is the only method I have found that produces five different designs.
 
-Start with the briefs, then see what came back.
+Use the buttons to switch between the briefs and the drawings.
 
 <Directions pass="first" />
 
-## Are they really five?
+## Check that the five designs differ
 
-Five drawings came back. But "five different drawings" is a claim, and the server checks it. `design_pass_submit` compares every pair, ten of them for five drawings, and refuses the pass if any two are too alike.
+`design_pass_submit` compares every pair of drawings. Five drawings make ten pairs. The server refuses the pass if any two are too similar.
 
 <Reached when="subjectPass" pass="first">
 
-For a pass of subjects, a pair has to differ in at least two of three things: the angle, the way of drawing, and the wording of the subject. Wording is measured by counting the words two subjects share. Click any square to put that pair side by side, with their shared words highlighted.
+In a subject pass, each pair must differ in at least two of three things: the angle, the way of drawing, and the wording of the subject. The server measures wording by counting the words two subjects share. Select a square to see that pair side by side, with the shared words highlighted.
 
 </Reached>
 
 <Reached when="framesPass" pass="first">
 
-For a pass of frames, the check is pixels: any two rest frames have to differ on at least 4% of the screen's body. Click any square to put that pair side by side.
+In a frames pass, the server compares pixels. Any two rest frames must differ on at least 4% of the body of the screen. Select a square to see that pair side by side.
 
 </Reached>
 
 <Uniqueness pass="first" />
 
-If a pair fails, the pass comes back as `needs_revision`, and the only fix is a new direction for the weaker drawing. Never dropping to four. That rule is the whole point. It's what stops "five ideas" from quietly becoming three.
+If a pair fails, the pass is marked `needs_revision`, and the weaker drawing must be redone with a new direction. The number of designs stays at five. It cannot be reduced to four.
 
-## Who picks?
+## Record the decision
 
-Not the server. Not the reviewer either. This is the part of the process I'm most stubborn about.
+A person makes the decision. The server and the reviewer do not.
 
-A reviewer agent reads all five and ranks them, with a reason for each. That ranking is useful, it's often right, and it's deliberately not a decision. The decision is the person's, and the server won't record one without a name and a reason attached.
+A reviewer agent ranks all five designs and gives a reason for each position. I can use the ranking, but it is not the decision. The server will not record a decision without a name and a reason.
 
-Try putting the five in the reviewer's order, then look at what was actually decided.
+Use the buttons to sort the five by the reviewer's ranking, and then to see the decision.
 
 <Decision pass="first" />
 
 <Reached when="rejected" pass="first">
 
-For <Name />'s first pass, the answer was none of them. That's allowed, and it's recorded just like a pick: “<Field name="rejectReason" pass="first" />.” A rejection isn't a dead end. As we'll see, it becomes the brief for the next pass.
+In <Name />'s first pass, all five designs were rejected. A rejection is recorded the same way as a selection, with a reason: “<Field name="rejectReason" pass="first" />.” That reason becomes the brief for the next pass.
 
 </Reached>
 
 <Reached when="picked !second" pass="first">
 
-Here the pick was <Field name="pick" pass="first" />: “<Field name="pickReason" pass="first" />.”
+I selected <Field name="pick" pass="first" />: “<Field name="pickReason" pass="first" />.”
 
 </Reached>
 
 <Reached when="disagreed !second" pass="first">
 
-Notice the gap: the reviewer put <Field name="rankTop" pass="first" /> first. That gap is exactly why a ranking isn't a pick. A reviewer judges the drawing. I'm choosing what I'll live with on the device, and my reason sits on the record next to theirs.
+The reviewer ranked <Field name="rankTop" pass="first" /> first, and I selected a different one. The reviewer judges the drawing. I choose the design I want to use on the device. Both reasons are saved in the record.
 
 </Reached>
 
 <Reached when="picked second" pass="first">
 
-Here the pick was <Field name="pick" pass="first" />: “<Field name="pickReason" pass="first" />.” A pick isn't always the end of the drawing, though, as the next pass shows.
+I selected <Field name="pick" pass="first" />: “<Field name="pickReason" pass="first" />.” The design then went through another pass, shown below.
 
 </Reached>
 
 <Reached when="second">
 
-## Trying again, from the reason
+## Run another design pass
 
-Every pass after the first starts from how the last one ended. The reason I gave goes straight into the next `design_pass_start` as its focus, so all five new directions have to answer it. For <Name />, the next brief began: “<Field name="focus" />.”
+Each later pass starts with the reason recorded at the end of the previous one. `design_pass_start` takes that reason as its focus, so all five new directions must respond to it. For <Name />, the focus was: “<Field name="focus" />.”
 
 <Reached when="middle">
 
-<Name /> took more than two passes. Here are the ones in between, in brief.
+<Name /> took more than two passes. These are the passes between the first and the last.
 
 <OtherPasses />
 
 </Reached>
 
-The last pass, briefs first:
+These are the briefs and drawings from the last pass:
 
 <Directions pass="last" />
 
-And how it was decided:
+This is the ranking and the decision:
 
 <Decision pass="last" />
 
 <Reached when="disagreed">
 
-Notice the gap. The reviewer put <Field name="rankTop" /> first; I picked <Field name="pick" />, because “<Field name="pickReason" />.” That gap is exactly why a ranking isn't a pick. A reviewer judges the drawing. I'm choosing what I'll live with on the device, and my reason sits on the record next to theirs.
+The reviewer ranked <Field name="rankTop" /> first. I selected <Field name="pick" />, and recorded this reason: “<Field name="pickReason" />.” The reviewer judges the drawing. I choose the design I want to use on the device. Both reasons are saved in the record.
 
 </Reached>
 
 <Reached when="agreed">
 
-This time the reviewer and I landed on the same one, <Field name="pick" />: “<Field name="pickReason" />.” That happens, and it's nice when it does. It still doesn't make the ranking a pick.
+The reviewer and I chose the same design, <Field name="pick" />: “<Field name="pickReason" />.” The ranking and the decision are still recorded separately.
 
 </Reached>
 
 <Reached when="open">
 
-This pass is still open. The five are drawn and checked, and they're waiting for a person to choose.
+This pass is still open. The five designs are drawn and checked, and no one has selected one yet.
 
 </Reached>
 
@@ -173,9 +173,9 @@ This pass is still open. The five are drawn and checked, and they're waiting for
 
 <Reached when="extras">
 
-## Tidying, and keeping
+## Clean up the selected drawing and save other variants
 
-Sometimes a picked drawing needs small fixes: a stray label, a clipped edge, spacing that was off. That isn't a new idea, so it doesn't get five variants. It's the same drawing, cleaned, with a note saying exactly what changed. And now and then a variant that wasn't picked is worth keeping anyway, for another machine or as a reference.
+A selected drawing sometimes needs small fixes, such as removing a stray label, correcting a clipped edge or adjusting spacing. These fixes do not need five variants. The drawing is corrected, and a note lists what changed. A variant that was not selected can also be saved for another machine or as a reference.
 
 <Extras />
 
@@ -183,29 +183,29 @@ Sometimes a picked drawing needs small fixes: a stray label, a clipped edge, spa
 
 <Reached when="frames">
 
-## Seen as much as heard
+## Draw and measure the frames
 
-With a subject chosen, the full set of frames gets drawn: the screen at rest, the screen while a note plays, and every control at 0, 50 and 100, with everything else left at its default.
+After a subject is selected, the full set of frames is drawn: the screen at rest, the screen while a note plays, and every control at 0, 50 and 100. In each control frame, the other controls stay at their defaults.
 
-This is where the scores come back. The server renders each control's frames and measures how much of the screen actually changes, against the floor that control's score set. Too little, and the control goes back a phase for more travel. The score never gets lowered to make the test pass.
+The server measures how much of the screen changes for each control, and compares it with the minimum set by that control's score. If the change is too small, the control goes back one phase and is redrawn with more movement. The score is never lowered to pass the test.
 
-Pick a control and drag.
+Select a control and drag the slider to see its frames.
 
 <Reached when="scores">
 
-Then try the one that mattered most, <Field name="loudest" />, against a quieter one, and see whether the picture agrees with your ears.
+Compare <Field name="loudest" />, which has the highest score, with a control that has a lower score.
 
 </Reached>
 
 <Sweep />
 
-Under the screen is the plan the picked drawing came with. Compare it with what you see. Where they differ, the frames are where the plan got worked out.
+The text under the screen is the plan written for the selected drawing. Where the frames differ from the plan, the design changed while the frames were being drawn.
 
 <Reached when="contact">
 
-## Everything at once
+## Check all frames on a contact sheet
 
-A slider is good for one control at a time. The contact sheet is for all of them together, and it's the check no tool can do for me: do the moving parts stay clear of each other at their extremes? It's judged at 1:1, because that's the only size this screen will ever be.
+The contact sheet shows every frame together. A person uses it to check that the moving parts do not overlap at their extreme settings, which the server cannot check. It is reviewed at 1:1, the size it appears on the device.
 
 <Contact />
 
@@ -213,9 +213,9 @@ A slider is good for one control at a time. The contact sheet is for all of them
 
 <Reached when="beforeAfter">
 
-## Does it look like someone meant it?
+## Compare the drawing with a reference
 
-Passing every check doesn't make a screen good. A drawing can clear every floor and still look like clip art. So before review, the rest frame goes beside a reference at 1:1 and gets asked a few blunt questions: is every element in one drawing language, is there exactly one brightest thing, does anything look like an icon?
+A drawing can pass every automated check and still look like clip art. Before review, the rest frame is placed beside a reference at 1:1 and checked against three questions. Is every element in the same drawing language? Is exactly one element the brightest? Does anything look like an icon?
 
 <BeforeAfter />
 
@@ -225,28 +225,28 @@ Passing every check doesn't make a screen good. A drawing can clear every floor 
 
 <Reached when="restOnly">
 
-## A rest frame, for now
+## Rest frame only
 
-<Name /> has stopped, for now, at its rest frame: the picked drawing, cleaned up and linted, sitting in its final place. The full set of frames, every control at 0, 50 and 100, comes next.
+<Name /> currently has only a rest frame. The selected drawing has been cleaned up and has passed the linter. The full set of frames, with every control at 0, 50 and 100, has not been drawn yet.
 
 </Reached>
 
 <Reached when="motion">
 
-## Still, until it isn't
+## Add motion
 
-Motion comes last, and it has one rule that shapes everything else: nothing moves at rest. An idle machine is a still picture. When a note arrives, the subject answers first, then settles, in less than a fifth of a second for anything a knob does.
+Motion is designed last. Nothing moves at rest, so the screen is a still picture when no note is playing. When a note plays, the subject moves first and then settles. When a knob is turned, the drawing settles in less than a fifth of a second.
 
 <MotionStep />
 
 </Reached>
 
-## Where it stands
+## Current status
 
-So where did <Name /> end up? The server can answer that too.
+The server reports which steps are finished for <Name />.
 
 <Status />
 
-Everything still pending is pending on purpose. Some of it is mine to finish. The rest, like how the real font measures and whether the motion feels right under your fingers, can only be proven on an OP-XY, and the record says so rather than guessing.
+Some pending items are work I still have to do. Others need a physical OP-XY, such as measuring the actual font and checking the motion in use. The record marks those items as pending instead of estimating them.
 
-If you want the longer story of why the server works this way, it's in [the case study](/projects/operator-design/). The code, the protocol and every record this page is built from are [on GitHub](https://github.com/thoughtgrain/operator-design).
+[The case study](/projects/operator-design/) explains why the server works this way. The code, the process documents and every record used on this page are [on GitHub](https://github.com/thoughtgrain/operator-design).
