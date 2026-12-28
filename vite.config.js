@@ -75,7 +75,7 @@ const GENERATED_MANIFEST = path.join(ROOT, '.generated-routes.json');
  * the next run. Hence `dist`, listed here, and `build` deliberately not listed.
  */
 const RESERVED = new Set([
-  'src', 'dist', 'docs', 'node_modules', '.codepen', '.git', '.github', SSR_DIR,
+  'src', 'dist', 'docs', 'public', 'node_modules', '.codepen', '.git', '.github', SSR_DIR,
 ]);
 
 /**
