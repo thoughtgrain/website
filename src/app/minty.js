@@ -2,7 +2,7 @@
  * minty.js: Minty's measurements and audio, read through one place.
  *
  * `data` is src/minty/data.json, present only during the server render (see
- * minty-data.js). The audio renders live on a separate host, configured with
+ * minty-data.js). The audio renders ship with the site and are configured with
  * every other project's in src/content/assets.json (see assets.js).
  */
 

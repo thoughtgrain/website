@@ -157,7 +157,7 @@ export function StaticChart({ kind, spec: raw, readout, table, caption }) {
 
 /* ----------------------------------------------------------------- listen */
 
-const UNREACHABLE = 'The audio isn’t reachable from here yet. The waveforms above are drawn from the same renders.';
+const UNREACHABLE = 'The audio couldn’t be loaded. The waveforms above are drawn from the same renders.';
 
 /**
  * The bench's renders, with a Minty/dry switch that keeps your place. Both
