@@ -263,7 +263,7 @@ export function StockOrScreen() {
       caption={(
         <>
           <span data-show-view="stock" hidden>A stock page keeps the header&rsquo;s four names and values and draws nothing the sound acts on.</span>
-          <span data-show-view="screen">{m.name}&rsquo;s screen{rest ? ', at rest' : ', as picked'}: the same header, and a drawing every knob moves.</span>
+          <span data-show-view="screen">{m.name}&rsquo;s screen{rest ? ', at rest' : ', as picked'}: the same header, and a drawing that changes with every knob.</span>
         </>
       )}
     >
@@ -344,7 +344,7 @@ export function Scores() {
           </p>
           <p className="wscore__effect">{s.effect}</p>
           <p className="wscore__floor">
-            Score {s.score}, so between 0 and 100 at least <b>{AREA_BY_SCORE[s.score] || '?'}%</b> of the screen&rsquo;s body has to visibly change.
+            Score {s.score}: at least <b>{AREA_BY_SCORE[s.score] || '?'}%</b> of the body of the screen must change between 0 and 100.
           </p>
           {ends.length === 2 && (
             <div className="wscore__ends">
@@ -366,7 +366,7 @@ function directionLines(d) {
   if (!d) return [];
   if (d.composition || d.camera || d.emphasis) return [d.composition, d.camera, d.emphasis].filter(Boolean);
   const angle = d.angle || (d.pattern ? `${d.pattern}${d.patternName ? ` ${d.patternName}` : ''}` : null);
-  return [angle, d.drawingLanguage, d.stretch ? 'outside the category’s usual patterns: say why, or say it doesn’t fit' : null].filter(Boolean);
+  return [angle, d.drawingLanguage, d.stretch ? 'outside the category’s usual patterns: needs a reason, or a note that it does not fit' : null].filter(Boolean);
 }
 
 /** A design pass's five directions, flipping from brief to drawing. Owns the pass cells' anchors. */
@@ -386,9 +386,9 @@ export function Directions({ pass = 'last' }) {
       call={<Call tool="design_pass_start" args={{ machine_id: m.id, kind: p.kind, focus: p.focus }} />}
       controls={<Seg set="face" label="Show" value="brief" options={[
         ['brief', 'The briefs', 'Showing the five briefs, before anything was drawn.'],
-        ['drawn', 'What came back', 'Showing the five drawings that came back.'],
+        ['drawn', 'The drawings', 'Showing the five finished drawings.'],
       ]} />}
-      caption={<>Pass {p.number}, {p.kind}. Five briefs written before any drawing existed; five designers, one per brief, none of them seeing the others.</>}
+      caption={<>Pass {p.number}, {p.kind}. Five briefs were written before any drawing was made. Five designer agents each worked on one brief and could not see the others.</>}
     >
       <ol className="wdirs">
         {cells.map((c) => {
@@ -406,7 +406,7 @@ export function Directions({ pass = 'last' }) {
                 {c.subject && <span className="wdir__subject" data-show-face="drawn">{c.subject}</span>}
                 {(asList(c.controls).length > 0 || risks.length > 0) && (
                   <details className="wdir__more" data-show-face="drawn">
-                    <summary>What each knob would do{risks.length ? ', and the risks' : ''}</summary>
+                    <summary>Planned effect of each knob{risks.length ? ', and the risks' : ''}</summary>
                     {asList(c.controls).length > 0 && <ul>{asList(c.controls).map((l, i) => <li key={i}>{l}</li>)}</ul>}
                     {risks.length > 0 && <ul className="wdir__risks">{risks.map((l, i) => <li key={i}>{l}</li>)}</ul>}
                   </details>
@@ -455,9 +455,9 @@ export function Uniqueness({ pass = 'last' }) {
         <>
           state: <b>{problems.length ? 'needs_revision' : 'ready_for_pick'}</b>.{' '}
           {subject
-            ? `Every pair has to differ in at least two of angle, way of drawing and wording, and wording counts as the same once the shared words pass ${MAX_OVERLAP} of all of them.`
-            : `Every pair of rest frames has to differ on at least ${MIN_BODY_DIFF}% of the screen's body.`}
-          {' '}The darker the square, the further apart the pair; it opens on the closest call.
+            ? `Every pair must differ in at least two of three things: angle, way of drawing and wording. Two subjects have the same wording if more than ${MAX_OVERLAP} of their words are shared.`
+            : `Every pair of rest frames must differ on at least ${MIN_BODY_DIFF}% of the body of the screen.`}
+          {' '}Darker squares show pairs that differ more. The most similar pair is selected first.
         </>
       )}
     >
@@ -595,7 +595,7 @@ export function Decision({ pass = 'last' }) {
 
       {ranked && (
         <div className="wnote" data-show-mode="ranking">
-          <p className="wnote__head">The reviewer&rsquo;s ranking, from notes.md. The notes say outright that the pick is the owner&rsquo;s.</p>
+          <p className="wnote__head">The reviewer&rsquo;s ranking, from notes.md. The notes state that the owner makes the decision.</p>
           <ol className="wnote__list">
             {p.ranking.map((r) => <li key={r.variant}><b>{r.variant}</b> {r.note}</li>)}
           </ol>
@@ -613,7 +613,7 @@ export function Decision({ pass = 'last' }) {
             <b>None of the five</b>, said {p.rejected.chosenBy || 'the owner'}: &ldquo;{p.rejected.reason}&rdquo;
           </p>
         )}
-        {!p.pick && !p.rejected && <p className="wnote__decision">Still open: waiting for a person to pick.</p>}
+        {!p.pick && !p.rejected && <p className="wnote__decision">Still open. No one has selected a design yet.</p>}
       </div>
     </Panel>
   );
@@ -684,7 +684,7 @@ export function Sweep() {
           )}
         </div>
       )}
-      caption={<>Each frame has every other control at its default. The protocol measures the change between them; your eye does the same thing as you drag.</>}
+      caption={<>In each frame, the other controls are at their defaults. The server measures how much the screen changes between these frames.</>}
     >
       {/* The record, as rows. Shown without the script, and when a link
           points at one of these frames. */}
@@ -735,7 +735,7 @@ export function Sweep() {
       })}
       {playing && (
         <div className="wsweep__note" data-show-ctl="__playing">
-          <p><b>a note playing</b> &middot; the subject answers first; nothing else should move more than it does.</p>
+          <p><b>a note playing</b> &middot; the subject moves first, and nothing else should move more than it does.</p>
         </div>
       )}
 
@@ -766,7 +766,7 @@ export function Contact() {
         ['fit', 'Fit the page', 'Fitted to the page.'],
         ['one', '1:1, as the device draws it', 'At 1:1. Scroll sideways to see it all.'],
       ]} />}
-      caption={<>At 1:1 a 480 pixel screen is 480 pixels here. That is how it is judged, because that is the only size it will ever be.</>}
+      caption={<>At 1:1, the 480-pixel screen is 480 pixels wide on this page. It is reviewed at this size because the device shows it at this size.</>}
     >
       <div className="wzoom" tabIndex={0} role="region" aria-label={`${m.name} contact sheet`}>
         <Sheet sheet={s} />
@@ -782,7 +782,7 @@ export function BeforeAfter() {
   const s = m.sheets.find((x) => x.kind === 'before-after');
   if (!s) return null;
   return (
-    <Panel w="before-after" caption={<>Left, the pass that was picked. Right, the frame after the craft review. Same subject, same controls.</>}>
+    <Panel w="before-after" caption={<>Left: the selected drawing. Right: the frame after the craft review. The subject and controls are the same.</>}>
       <Strip sheet={s} />
     </Panel>
   );
@@ -824,12 +824,12 @@ export function MotionStep() {
       {(m.motion || []).map((clip) => (
         <figure className="wmotion__clip" key={clip.name}>
           <Motion clip={clip} />
-          <figcaption>{clip.alt}. Silent; the drawing answers the sound.</figcaption>
+          <figcaption>{clip.alt}. The clip has no sound.</figcaption>
         </figure>
       ))}
       {sheet && (
         <details className="wmotion__sheet">
-          <summary>The key moments of one note, frame by frame</summary>
+          <summary>Frame-by-frame sheet of one note</summary>
           <Sheet sheet={sheet} />
         </details>
       )}

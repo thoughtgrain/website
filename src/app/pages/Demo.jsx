@@ -127,7 +127,7 @@ export function Demo({ route }) {
           <span className="kicker">The demonstration</span>
           <h1>{project.title}</h1>
           <p className="lead">
-            One machine, {featured.name}, from an idea to a set of frames, a step at a time. {featured.description}
+            The design process for one machine, {featured.name}, step by step. {featured.description}
           </p>
           <ProjectLinks project={project} />
         </header>
@@ -136,10 +136,10 @@ export function Demo({ route }) {
 
         <section className="sessions" aria-labelledby="sessions-title">
           <h2 id="sessions-title" className="screens-cat__title">
-            Walk through another machine <span className="screens-count">{t.machines}</span>
+            Other machines <span className="screens-count">{t.machines}</span>
           </h2>
           <p className="screens-cat__dek">
-            The same steps, with each machine&rsquo;s own record underneath them. Some got further than others; a walk stops where the work did.
+            Each page shows the same steps with that machine&rsquo;s own records. Some machines are unfinished, so their pages end at the last completed step.
           </p>
           <ul className="session-list">
             {machines().map((m) => {
@@ -169,11 +169,11 @@ export function Demo({ route }) {
 
         <section className="archive" aria-labelledby="archive-title">
           <h2 id="archive-title" className="screens-cat__title">
-            Every screen it produced <span className="screens-count">{t.screens}</span>
+            All screens <span className="screens-count">{t.screens}</span>
           </h2>
           <p className="screens-cat__dek">
-            The finished frames, every variant of every pass, and the picks that were cleaned up or kept.
-            Filter by category and kind, or search the text that produced each one. A screen opens the step of its session.
+            This list includes the finished frames, every variant from every pass, and the variants that were cleaned up or saved.
+            Filter by category and type, or search the text behind each screen. Select a screen to open the step that produced it.
           </p>
 
           <div

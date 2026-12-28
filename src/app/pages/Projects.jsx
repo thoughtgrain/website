@@ -15,7 +15,7 @@ import FeedLink from '../components/FeedLink';
 
 /** Lifecycle buckets, in display order. */
 const GROUPS = [
-  { key: 'in-flight', label: 'In flight' },
+  { key: 'in-flight', label: 'In progress' },
   { key: 'shipped', label: 'Shipped' },
   { key: 'paused', label: 'Paused' },
 ];
@@ -90,7 +90,7 @@ export default function Projects({ route }) {
           <p className="lead">
             {category
               ? category.dek
-              : 'Things I’ve made, or am still making. Filter by category in the menu, or read them all below.'}
+              : 'Finished projects and projects in progress.'}
           </p>
           {!category && <FeedLink href="/projects/feed.xml" label="projects" />}
         </header>
@@ -99,7 +99,7 @@ export default function Projects({ route }) {
             showing an empty grid. */}
         {category && list.length === 0 && (
           <p className="t-small page-empty">
-            Nothing in this category yet, but it’s a real corner of the site.
+            There are no projects in this category yet.
           </p>
         )}
 

@@ -1,7 +1,7 @@
 ---
 slug: minty
 title: "Minty"
-summary: "A creative compressor for the Polyend Endless: how I folded a six-knob pedal's best ideas into three knobs and a footswitch, retuned it for synths, and what the mistakes along the way taught me."
+summary: "A compressor patch for the Polyend Endless. It has three knobs and one footswitch, and it is tuned for synths by default. This page covers how it works, what went wrong in the first version, and how I tested it."
 kind: "Project"
 category: "Code"
 layout: "minty"
@@ -18,91 +18,91 @@ repo: "https://github.com/thoughtgrain/endless"
 sdk: "https://github.com/polyend/FxPatchSDK"
 ---
 
-<Dropcap text="The Polyend Endless is a pedal you can reprogram. Polyend publishes an SDK, you write an effect in C++, build it, and copy one file onto the pedal's USB drive. Minty is the first thing I built for it: a compressor that goes from barely-there leveling to a brick wall to a tired, sagging tube amp, all on one knob." />
+<Dropcap text="The Polyend Endless is a programmable effects pedal. Polyend publishes an SDK for writing effects in C++. You build the effect and copy one file to the pedal's USB drive. Minty is the first effect I built for it. It is a compressor, and one knob sets it to light compression, hard limiting, or a simulation of a tube amp's power supply sagging." />
 
-## Where it started
+## Background: the Chase Bliss Clean
 
-The pedal I had in mind was the Chase Bliss Clean. It's a compressor with a lot of personality: it can level, limit, swell, wobble and sag, and you can steer every one of those. It also has six knobs, three toggles and sixteen DIP switches.
+I based the idea on the Chase Bliss Clean, a compressor pedal that can level, limit, swell, wobble and sag. It also has six knobs, three toggles and sixteen DIP switches.
 
 An Endless patch gets three knobs and a footswitch.
 
-So Minty was never going to be a copy, and it can't be one. The real question was which behaviours make Clean *feel* like Clean, and how to fold them into controls that fit the hardware I actually had. Minty is my answer, and it's an independent patch: it isn't affiliated with or endorsed by Chase Bliss.
+So Minty was never going to be a copy of Clean. I chose which of Clean's behaviours to include and assigned them to the controls I had. Minty is an independent patch. It is not affiliated with or endorsed by Chase Bliss.
 
-## Three knobs, spent carefully
+## What the knobs and footswitch do
 
-With three knobs, each one has to carry a whole idea rather than a single parameter.
+Each knob controls several related parameters.
 
-- **SENSITIVITY** sets the threshold, from −3 dBFS fully counter-clockwise to −45 dBFS fully clockwise on the synth tuning. Turn it up and Minty reacts to softer playing. It also sets where the swell triggers and, in the Dusty character, how hard the clipper is driven.
-- **DYNAMICS** walks through three different compressors in order, which the next section is about. Make-up gain is automatic, so turning it doesn't also turn the volume.
-- **EQ** is a dynamic "shifty" EQ. Below noon it darkens, above noon it thins out, and noon is flat, with a small dead zone so a real pot actually finds flat. Dig in past the threshold and the filter slides back toward full range, then drifts back as you ease off.
+- **SENSITIVITY** sets the threshold. On the synth tuning, the range is −3 dBFS fully counter-clockwise to −45 dBFS fully clockwise. Higher settings compress quieter playing. This knob also sets the level that triggers the swell and, in the Dusty character, how hard the clipper is driven.
+- **DYNAMICS** moves through three types of compression in order. The next section describes them. Make-up gain is automatic, so this knob does not also raise or lower the volume.
+- **EQ** is a filter that responds to playing level. Below noon it cuts high frequencies, above noon it cuts low frequencies, and at noon it is flat. A small dead zone around noon makes the flat setting easy to find on a physical knob. When the signal goes over the threshold, the filter moves toward full range. It moves back when the signal drops.
 
-The footswitch does two jobs because the SDK reports a press and a hold as different events. A press toggles the swell. A hold cycles the character: Stable, Wobble, Twitchy, Dusty.
+The footswitch has two functions, because the SDK reports a press and a hold as different events. A press turns the swell on or off. A hold changes the character: Stable, Wobble, Twitchy, Dusty.
 
-## One knob, three compressors
+## DYNAMICS: compression, limiting and sag
 
-The DYNAMICS knob is the heart of Minty, so it's worth seeing what it does rather than reading about it. This is the slope of the output above the threshold across the whole knob, measured by running Minty's own engine on a sine at every setting.
+This chart shows the slope of the output above the threshold at each DYNAMICS setting. I measured it by running Minty's own engine on a sine wave.
 
-<DynamicsMap caption="Measured with Minty's own engine and test method, SENSITIVITY at noon. A slope of 1 is untouched, 0 means everything above the threshold lands at one level, and below 0 louder playing comes out quieter." />
+<DynamicsMap caption="Measured with Minty's own engine and test method, SENSITIVITY at noon. A slope of 1 means no compression. A slope of 0 means everything above the threshold comes out at one level. Below 0, louder playing comes out quieter." />
 
-The first half of the knob is a **feedback** compressor, from 1:1 at zero to effectively infinite at noon. Feedback means the detector reads the signal *after* the gain has been applied, so it's naturally relaxed and program-dependent: it's always reacting to what it already did.
+**Zero to noon: feedback compression.** The ratio goes from 1:1 at zero to effectively infinite at noon. In a feedback compressor, the detector reads the signal *after* the gain is applied. Its response depends on the gain it has already applied, so it reacts more gradually.
 
-From noon to about 0.8, **feedforward** limiting fades in, and the attack tightens from 4 ms to 0.8 ms. Feedforward reads the input directly, so it's precise and snappy. That split, feedback for compression and feedforward for limiting, is the same one the Clean manual describes.
+**Noon to about 0.8: feedforward limiting.** The limiter fades in, and the attack time drops from 4 ms to 0.8 ms. A feedforward detector reads the input directly, so it reacts faster and more precisely. The Clean manual describes the same split: feedback for compression, feedforward for limiting.
 
-The last stretch is **sag**: over-compression, where louder playing actually comes out quieter, plus a drooping, sputtering "power supply" that dips and recovers. It's deliberately a bit broken.
+**About 0.8 to full: sag.** Louder playing comes out quieter. A simulated power supply also dips and recovers, which makes the level drop and sputter. It's deliberately a bit broken.
 
-## Mistakes that made it better
+## Problems in the first version, and the fixes
 
-Most of Minty's design decisions are scars from a first version that didn't work. A few are worth telling.
+Most of Minty's design decisions come from a first version that didn't work. Four of the mistakes are worth telling.
 
-**The feedback loop that wound itself up.** My first feedback detector peak-detected the already-gained signal. On a sudden loud note, the detector's hold time sat *inside* the loop, and the gain wound itself up to 90 dB of reduction. The fix was to compute the feedback level in dB, as the detector level minus the current gain reduction. It's mathematically the same static curve with no lag in the loop. I also cap the loop gain so the attack coefficient times (1 + k) stays under 0.5, which keeps the discrete-time loop from ringing.
+**The gain reduction ran away.** My first feedback detector measured the peak of the signal after gain was applied. The detector's hold time was *inside* the feedback loop, so a sudden loud note pushed the gain reduction up to 90 dB. I fixed this by calculating the feedback level in dB, as the detector level minus the current gain reduction. This gives the same static curve with no delay in the loop. I also limit the loop gain so that the attack coefficient times (1 + k) stays under 0.5, which stops the discrete-time loop from ringing.
 
-**Needles on every pick.** Without any lookahead, pick attacks came through as single-sample needles carrying the full make-up gain. Now the detector hears the input 72 samples (1.5 ms) before the audio path does, so the compressor and the swell act *before* an attack arrives. That's about the latency plenty of digital pedals already add.
+**Pick attacks produced single-sample spikes.** Without lookahead, the first sample of each attack got the full make-up gain. The detector now receives the input 72 samples (1.5 ms) before the audio path does, so the compressor and the swell act *before* the attack arrives. Many digital pedals already add about this much latency.
 
 <SignalFlow />
 
-**A spring that wouldn't stop.** The Wobble and Twitchy characters run a damped spring that chases the compressor's envelope. In my first try the feedback detector could see the spring, so the spring sat inside the loop and self-oscillated on a sustained note. Now it only shapes the gain you hear, and it isn't allowed to trail a fresh attack by more than 4 dB, so attacks don't slam the limiter.
+**The wobble did not stop.** The Wobble and Twitchy characters use a damped spring model that follows the compressor's envelope. In the first version, the feedback detector measured the spring's output. That put the spring inside the loop, and it oscillated on a sustained note. The spring now changes only the output gain. It can lag behind a new attack by at most 4 dB, which keeps attacks from hitting the limiter too hard.
 
-**Gaps that got noisy.** Compression with a lot of make-up gain drags the noise floor up between notes. A downward expander under everything pulls those gaps back down.
+**Noise was audible between notes.** Compression with a lot of make-up gain raises the noise floor between notes. A downward expander now lowers the level in those gaps.
 
-## Retuning it for synths
+## Tuning for synths
 
-Minty started out tuned for guitar, and then I plugged a synth in. Almost everything that depends on the source was wrong, so it all moved into one struct, `InputProfile.h`. Synth is now the default, and the guitar tuning is one build flag away.
+I first tuned Minty for guitar. Then I plugged in a synth, and almost every setting that depends on the source was wrong. I moved all of those settings into one struct, `InputProfile.h`. Synth is now the default, and a build flag selects the guitar tuning.
 
-The biggest change was the bass. At a 90 Hz detector highpass, a bass line around 40 Hz was mostly invisible to the compressor, so it skipped compression and went straight into the limiter. Dropping the highpass to 30 Hz fixed that, and then caused a new problem: once the detector can see bass, it has to stop following individual cycles of the waveform, or the gain wobbles along with them and adds distortion. Two cascaded RMS stages, slower on synth, roll that ripple off at 12 dB per octave.
+The largest change was in the bass. The detector had a 90 Hz highpass filter, so the compressor barely detected a bass line around 40 Hz, and the signal went straight into the limiter. I lowered the highpass to 30 Hz. This caused a second problem: the detector followed individual cycles of the bass waveform, which changed the gain on every cycle and added distortion. Two RMS stages in series, set slower for synth, now reduce that ripple by 12 dB per octave.
 
-<BassDistortion caption="Harmonic distortion on a sustained sine at −6 dBFS, SENSITIVITY and DYNAMICS at noon, from Minty's test bench. The synth tuning compresses the bass more and distorts it less. The bench fails the build if any of these goes over 0.5%." />
+<BassDistortion caption="Harmonic distortion on a sustained sine at −6 dBFS, SENSITIVITY and DYNAMICS at noon, from Minty's test bench. The synth tuning compresses the bass more and distorts it less. The build fails if any of these values goes over 0.5%." />
 
-The swell changed too. On guitar, re-triggering the swell on every new attack is what hides the pick. On a sixteenth-note synth line it ducked every other note and never finished fading in, so the line nearly vanished. On the synth tuning, the swell fades in once per phrase and fades out across real gaps.
+The swell also changed. On guitar, the swell restarts on every new attack to hide the sound of the pick. On a sixteenth-note synth line, this lowered every other note and the swell never finished fading in, so the line was almost silent. On the synth tuning, the swell fades in once per phrase and fades out during longer gaps.
 
-## The LED does the metering
+## LED meter
 
-Clean has a meter. Minty has one LED, so I split its job: colour says which mode you're in, and brightness says whether the compressor is working (more than 3 dB of gain reduction). Red is left alone on purpose, because the SDK uses it to report errors.
+Clean has a meter, and Minty has one LED. The LED's colour shows the mode. Its brightness shows whether the compressor is applying more than 3 dB of gain reduction. I do not use red, because the SDK uses it to report errors.
 
 <LedTable />
 
-The colour names are the SDK's. The swatches here are my approximations of them.
+The colour names come from the SDK. The swatches are my approximations.
 
-## What I left out, and why
+## Clean features that Minty does not have
 
 Some of Clean didn't fit, and I'd rather say so than fake it.
 
-- **Separate wet and dry.** There's no knob left for parallel compression. Auto make-up gain stands in, tuned so the output lands within about 1.5 dB of the dry signal on the synth test phrase. Sag is the exception and sits quieter on purpose.
-- **Attack and release knobs.** DYNAMICS sets the attack, and the release adapts on its own, sliding between 70 ms and 1.2 s depending on how hard and how long it's been compressing.
-- **Momentary swell.** The SDK sends press and hold events but never a release, so the swell latches.
-- **MIDI, sidechain, expression, presets.** The SDK doesn't expose them, so anything I built for them would be a guess.
+- **Separate wet and dry levels.** There is no knob available for parallel compression. Automatic make-up gain keeps the output within about 1.5 dB of the dry signal on the synth test phrase. Sag is quieter than that on purpose.
+- **Attack and release knobs.** DYNAMICS sets the attack. The release adjusts automatically between 70 ms and 1.2 s, depending on how much and how long the signal has been compressed.
+- **Momentary swell.** The SDK sends press and hold events but no release event, so the swell stays on until the next press.
+- **MIDI, sidechain, expression, presets.** The SDK does not provide access to these, so anything I built for them would be a guess.
 
-## Small, and tested on a desk
+## Firmware size and desktop tests
 
-The firmware build is 16.6 KB. It uses 80 bytes of stack in the audio callback and allocates nothing: I checked the ELF for malloc, new and sbrk, and there are none.
+The firmware build is 16.6 KB. It uses 80 bytes of stack in the audio callback and allocates no memory. I checked the ELF file for malloc, new and sbrk, and found none.
 
-Most of the work happened on a desktop, though, in a test bench that runs the same engine as the pedal. It checks the static curves, loop stability, the physics, and survival under abuse (NaN, DC, full-scale square waves, knobs slammed mid-note), and it renders a synth phrase through a handful of settings to listen to. It runs well over a hundred times faster than realtime, which made tuning by ear a lot less tedious.
+I did most of the development with a desktop test bench that runs the same engine as the pedal. It checks the static curves, loop stability, the physics models, and extreme inputs: NaN, DC, full-scale square waves, and knobs slammed around in the middle of a note. It also renders a synth phrase at several settings so I can listen to them. The bench runs more than a hundred times faster than real time, which made tuning by ear a lot less tedious.
 
 <TryMinty to="/essays/turn-mintys-knobs/" />
 
-## What only the pedal can tell me
+## Not yet confirmed on the pedal
 
-A few things can only be settled on real hardware, and they're written down rather than assumed.
+These items need testing on the hardware.
 
-- **Press against hold.** The SDK doesn't say whether a hold also fires a press first. Minty handles both: if a hold arrives within 1.2 s of a press, it undoes the swell toggle that press caused.
-- **Input level.** The synth tuning assumes a line-level source peaking somewhere between −1 and −12 dBFS. A much hotter or quieter synth means moving the threshold range in `InputProfile.h`.
-- **CPU.** My rough guess is about 1,000 cycles per stereo sample on the Endless's Cortex-M7, which should be comfortable, but I haven't measured it on the device yet.
+- **Press and hold events.** The SDK does not say whether a hold also sends a press first. Minty handles both cases. If a hold arrives within 1.2 s of a press, Minty reverses the swell change that the press caused.
+- **Input level.** The synth tuning assumes a line-level source that peaks between −1 and −12 dBFS. A much louder or quieter synth needs a different threshold range in `InputProfile.h`.
+- **CPU load.** I estimate about 1,000 cycles per stereo sample on the Endless's Cortex-M7. I expect that to be within its limit, but I have not measured it on the device.

@@ -3,7 +3,7 @@
  *
  * The site's nav stays where it is. Under it, inside <main>, the project gets
  * a masthead of its own: the project's title and, on the pages beneath it, a
- * trail saying where you are ("Watch it design a screen / Kiln"). The case
+ * trail saying where you are ("Operator design demo / Kiln"). The case
  * study and the demonstration are separate projects that link to each other
  * from here, not tabs of one page.
  *
