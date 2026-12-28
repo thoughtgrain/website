@@ -7,8 +7,8 @@
  * exported here tolerates it being null and the pages check `opxy` before they
  * render anything that needs it.
  *
- * The images themselves live on a separate host, configured with every other
- * project's in src/content/assets.json (see assets.js).
+ * The images themselves are in public/opxy/, at the address configured with
+ * every other project's in src/content/assets.json (see assets.js).
  */
 
 import manifest from './opxy-manifest';

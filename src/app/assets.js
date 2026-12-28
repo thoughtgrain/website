@@ -1,14 +1,13 @@
 /**
  * assets.js: where each project's hosted files are, from one config.
  *
- * Some projects have files too big to ship with the site (OP-XY's screen
- * sprites, Minty's audio), so they live on a separate asset host. Its address
- * is written once, in src/content/assets.json: a `host`, and a folder under it
- * per project. A project can instead name a full URL, if its files are ever
- * hosted somewhere else.
+ * Addresses are written once, in src/content/assets.json: a `host` for files
+ * too big to ship with the site (Minty's audio), with a folder under it per
+ * project. A project can instead name a full URL, as OP-XY does: its screen
+ * sprites ship with the site, from public/opxy/.
  *
  * VITE_ASSETS_HOST overrides `host` for a local build against local copies of
- * the files, laid out the same way (opxy/…, minty/…).
+ * the files, laid out the same way (minty/…). It doesn't touch full URLs.
  *
  * Read on the server only: the pages are prerendered with the URLs already in
  * them, and anything a browser-side island needs is passed to it as a prop.

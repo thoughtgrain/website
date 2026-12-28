@@ -70,6 +70,9 @@ website/
     layouts/                   the OLD templates — reference only, except
                                styles.html, which /styles/ still renders
 
+  public/opxy/                 OP-XY's screen sheets and clips, copied as they are
+                               (built by scripts/opxy-assets.mjs)
+
   .github/workflows/pages.yml  npm ci && npm run build → Pages
 ```
 
