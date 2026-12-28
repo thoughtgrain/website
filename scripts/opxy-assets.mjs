@@ -19,10 +19,9 @@
  *                        decode to 100 MB.
  *   before-after.webp    the eight before/after strips stacked in one file.
  *   <m>-<name>.webp      the six remaining one-off sheets.
- *   motion-<cat>.mp4     the nineteen GIFs as H.264, concatenated per category,
- *                        with each clip's start and duration in the index so a
- *                        page can play just its own with a media fragment.
- *                        8.6 MB of GIF becomes 0.9 MB.
+ *   motion-<m>-<name>.mp4 and .webp   the nineteen GIFs as H.264, one file per
+ *                        clip, each with its first frame as a poster. 8.6 MB of
+ *                        GIF becomes about 1 MB.
  *
  * and writes src/opxy/manifest.json: where each image sits, what it is, and
  * the text the agent wrote to make it, pulled from the operator-design repo
@@ -113,7 +112,7 @@ const CATEGORIES = {
   players: { label: 'Players', singular: 'player', description: 'Generates notes for another engine. Its screen shows the rule that picks the notes, drawn as something with the same shape.' },
 };
 
-const manifest = { version: 1, canvas: CELL, categories: CATEGORIES, machines: [], motion: {} };
+const manifest = { version: 1, canvas: CELL, categories: CATEGORIES, machines: [] };
 let accounted = 0;
 
 // ------------------------------------------------------------ per machine
@@ -282,33 +281,26 @@ for (const category of Object.keys(CATEGORIES)) {
 }
 
 // ----------------------------------------------------------------- motion
-for (const category of Object.keys(CATEGORIES)) {
-  const clips = manifest.machines.filter((m) => m.category === category).flatMap((m) => m.gifs.map((g) => ({ m, g })));
-  if (!clips.length) continue;
-  const tmp = path.join(OUT, '.clips'); mkdirSync(tmp, { recursive: true });
-  const list = []; let t = 0; const entries = [];
-  for (const { m, g } of clips) {
+//
+// One file per clip. They used to be joined per category and played through a
+// media fragment (#t=start,end), but a second press of play runs past the
+// fragment into the next machine's clip, the scrubber shows the whole reel, and
+// a phone that can't seek in shows the wrong clip or nothing. The poster is the
+// first frame, so a clip looks like its screen before it's played.
+for (const m of manifest.machines) {
+  m.motion = m.gifs.map((g) => {
     const stem = path.basename(g, '.gif');
-    const clip = path.join(tmp, `${m.id}-${stem}.mp4`);
-    run('ffmpeg', ['-loglevel', 'error', '-y', '-i', g, '-vf', `scale=${CELL.w}:${CELL.h},fps=25,format=yuv420p`, '-c:v', 'libx264', '-crf', '23', '-movflags', 'faststart', clip]);
-    const dur = Number(run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', clip]).trim());
-    list.push(`file '${clip.replace(/'/g, "'\\''")}'`);
-    const where = path.relative(path.join(IMAGES, category, m.id), g).replace(/\.gif$/, '');
-    entries.push({ machine: m.id, name: stem, where, start: Number(t.toFixed(2)), dur: Number(dur.toFixed(2)), alt: `${m.name}: ${stem.replace(/-/g, ' ')}` });
-    t += dur;
-  }
-  writeFileSync(path.join(tmp, `${category}.txt`), `${list.join('\n')}\n`);
-  const file = `motion-${category}.mp4`;
-  run('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(tmp, `${category}.txt`), '-c', 'copy', '-movflags', 'faststart', path.join(OUT, file)]);
-  manifest.motion[category] = { file, duration: Number(t.toFixed(2)), clips: entries };
-  // Only this category's machines: the loop runs once per category, and
-  // assigning to every machine here wiped the previous category's clips.
-  for (const m of manifest.machines.filter((x) => x.category === category)) {
-    m.motion = entries.filter((e) => e.machine === m.id).map(({ machine, ...e }) => ({ file, ...e }));
-  }
-  console.log(`motion/${category}: ${clips.length} clips -> ${file} ${kb(path.join(OUT, file))} KB, ${t.toFixed(1)}s`);
+    const file = `motion-${m.id}-${stem}.mp4`;
+    const poster = `motion-${m.id}-${stem}.webp`;
+    run('ffmpeg', ['-loglevel', 'error', '-y', '-i', g, '-vf', `scale=${CELL.w}:${CELL.h},fps=25,format=yuv420p`, '-c:v', 'libx264', '-crf', '23', '-movflags', 'faststart', path.join(OUT, file)]);
+    run('convert', [`${g}[0]`, '-define', 'webp:lossless=true', '-define', 'webp:method=6', path.join(OUT, poster)]);
+    const dur = Number(run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path.join(OUT, file)]).trim());
+    const where = path.relative(path.join(IMAGES, m.category, m.id), g).replace(/\.gif$/, '');
+    return { file, poster, name: stem, where, dur: Number(dur.toFixed(2)), alt: `${m.name}: ${stem.replace(/-/g, ' ')}` };
+  });
+  if (m.motion.length) console.log(`motion/${m.id}: ${m.motion.length} clips`);
 }
-for (const m of manifest.machines) { delete m.gifs; if (!m.motion) m.motion = []; }
+for (const m of manifest.machines) delete m.gifs;
 
 writeFileSync(MANIFEST, `${JSON.stringify(manifest)}\n`);
 
@@ -322,5 +314,5 @@ writeFileSync(INDEX, `${JSON.stringify({
   machines: manifest.machines.map((m) => ({ id: m.id, name: m.name, category: m.category, kind: m.kind, description: m.description })),
 }, null, 2)}\n`);
 
-const total = walk(OUT).filter((f) => !f.includes('/.clips/')).reduce((a, f) => a + statSync(f).size, 0);
-console.log(`\n${accounted} source images accounted for; ${walk(OUT).filter((f) => !f.includes('/.clips/')).length} output files, ${(total / 1048576).toFixed(1)} MB; manifest ${kb(MANIFEST)} KB -> ${path.relative(process.cwd(), MANIFEST)}`);
+const total = walk(OUT).reduce((a, f) => a + statSync(f).size, 0);
+console.log(`\n${accounted} source images accounted for; ${walk(OUT).length} output files, ${(total / 1048576).toFixed(1)} MB; manifest ${kb(MANIFEST)} KB -> ${path.relative(process.cwd(), MANIFEST)}`);

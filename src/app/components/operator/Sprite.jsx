@@ -76,19 +76,17 @@ export function Sheet({ sheet, alt, lazy = true }) {
 }
 
 /**
- * One clip out of a category's video.
+ * One motion clip, in a file of its own, with its first frame as the poster.
  *
- * The nineteen GIFs became three H.264 files, one per category, and the index
- * records where each clip starts and how long it runs. A media fragment on the
- * URL plays just that span, so the page never downloads the other machines'
- * clips to show one. Silent by design: the GIFs had no sound either.
+ * Nothing downloads until it's played. Silent by design: the GIFs these were
+ * made from had no sound either.
  */
 export function Motion({ clip, label }) {
-  const end = Math.round((clip.start + clip.dur) * 100) / 100;
   return (
     <video
       className="motion"
-      src={`${assetUrl(clip.file)}#t=${clip.start},${end}`}
+      src={assetUrl(clip.file)}
+      poster={assetUrl(clip.poster)}
       controls
       muted
       playsInline
