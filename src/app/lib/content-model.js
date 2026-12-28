@@ -176,6 +176,8 @@ export function routesFor(content) {
 
   content.buildSeries.forEach((a) => routes.push(`/build/${a.slug}/`));
 
+  routes.push('/apps/');
+
   routes.push('/projects/');
   MAKING_CATEGORIES.forEach((c) => routes.push(`/projects/cat/${c.slug}/`));
   content.projects.forEach((p) => {
@@ -259,6 +261,7 @@ export function metaFor(route, content) {
     const it = find(content.buildSeries, b);
     return page(it?.title, it?.summary);
   }
+  if (a === 'apps') return page('Apps', `Apps by ${site.ownerName || siteTitle}, with their features and requirements.`);
   if (a === 'projects') {
     if (!b) return page('Projects');
     if (b === 'cat' && c) {

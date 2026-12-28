@@ -22,6 +22,7 @@
       "id": "making",
       "label": "Making",
       "items": [
+        { "label": "Apps",          "href": "apps/",                      "note": "Software you can install", "enabled": false },
         { "label": "All projects",  "href": "projects/",                  "note": "Everything I’ve made", "enabled": false },
         { "label": "Code",          "href": "projects/cat/code/",         "note": "Software & libraries", "enabled": false },
         { "label": "Design",        "href": "projects/cat/design/",       "note": "Type, identity, posters", "enabled": false },

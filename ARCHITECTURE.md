@@ -198,6 +198,7 @@ Every `.mdx` file opens with YAML between two `---` lines. The parser handles st
 | `series` | Articles | Series label (any string). Triggers series UI. |
 | `seriesPart` | Articles | Order within the series (number). |
 | `category` | Projects | One of `Code`, `Design`, `Accessibility`, `Hardware`, `Experiments`. |
+| `app` | Projects | `true` also lists the project at `/apps/`. |
 | `status` | Projects | `In progress` / `Ongoing` / `Maintained` / `Shipped` / `Paused`. |
 | `month` | Notes | Used to group notes in the index. |
 | `context` | Notes | Italic kicker beneath the body. |

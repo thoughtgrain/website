@@ -1,11 +1,14 @@
 /**
- * Projects.jsx: /projects/ and /projects/cat/<slug>/
+ * Projects.jsx: /projects/, /projects/cat/<slug>/ and /apps/
  *
  * Projects are organised two ways at once, on purpose: by LIFECYCLE on the
  * index, because the first question about someone's project list is "what's
  * still alive"; and by CATEGORY at /projects/cat/<slug>/, for people who came
  * looking for one kind of work. The category pages are a filtered view of the
  * same tiles, rendered statically so they work without JS.
+ *
+ * /apps/ is the same idea across categories: every project whose frontmatter
+ * says `app: true`. An app is still a project, with one page at one address.
  */
 
 import { content } from '../content.js';
@@ -68,6 +71,25 @@ function Groups({ list }) {
       </section>
     );
   });
+}
+
+export function Apps() {
+  const list = content.projects.filter((p) => p.app);
+  return (
+    <main id="main">
+      <div className="container section">
+        <header className="page-header page-header--left">
+          <span className="kicker">Making</span>
+          <h1>Apps</h1>
+          <p className="lead">Apps I build. Each page lists the features and the requirements.</p>
+        </header>
+
+        {list.length === 0 && <p className="t-small page-empty">There are no apps listed yet.</p>}
+
+        <Groups list={list} />
+      </div>
+    </main>
+  );
 }
 
 export default function Projects({ route }) {
