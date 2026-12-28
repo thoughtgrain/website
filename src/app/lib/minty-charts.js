@@ -41,10 +41,51 @@ const hzWords = (v) => (v >= 1000 ? `${hzLabel(v).replace('k', '')} kHz` : `${Ma
 const fmt = (v) => (Math.round(v * 100) / 100).toString().replace('-', '−');
 
 /**
+ * A smooth path through pixel points: a monotone cubic, after Fritsch and Carlson.
+ *
+ * It passes through every point and never leaves the range of the two points
+ * it's between, so it rounds off the corners without inventing a peak or a dip
+ * that wasn't measured. An ordinary spline would overshoot at a knee, which is
+ * exactly the part of a compressor's curve people look at.
+ */
+export function smoothPath(points) {
+  // Two points at one x have no slope between them; keep the first.
+  const p = points.filter((q, i) => !i || q[0] > points[i - 1][0]);
+  const n = p.length;
+  const at = ([px, py]) => `${px.toFixed(1)} ${py.toFixed(1)}`;
+  if (n < 3) return p.map((q, i) => `${i ? 'L' : 'M'}${at(q)}`).join('');
+
+  const h = []; // widths
+  const d = []; // slopes between neighbours
+  for (let i = 0; i < n - 1; i += 1) {
+    h.push(p[i + 1][0] - p[i][0]);
+    d.push((p[i + 1][1] - p[i][1]) / h[i]);
+  }
+  // The slope at each point: flat at a peak or a dip, otherwise a weighted
+  // harmonic mean of the slopes either side, which is what rules out overshoot.
+  const s = [d[0]];
+  for (let i = 1; i < n - 1; i += 1) {
+    if (d[i - 1] * d[i] <= 0) { s.push(0); continue; }
+    const w1 = 2 * h[i] + h[i - 1];
+    const w2 = h[i] + 2 * h[i - 1];
+    s.push((w1 + w2) / (w1 / d[i - 1] + w2 / d[i]));
+  }
+  s.push(d[n - 2]);
+
+  let out = `M${at(p[0])}`;
+  for (let i = 0; i < n - 1; i += 1) {
+    const t = h[i] / 3;
+    out += `C${at([p[i][0] + t, p[i][1] + s[i] * t])} ${at([p[i + 1][0] - t, p[i + 1][1] - s[i + 1] * t])} ${at(p[i + 1])}`;
+  }
+  return out;
+}
+
+/**
  * @param {object} spec
  *   width, height            pixels
  *   x, y                     { domain: [a, b], type?: 'lin'|'log', ticks: [], format?: fn, label?: string }
- *   series                   [{ id, label, role: 'accent'|'context', points: [[x, y]], area?: 'below'|'mirror', end?: bool }]
+ *   series                   [{ id, label, role: 'accent'|'context', points: [[x, y]], area?: 'below'|'mirror', end?: bool,
+ *                              smooth?: bool }]    a curve through sparse readings, not straight joins
  *   bands?                   [{ x0, x1, label }]   shaded spans along x, labelled at the top
  *   rules?                   [{ x?, y?, label }]   a reference line, horizontal or vertical
  *   dots?                    [{ x, y, role }]      markers, 8px with a surface ring
@@ -117,7 +158,9 @@ export function lineChart(spec) {
   for (const s of ordered) {
     const pts = s.points.filter(([px, py]) => Number.isFinite(px) && Number.isFinite(py));
     if (!pts.length) continue;
-    const line = pts.map(([px, py], i) => `${i ? 'L' : 'M'}${x(px).toFixed(1)} ${y(clampY(py)).toFixed(1)}`).join('');
+    const line = s.smooth
+      ? smoothPath(pts.map(([px, py]) => [x(px), y(clampY(py))]))
+      : pts.map(([px, py], i) => `${i ? 'L' : 'M'}${x(px).toFixed(1)} ${y(clampY(py)).toFixed(1)}`).join('');
     const cls = `mc-${s.role || 'context'}`;
     if (s.area === 'below') {
       const base = y(spec.y.domain[0]).toFixed(1);
