@@ -63,7 +63,7 @@ export function curveSpec(data, st = CURVE_DEFAULT) {
       rules: [{ x: thr, label: `threshold ${FORMATS.db(thr)}` }],
       series: [
         { id: 'dry', label: 'dry, 1:1', role: 'context', points: [[-60, -60], [0, 0]], end: true },
-        { id: 'minty', label: 'Minty', role: 'accent', points: c.levels.map((lv, i) => [lv, outs[i]]), end: true },
+        { id: 'minty', label: 'Minty', role: 'accent', points: c.levels.map((lv, i) => [lv, outs[i]]), end: true, smooth: true },
       ],
       legend: [{ role: 'accent', label: 'Minty at this setting' }, { role: 'context', label: 'dry signal, 1:1' }],
     },
@@ -103,7 +103,7 @@ export function mapSpec(data, st = { profile: 'synth', sens: 0.5 }) {
         { x0: 0.8, x1: 1, label: 'sag' },
       ],
       rules: [{ y: 0, label: '' }],
-      series: [{ id: 'slope', label: 'measured slope', role: 'accent', points: pts }],
+      series: [{ id: 'slope', label: 'measured slope', role: 'accent', points: pts, smooth: true }],
     },
     readout: mapReadout(pts),
     table: { head: ['DYNAMICS', 'slope'], rows: pts.filter((_, i) => i % 2 === 0).map(([d, s]) => [d.toFixed(2), FORMATS.slope(s)]) },
@@ -159,7 +159,7 @@ export function eqSpec(data, st = EQ_DEFAULT) {
       x: { domain: [20, 20000], type: 'log', ticks: [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000], ticksNarrow: [20, 100, 1000, 10000], fmt: 'hz', label: 'frequency (Hz)' },
       y: { domain: [-24, 6], ticks: [-24, -18, -12, -6, 0, 6], fmt: 'db', label: 'level (dB)' },
       rules: [{ y: 0, label: '' }],
-      series: [{ id: 'eq', label: 'response', role: 'accent', points: e.hz.map((h, i) => [h, db[i]]), area: 'below' }],
+      series: [{ id: 'eq', label: 'response', role: 'accent', points: e.hz.map((h, i) => [h, db[i]]), area: 'below', smooth: true }],
     },
     readout: `EQ knob ${st.knob.toFixed(2)}, ${SHIFT_WORDS[st.shift]}: ${eqWords(e.hz, db)}.`,
   };
