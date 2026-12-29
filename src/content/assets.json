@@ -1,8 +1,8 @@
 {
-  "_comment": "Where each project's image, video and audio files live. OP-XY's screen sprites (built by scripts/opxy-assets.mjs, 4 MB) ship with this site from public/opxy/, and are named by full URL so they also load when the pages run somewhere that doesn't have public/, such as CodePen. Change that URL if the site moves to its own domain. Minty's audio renders (built by scripts/minty-data.mjs) still need a host: `host` is its root URL and `projects` gives the folder under it. Every value ends with a slash. Until the real host is set, Minty's player says its audio isn't reachable. The host must support HTTP range requests, or audio can't seek.",
+  "_comment": "Where each project's image, video and audio files live. OP-XY's screen sprites (built by scripts/opxy-assets.mjs, 4 MB) and Minty's audio renders (built by scripts/minty-data.mjs, 1.5 MB) ship with this site, from public/opxy/ and public/minty/. They are named by full URL so they also load when the pages run somewhere that doesn't have public/, such as CodePen. Change those URLs if the site moves to its own domain. `host` is for a project whose files are too big to ship: give the project a folder name instead of a URL, and it is read from that folder on the host. Every value ends with a slash. Wherever audio lives must support HTTP range requests, or it can't seek; GitHub Pages does.",
   "host": "https://assets.example/",
   "projects": {
     "opxy": "https://thoughtgrain.github.io/website/opxy/",
-    "minty": "minty/"
+    "minty": "https://thoughtgrain.github.io/website/minty/"
   }
 }
