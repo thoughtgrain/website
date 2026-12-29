@@ -493,3 +493,7 @@
 }
 .operator-links__a::after { content: ' \2197'; text-decoration: none; display: inline-block; margin-left: 2px; }
 .operator-links__a--demo::after { content: ' \2192'; }
+
+/* The grain behind the title, without the site's warmth. */
+.operator .grain { color: oklch(42% 0 0); }
+[data-theme="dark"] .operator .grain { color: oklch(80% 0 0); }

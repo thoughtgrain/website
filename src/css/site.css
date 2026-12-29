@@ -89,7 +89,7 @@ body::after {
    it isn't fixed noise like the layers above. It stands in for the flecks, but
    only once it's there: without JavaScript they stay. The canvas keeps a layer
    of its own so a tap elsewhere never makes the browser resample its hairlines. */
-[data-grain] { position: relative; }
+#main { position: relative; }
 .grain {
   position: absolute;
   inset: 0 0 auto;

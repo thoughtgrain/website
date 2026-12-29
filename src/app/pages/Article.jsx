@@ -146,7 +146,7 @@ export default function Article({ route }) {
   const back = BACK[dir] || BACK.essays;
 
   return (
-    <main id="main" data-grain="still">
+    <main id="main">
       <div className="reader-with-toc">
         <article className="reader">
           <Link className="btn btn--link reader__back" to={back.href}>
@@ -154,8 +154,8 @@ export default function Article({ route }) {
             <span className="reader__back-label">{back.label}</span>
           </Link>
 
-          <div className="reader__kicker" data-grain-knot><span className="kicker">{article.kind}</span></div>
-          <h1 data-grain-knot>{article.title}</h1>
+          <div className="reader__kicker"><span className="kicker">{article.kind}</span></div>
+          <h1>{article.title}</h1>
           <p className="reader__dek">{article.summary}</p>
           <div className="reader__meta">
             <span className="kicker">{article.date}</span>

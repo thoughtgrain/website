@@ -180,3 +180,6 @@
 .sm-cta__lead { margin: 16px 0 28px; font-size: 18px; line-height: 1.55; color: var(--fg-muted); }
 .sm-cta__steps pre { margin: 0 0 12px; overflow-x: auto; }
 .sm-cta__steps p { margin: 0 0 12px; color: var(--fg-muted); }
+
+/* The grain behind the title, in Smith's green. */
+.smith .grain { color: var(--sm-green); }

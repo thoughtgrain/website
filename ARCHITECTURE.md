@@ -321,7 +321,7 @@ The hero, the page header, sections, the grids, per-page blocks (CV, work histor
 
 Two fixed full-viewport layers behind everything, `body::before` (broad grain) and `body::after` (sparse darker flecks). Driven by SVG `feTurbulence` + `feComponentTransfer` to threshold the alpha into discrete specks. Opacity is controlled by `--grain-opacity`, written every frame by `texture.js` from smoothed scroll velocity, so the grain dims during scroll and breathes back when motion stops. `prefers-reduced-motion: reduce` hides the layers entirely.
 
-Behind the title of the home page, notes, articles and standard project pages, a canvas of wood grain takes the place of the flecks. See 9.6.
+Behind every page's title, a canvas of wood grain takes the place of the flecks. See 9.6.
 
 ### 8.6 Glass nav
 
@@ -375,12 +375,12 @@ Reserved placeholders. Kept so the concat order stays stable.
 
 ### 9.6 `grain-page.js` and `grain.js` — wood grain behind titles
 
-A page asks for it with `data-grain` on `<main>`, and marks what the grain bends around with `data-grain-knot`. `grain-page.js` reads those, then fetches `grain.js`, the drawing itself, so pages without it don't pay for it.
+Every page with an `<h1>` gets it. `grain-page.js` finds the title and the small line above it, then fetches `grain.js`, the drawing itself, separately, so it never holds up the scripts a page needs.
 
-- `data-grain="play"` (the home page): loose dots draw the lines in just under four seconds, once per visit. After that the lines can be plucked. The visit is remembered in `sessionStorage`.
-- `data-grain="still"` (notes, articles, standard project pages): the finished pattern. Nothing moves or listens for the pointer.
+- Every page: the finished pattern. Nothing moves or listens for the pointer.
+- `data-grain="play"` on `<main>` (the home page): loose dots draw the lines in just under four seconds, once per visit. After that the lines can be plucked. The visit is remembered in `sessionStorage`.
 
-The pattern is generated from the page's `<h1>`, so the same title always gives the same grain. The Operator, Minty and Smith pages have looks of their own and don't use it.
+The pattern is generated from the page's `<h1>`, so the same title always gives the same grain. The Operator, Minty and Smith pages set their own `color` on `.grain`, so it matches their accents.
 
 Accessibility: the opening ends inside the five seconds WCAG 2.2.2 allows without a pause button. Under `prefers-reduced-motion` the finished pattern is drawn and never moves. The canvas is `aria-hidden`, fades where it passes behind text, and isn't shown in forced colours, with `prefers-contrast: more`, or in print.
 
