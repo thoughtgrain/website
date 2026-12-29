@@ -2,7 +2,7 @@
  * enhancers.js: the existing progressive enhancement scripts.
  *
  * These are the browser-only files from src/js/: the theme toggle, the drawer,
- * the paper-grain fade, the tag filter. They manipulate the DOM directly, which
+ * the paper-grain fade, the wood grain behind titles, the tag filter. They manipulate the DOM directly, which
  * is fine. They enhance markup React has already rendered, and none of them
  * owns state React also owns.
  *
@@ -14,6 +14,7 @@
 import '../js/theme.js';
 import '../js/nav.js';
 import '../js/texture.js';
+import '../js/grain-page.js';
 import '../js/scroll-focus.js';
 import '../js/tag-filter.js';
 import '../js/opxy-filter.js';

@@ -29,15 +29,15 @@ function PlainProject({ project }) {
   const tagsJoined = [project.tag1, project.tag2, project.tag3].filter(Boolean).join(' · ');
 
   return (
-    <main id="main">
+    <main id="main" data-grain="still">
       <article className="reader reader--wide">
         <Link className="btn btn--link reader__back" to="/projects/">
           <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12,19 5,12 12,5" /></svg>
           <span className="reader__back-label">All projects</span>
         </Link>
 
-        <div className="reader__kicker"><span className="kicker">{project.status}</span></div>
-        <h1>{project.title}</h1>
+        <div className="reader__kicker" data-grain-knot><span className="kicker">{project.status}</span></div>
+        <h1 data-grain-knot>{project.title}</h1>
         <p className="lead">{project.summary}</p>
         <div className="reader__meta">
           <span className="kicker">{project.year}</span>

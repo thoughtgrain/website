@@ -15,9 +15,9 @@ const RECENT_NOTES = 4;
 
 export default function Home() {
   return (
-    <main id="main" className="home">
+    <main id="main" className="home" data-grain="play">
       <section className="hero">
-        <h1 className="hero__lede">
+        <h1 className="hero__lede" data-grain-knot>
           Notes and a few small projects on design as a form of <em>care</em>,
           by {site.ownerName}.
         </h1>
