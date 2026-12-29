@@ -1,14 +1,11 @@
 /**
- * grain-page.js: puts the grain behind the pages that ask for it.
+ * grain-page.js: puts the grain behind every page's title.
  *
- * A page asks with `data-grain` on <main>, and marks what the grain bends
- * around with `data-grain-knot`:
+ * Any page with an <h1> gets the finished pattern, which never moves. A page
+ * with `data-grain="play"` on <main>, the home page, gets the opening too, once
+ * per visit, and its lines can be plucked afterwards.
  *
- * - data-grain="play": the opening plays once per visit, then the lines can be
- *   plucked. The home page.
- * - data-grain="still": the finished pattern, which never moves. Reading pages.
- *
- * The pattern comes from the title, so every page has its own. It's decoration:
+ * The pattern comes from the title, so pages look different. It's decoration:
  * the page is complete without it, and it stands in for the paper flecks only
  * once it has been drawn. Readers who ask for reduced motion get the finished
  * pattern, and nothing answers the pointer.
@@ -17,7 +14,7 @@ import { ready } from './ready.js';
 
 const SEEN = 'tg-grain-seen';
 const FONT_WAIT = 600; // ms; the grain fits the title's shape, but never holds out for a slow font
-const TEXT = 'p, h2, h3, h4, h5, ul, ol, pre, blockquote, figure, nav, aside, .btn, .kicker';
+const TEXT = 'p, h2, h3, h4, h5, ul, ol, dl, pre, blockquote, figure, nav, aside, a, .kicker, .operator-mast__title';
 
 /** True the first time in a visit. Without storage, the opening plays every time. */
 function firstTime() {
@@ -29,11 +26,15 @@ function firstTime() {
 }
 
 ready(async () => {
-  const main = document.querySelector('main[data-grain]');
-  const knot = main ? [...main.querySelectorAll('[data-grain-knot]')] : [];
-  if (!knot.length) return;
+  const main = document.getElementById('main');
+  const title = main && main.querySelector('h1');
+  if (!title) return;
 
-  // Its own file, so the other pages don't download it.
+  // The grain bends around the title, and the small line above it if there is one.
+  const above = title.previousElementSibling;
+  const knot = above && /kicker|meta/.test(above.className) ? [above, title] : [title];
+
+  // Its own file, so it never holds up the scripts a page needs.
   const [{ grain }] = await Promise.all([
     import('./grain.js'),
     Promise.race([document.fonts.ready, new Promise((done) => setTimeout(done, FONT_WAIT))]),
@@ -52,8 +53,8 @@ ready(async () => {
     quiet: [...main.querySelectorAll(TEXT)].filter((el) => !knot.includes(el)),
     height: plays && hero
       ? () => hero.getBoundingClientRect().bottom - top() + 60
-      : () => knot[knot.length - 1].getBoundingClientRect().bottom - top() + 190,
-    seed: main.querySelector('h1').textContent,
+      : () => title.getBoundingClientRect().bottom - top() + 190,
+    seed: title.textContent,
     spacing: plays ? 15 : 9,
     pluck: plays,
   });

@@ -23,7 +23,7 @@ export default function Note({ route }) {
   const related = content.notes.filter((_, i) => i !== idx).slice(0, RELATED_COUNT);
 
   return (
-    <main id="main" data-grain="still">
+    <main id="main">
       <article id={note.slug} className="container--narrow section note-reader">
         <Link className="btn btn--link reader__back" to="/notes/">
           <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12,19 5,12 12,5" /></svg>
@@ -31,12 +31,12 @@ export default function Note({ route }) {
         </Link>
 
         <header className="note-reader__head">
-          <div className="note-reader__meta" data-grain-knot>
+          <div className="note-reader__meta">
             <span className="kicker">Note</span>
             <span className="kicker">&middot; {note.date}</span>
             {note.context && <span className="kicker">&middot; {note.context}</span>}
           </div>
-          <h1 className="note-reader__title" data-grain-knot>{note.title}.</h1>
+          <h1 className="note-reader__title">{note.title}.</h1>
         </header>
 
         <div className="note-reader__body prose">

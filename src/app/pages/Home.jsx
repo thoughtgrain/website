@@ -17,7 +17,7 @@ export default function Home() {
   return (
     <main id="main" className="home" data-grain="play">
       <section className="hero">
-        <h1 className="hero__lede" data-grain-knot>
+        <h1 className="hero__lede">
           Notes and a few small projects on design as a form of <em>care</em>,
           by {site.ownerName}.
         </h1>
