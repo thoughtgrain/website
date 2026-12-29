@@ -102,8 +102,30 @@ body::after {
 }
 [data-theme="dark"] .grain { color: oklch(80% 0.05 70); --grain-ink: 0.34; }
 .has-grain::after { display: none; }
+/* Stops the home page's lines answering the pointer. grain-page.js adds it. */
+.grain-pause {
+  position: absolute;
+  top: var(--s-4);
+  right: calc(var(--gutter) - 8px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+  min-width: 122px; /* fits either label, so it doesn't change size */
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--fg-muted);
+  font: 500 12.5px/1 var(--font-body);
+  cursor: pointer;
+}
+.grain-pause[hidden] { display: none; }
+.grain-pause svg { width: 12px; height: 12px; }
+.grain-pause:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.grain-pause:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-radius: 6px; color: var(--fg); }
 @media print, (forced-colors: active), (prefers-contrast: more) {
-  .grain { display: none; }
+  .grain, .grain-pause { display: none; }
 }
 
 /* ============ HERO ============ */
