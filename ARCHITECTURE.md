@@ -321,6 +321,8 @@ The hero, the page header, sections, the grids, per-page blocks (CV, work histor
 
 Two fixed full-viewport layers behind everything, `body::before` (broad grain) and `body::after` (sparse darker flecks). Driven by SVG `feTurbulence` + `feComponentTransfer` to threshold the alpha into discrete specks. Opacity is controlled by `--grain-opacity`, written every frame by `texture.js` from smoothed scroll velocity, so the grain dims during scroll and breathes back when motion stops. `prefers-reduced-motion: reduce` hides the layers entirely.
 
+Behind the title of the home page, notes, articles and standard project pages, a canvas of wood grain takes the place of the flecks. See 9.6.
+
 ### 8.6 Glass nav
 
 `.site-nav` is a full-width sticky strip with `backdrop-filter: blur(14px) saturate(140%)` over a 62% translucent `--bg`. Content stays in the 720px column via a `.site-nav__inner` wrapper. A `.site-nav::after` band just below the bar runs its own smaller `backdrop-filter: blur(6px)` with a top-to-bottom mask, so content scrolling under the bar passes through a soft blur ramp instead of a hard line.
@@ -370,6 +372,19 @@ Bails entirely if `prefers-reduced-motion: reduce`.
 ### 9.5 `accessibility.js`, `floorboards.js`
 
 Reserved placeholders. Kept so the concat order stays stable.
+
+### 9.6 `grain-page.js` and `grain.js` — wood grain behind titles
+
+A page asks for it with `data-grain` on `<main>`, and marks what the grain bends around with `data-grain-knot`. `grain-page.js` reads those, then fetches `grain.js`, the drawing itself, so pages without it don't pay for it.
+
+- `data-grain="play"` (the home page): loose dots draw the lines in just under four seconds, once per visit. After that the lines can be plucked. The visit is remembered in `sessionStorage`.
+- `data-grain="still"` (notes, articles, standard project pages): the finished pattern. Nothing moves or listens for the pointer.
+
+The pattern is generated from the page's `<h1>`, so the same title always gives the same grain. The Operator, Minty and Smith pages have looks of their own and don't use it.
+
+Accessibility: the opening ends inside the five seconds WCAG 2.2.2 allows without a pause button. Under `prefers-reduced-motion` the finished pattern is drawn and never moves. The canvas is `aria-hidden`, fades where it passes behind text, and isn't shown in forced colours, with `prefers-contrast: more`, or in print.
+
+Tunables are at the top of `grain.js`: `END` (length of the opening), `REACH` (how far a line pulls) and `RING` (how soon it settles; higher is sooner).
 
 ---
 

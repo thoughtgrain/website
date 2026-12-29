@@ -84,6 +84,28 @@ body::after {
   body::before, body::after { display: none; }
 }
 
+/* ============ WOOD GRAIN ============ */
+/* The canvas grain-page.js puts behind a title. It scrolls with the page, so
+   it isn't fixed noise like the layers above. It stands in for the flecks, but
+   only once it's there: without JavaScript they stay. The canvas keeps a layer
+   of its own so a tap elsewhere never makes the browser resample its hairlines. */
+[data-grain] { position: relative; }
+.grain {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform;
+  color: oklch(40% 0.06 50);
+  --grain-ink: 0.42;
+}
+[data-theme="dark"] .grain { color: oklch(80% 0.05 70); --grain-ink: 0.34; }
+.has-grain::after { display: none; }
+@media print, (forced-colors: active), (prefers-contrast: more) {
+  .grain { display: none; }
+}
+
 /* ============ HERO ============ */
 .hero {
   padding: var(--s-9) var(--gutter) var(--s-8);
