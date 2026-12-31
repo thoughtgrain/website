@@ -19,5 +19,3 @@ import '../js/scroll-focus.js';
 import '../js/tag-filter.js';
 import '../js/opxy-filter.js';
 import '../js/opxy-walk.js';
-// An experiment: pill buttons fill with threads (thread-buttons.css).
-import '../js/thread-buttons.js';
