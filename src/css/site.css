@@ -1575,13 +1575,16 @@ card-level link: underline the title on hover/focus */
   to   { opacity: 1; transform: translateY(0); }
 }
 .drawer__head {
+  /* The same box as the closed header's .site-nav__inner, so "Browse" and
+     Close sit exactly where "Home" and Menu were, and nothing moves when the
+     menu opens: the container's width plus a gutter each side. */
   display: flex; align-items: center; justify-content: space-between;
-  padding: 22px var(--gutter) 20px;
+  padding: 18px var(--gutter);
   border-bottom: 1px solid var(--rule);
   position: sticky; top: 0;
   background: var(--bg);
   z-index: 2;
-  box-sizing: border-box;
+  box-sizing: content-box;
   max-width: var(--container);
   margin: 0 auto;
 }

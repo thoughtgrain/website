@@ -1,0 +1,75 @@
+/* ============ THREAD BUTTONS (experiment) ============
+   Pill buttons fill with threads on hover and keyboard focus: they draw in
+   from the left, staggered, then thicken until they meet. See
+   src/js/thread-buttons.js, which lays the threads in; without it, or in
+   forced colours, the buttons keep their plain hover.
+
+   The threads are the title grain's colour, so a button fills with the same
+   ink the grain is drawn in, and the label turns paper-coloured once the
+   fill is solid: about 8:1 in light mode and 11:1 in dark.
+   ===================================================== */
+
+:root { --thread: oklch(40% 0.06 50); --thread-on: var(--bg); }
+[data-theme="dark"] { --thread: oklch(80% 0.05 70); }
+
+.has-threads {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.has-threads > .threads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.has-threads > .threads path {
+  fill: none;
+  stroke: var(--thread);
+  stroke-width: 1.1px;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  /* Leaving: thin out, then pull back, quickly and all together. */
+  transition:
+    stroke-width 90ms var(--ease-out),
+    stroke-dashoffset 140ms var(--ease-out) 40ms;
+}
+
+.has-threads:hover > .threads path,
+.has-threads:focus-visible > .threads path {
+  stroke-dashoffset: 0;
+  stroke-width: var(--solid);
+  /* Arriving: each thread draws across in 150 ms, a few ms after the last,
+     and they all thicken into one fill once the last is across. */
+  transition:
+    stroke-dashoffset 150ms var(--ease-out) var(--delay),
+    stroke-width 120ms var(--ease-out) 190ms;
+}
+
+.has-threads:hover,
+.has-threads:focus-visible {
+  color: var(--thread-on);
+  border-color: var(--thread);
+  /* The label switches in one step once the fill is solid, never part-way,
+     so it's never a mid-tone over the ink. */
+  transition: color 0s linear 250ms, border-color 120ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .has-threads > .threads path,
+  .has-threads:hover > .threads path,
+  .has-threads:focus-visible > .threads path,
+  .has-threads:hover,
+  .has-threads:focus-visible { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .has-threads > .threads { display: none; }
+  .has-threads:hover,
+  .has-threads:focus-visible { color: ButtonText; border-color: ButtonText; }
+}

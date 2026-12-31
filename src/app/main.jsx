@@ -36,6 +36,8 @@ import '../css/operator.css';
 import '../css/minty.css';
 // The Smith product page: its full-width sections and green accent.
 import '../css/smith.css';
+// An experiment: pill buttons fill with threads (thread-buttons.js).
+import '../css/thread-buttons.css';
 
 // The progressive enhancers query the DOM, so they use ready() rather than
 // assuming DOMContentLoaded is still ahead of them. They used to be imported
