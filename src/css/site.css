@@ -1589,16 +1589,19 @@ card-level link: underline the title on hover/focus */
   margin: 0 auto;
 }
 .drawer__heading {
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: -0.005em;
+  /* Set exactly like "Home" (.site-nav__home in kit.css), which it replaces
+     when the menu opens, so only the word changes. */
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
   line-height: 1;
-  color: var(--ink-900);
+  color: var(--fg-muted);
   margin: 0;
   outline: none;
 }
-[data-theme="dark"] .drawer__heading { color: var(--fg); }
+/* It's an <h2>, and tokens.css gives every dark-mode h2 the full ink. */
+[data-theme="dark"] .drawer__heading { color: var(--fg-muted); }
 .drawer__heading:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
