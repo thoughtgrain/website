@@ -1,0 +1,66 @@
+---
+slug: the-effort-moved
+kind: Essay
+title: "The effort didn't go away. It moved."
+summary: "AI doesn't turn a sentence into finished software. For me, the work moved into building, shaping prompts and revising the experience."
+date: "11 October 2026"
+read: "4 min"
+tag1: "Building with AI"
+tag2: "Process"
+tag3: "Accessibility"
+toc:
+  - id: "the-magic-button-that-isnt"
+    label: "The magic button that isn't"
+  - id: "where-the-work-went"
+    label: "Where the work went"
+  - id: "finding-the-actual-cause"
+    label: "Finding the actual cause"
+  - id: "the-ideas-that-finally-get-built"
+    label: "The ideas that finally get built"
+  - id: "so-start-the-thing"
+    label: "So, start the thing"
+---
+
+## The magic button that isn't
+
+There's a story going around that AI turns an idea into finished software with one sentence. You type what you want, you wait a moment, and there it is.
+
+I've been building with AI tools for a while now, and that's not what my days look like. My days look like a lot of small loops. I ask for something, I look at what comes back, I squint at it, and I try again.
+
+The effort didn't disappear. It moved. I think where it moved to is worth a closer look, because it changes what's possible for a lot of us.
+
+## Where the work went
+
+The work shows up in three places for me: building, shaping prompts, and revising the experience.
+
+**Building.** The first draft arrives fast. Then I read it. I read it the way I'd read a pull request from a new teammate who is very confident and sometimes wrong. Most of it is fine. Some of it quietly does something I never asked for, and I only catch that because I'm reading line by line.
+
+**Shaping prompts.** A prompt turns out to be a design artifact. I write one, run it, and notice the model skipping a constraint. So I add the constraint. Now it applies that constraint everywhere, including places it doesn't belong. So I explain *why* the constraint exists, and suddenly it handles cases I never spelled out. That last step is the one I keep relearning: rules tell the model what to do, reasons tell it how to think about the cases you forgot.
+
+**Revising the experience.** Generated interfaces usually work. Working and good are different things. The focus ring is missing. The contrast is a little too soft. The button order makes sense to the code but not to a person. A screen reader announces the error message before the field it belongs to. None of that shows up until I sit with the thing, tab through it, turn on VoiceOver, and use it the way someone else would.
+
+## Finding the actual cause
+
+AI is very good at making an error go away. That isn't always the same as fixing the bug.
+
+Here's a small example. I had a form that sometimes wouldn't submit. I asked for a fix, and I got a `try/catch` around the submit handler. The console went quiet. The form still didn't submit. The real cause was two state updates racing each other, and the error was the only clue I had. The "fix" had thrown the clue away.
+
+So I changed the order of my questions. I ask *why is this happening* before I ask *fix this*. I have the model add logging, help me reproduce the failure, and walk me through what it thinks is going on. Then I check that story against what I see. Once the cause is clear, the fix is often one line, and I understand it well enough to trust it.
+
+Testing follows the same pattern. I describe the failure, write a test that captures it, and watch it fail before anything changes. If I skip that step, I'm guessing, just faster.
+
+## The ideas that finally get built
+
+Here's the part that makes all of this worth it.
+
+Most of us keep a list somewhere. Mine lives in a notes app. A tool I wished my team had. A visualization of something I'm curious about. A tiny app for a friend. Each idea had a hidden price tag: a weekend learning a new framework, an afternoon fighting build config, a dozen small decisions before I could even see whether the idea was any good. By the time I paid that price, the energy was gone. So the ideas stayed on the list.
+
+AI lowers that price. It doesn't remove the work, but it changes what the work is about. Less of my time goes to boilerplate and setup. More of it goes to the questions that matter: what should this do, who is it for, and how should it feel to use.
+
+That's the fun part. That's the part I wanted to do in the first place. A designer can hand someone a working prototype instead of a static mockup. An accessibility specialist can build a checker tuned to their own component library. A person with a half-formed idea can find out, in a few evenings, whether it holds up.
+
+## So, start the thing
+
+If there's an idea sitting in your notes app, give it a try. Expect real work. Expect the first version to be wrong in interesting ways. Each loop of building, prompting, revising, and debugging teaches you something about the problem you didn't know when you started.
+
+The tool won't do the thinking for you. What it does is give your thinking somewhere to go.

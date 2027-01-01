@@ -1,0 +1,74 @@
+---
+slug: it-passed-every-test-and-made-no-sound
+kind: Essay
+title: "It passed every test and made no sound"
+summary: "An agent can write the code and the tests that prove it works. Three stories from two music machines about the gap between passing and working, and what to put in it."
+date: "01 January 2027"
+read: "6 min"
+tag1: "Building with AI"
+tag2: "Testing"
+tag3: "Firmware"
+toc:
+  - id: "the-silence"
+    label: "The silence"
+  - id: "tests-know-what-you-knew"
+    label: "Tests know what you knew"
+  - id: "ask-what-would-have-caught-it"
+    label: "Ask what would have caught it"
+  - id: "say-what-you-havent-checked"
+    label: "Say what you haven't checked"
+---
+
+In December I put my own firmware on a Polyend Tracker for the first time. It's a looper called [Loopsie](../../projects/loopsie/), and I'd been running it in a simulator for days. Every test passed. The simulator had saved whole recordings to prove it.
+
+It booted. The screen came up.
+
+And from every output, nothing. Not quiet. Nothing at all.
+
+## The silence
+
+The audio hardware on that board keeps its output switched off when it starts, and waits for the firmware to turn it on. Mine never did. It was making music perfectly well, behind a closed door.
+
+The simulator couldn't have told me, because it saves the sound just before the door.
+
+So I opened it, flashed again, and got hiss. I'd sent the audio through a second chip without waking that one up. The build after that made a sound.
+
+Here's what stuck with me. Neither of those was a mistake in the looper. The looper was fine, and the tests were right to say so. **The bugs were all in the part the tests were standing on.**
+
+## Tests know what you knew
+
+When an agent writes your code, it will happily write your tests too. They'll be thorough. They'll be green. And they'll check the same picture of the world that the code was written from.
+
+If that picture leaves out a switch, the tests leave it out as well. It's like proofreading your own letter: you'll catch the typos, and you'll sail right past the page you forgot to write.
+
+You can't fix that with more of the same tests. A thousand green checks inside the simulator would have told me a thousand times that the music was lovely.
+
+What helps is something from *outside* the picture. Real hardware is the best one. A person who works differently from you is close behind. When you can't have either, you can build a stand-in for the outside that's as rude as the real thing.
+
+## Ask what would have caught it
+
+My favourite example of that is a button nobody pressed.
+
+[Magpie](../../projects/magpie/), my firmware for the MPC Sample, had a habit of changing screens by itself. Hit a pad hard and you'd land on another page. It looked random, and random bugs invite a patch: ignore that button, add a delay, move on.
+
+The cause turned out to be physical. Hitting a pad shakes the whole panel, and the panel sometimes reports buttons that nobody touched. Two other people building firmware for the same box had found it first and written it down, and their notes are how I found the cause.
+
+A test that presses buttons politely would never find this. So the fix came with a very impolite one. It plays long random sessions and shakes the panel on purpose: presses that never end, releases with no press, taps too short to be a finger.
+
+The old build changed screens 1,946 times for no reason, in 360,000 events. The new one got through 2.9 million without doing it once.
+
+That second number is nice. The first one matters more. It means the test can *see* the bug. **A test that has never failed hasn't told you anything yet.**
+
+So after every fix, I ask the same question: what would have caught this? Sometimes the answer is a new test. Sometimes it's a line on a list that says "check that it makes a sound at all". Not everything has to be clever.
+
+## Say what you haven't checked
+
+There's one more habit, and it's the cheapest. It's a rule in Loopsie's instructions for agents: never claim a check that wasn't run. "Not tried on a Tracker" is fine to write, and expected.
+
+It sounds like a rule about manners. It's really about where you look next.
+
+An agent's summary of its own work tends to arrive in one tone of voice, and the tone is *done*. What was tested, what was assumed and what was only read all sound the same. Ask for the unchecked part as its own list, and the tone splits in two. Now you can see the gap, and you can go and stand in it.
+
+Loopsie's list says the processor load has never been measured on the real machine. I have an estimate, from an emulator, to go with it. It says "estimate" everywhere it appears, because I remember the last time something passed every check I had.
+
+It came up beautifully. You just couldn't hear it.

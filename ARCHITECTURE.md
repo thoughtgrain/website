@@ -229,6 +229,8 @@ inside the tag is the better way to do it now.
 
 A note's body is text by default. If the frontmatter has `image:` (and `imageAlt:`), the row renders a `<figure>` instead. If both an `image:` and a body are present, the first body paragraph becomes the caption.
 
+Notes are sorted by `date` and `month`, newest first, so a new one goes in with the next free number and lands at the top. Two notes on the same day are ordered by filename, higher number first.
+
 ---
 
 ## 5. Article kinds and routing
@@ -477,7 +479,7 @@ no esm.sh URL. The block supplies vite, the React plugin, react and react-dom;
 ### 13.1 Add an essay, study or note
 
 Drop a numbered `.mdx` file in the right folder under `src/content/`. Filenames
-set the order, which is why they're numbered. Frontmatter needs at least `slug`,
+set the order, which is why they're numbered (notes sort by date, section 4.3). Frontmatter needs at least `slug`,
 `title` and `date`; essays and studies also take `kind`, `summary`, `read` and up
 to three tags. Run `npm run dev` and it appears — the route is generated from the
 content, so nothing else needs touching.
