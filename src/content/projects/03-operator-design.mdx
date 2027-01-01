@@ -31,7 +31,7 @@ I use the same brief for every screen. Find the one object the sound acts on. Dr
 
 <ScreenCells machine="kiln" cells="rest,playing" caption="Kiln models a struck ceramic bowl. The glaze control shortens the ring, and the crack control detunes it. Left: at rest. Right: while a note is playing. The drawing uses eight greys on black." />
 
-An agent draws most of the candidates, and there are thirty screens. Left alone, it reaches for the same few pictures. In the first pass over all thirty machines, 27 of the 150 drawings involved an orbit, a planet or a star chart. Some of that was my fault, because I had put "star atlas" on the list of drawing styles and was then surprised by stars.
+An agent draws most of the candidates, and there are thirty screens. Left alone, it reaches for the same few pictures. In the first pass over all thirty machines, 27 of the 150 ideas involved an orbit, a planet or a star chart. Some of that was my fault, because I had put "star atlas" on the list of drawing styles and was then surprised by stars.
 
 A style guide was not going to fix that, so I wrote rules that a program can check. Then I changed the rules each time the records showed they were wrong. This page covers what I changed, why, and what happened next.
 
@@ -58,15 +58,13 @@ The server reads these documents, runs the checks they describe, and controls ch
 
 ## The workflow changes, in order
 
-| Date | What was going wrong | What I changed | What happened |
-| --- | --- | --- | --- |
-| 31 October | I couldn't see what some knobs did | A tool measures how much of the screen each control changes | The first screen was redrawn with larger movements |
-| 2 November | Three ideas came back as one idea and two weak ones | Five variants, each given its own direction before drawing | I picked from 12 of the first 27 passes |
-| 6 November | Drawings could have belonged to any machine | Directions come from the machine's own idea, not a list of layouts | I picked from 12 of the next 14 |
-| 7 November | An agent could stop after writing five ideas | Every variant must be a finished drawing | No pass can close on text alone |
-| 17 November | I was choosing from pictures the chat app had resized | A page that shows all five at full size, with working knobs | Too new to measure |
+1. **31 October: measure what each knob changes.** I couldn't see what some of them did. A tool now measures how much of the screen each control changes, and the first screen was redrawn with larger movements.
+2. **2 November: five variants, with directions given out first.** Three ideas kept coming back as one idea and two weak ones. With five, I picked from 12 of the first 27 passes I reviewed.
+3. **6 November: directions from the machine's own idea.** The drawings could have belonged to any machine, because the directions came from a list of layouts. After the change, I picked from 12 of the next 14.
+4. **7 November: drawings instead of descriptions.** An agent could stop after writing five ideas. Now a pass can't close until all five are drawn.
+5. **17 November: choose at full size, with working knobs.** I had been choosing from pictures the chat app had resized. This one is too new to measure.
 
-The rest of this section takes the ones that made the most difference.
+The next sections take these one at a time, starting with the day that made me want them.
 
 ## Ten rounds on one screen
 
@@ -125,11 +123,11 @@ The layouts are still in the guidelines. They're listed as inspiration, and the 
 
 <ScreenPass machine="drill" pass="02-subject" caption="Drill's second pass, later the same day. I picked v3, a carpenter's brace lying on its side." />
 
-| | Directions from layouts | Directions from the machine |
+| Measure | From layouts | From the machine |
 | --- | --- | --- |
 | Passes I reviewed | 27 | 14 |
 | Passes with a pick | 12 (44%) | 12 (86%) |
-| Drawings with orbits or star charts | 27 of 150 | 0 of 85 |
+| Ideas with orbits or star charts | 27 of 150 | 0 of 85 |
 
 This was not a controlled test. The second passes also started from my reasons for rejecting the first, and the same person judged both. Part of the gain belongs to those reasons. That is an argument for writing them down.
 
@@ -179,7 +177,7 @@ Each control uses one visual channel: rotation, position, uniform scale, shape, 
 
 A change in shade never meets the minimum on its own, because a small change in grey is hard to see on this screen.
 
-I added the measurement because of Toro's first screen. Its review had a ticked box next to "each control visibly different". The check was done by looking, and the agent that looked had also drawn it. I sent the screen back.
+I added the measurement because of Toro's first screen. Its review had a ticked box next to "each control visibly different". The check was done by looking. I sent the screen back.
 
 Now a tool renders each control at 0, 50 and 100, and measures how much of the screen changed. If a control is under its minimum, it goes back one phase and is redrawn with more movement. The score is never lowered to pass the test.
 
