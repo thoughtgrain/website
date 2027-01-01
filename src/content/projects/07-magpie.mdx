@@ -1,0 +1,104 @@
+---
+slug: magpie
+title: "Magpie"
+summary: "A synth, sampler and sequencer firmware for the Akai MPC Sample. This page covers why I threw out the first layout, how it ignores button presses nobody made, and how to play it without looking at the screen."
+kind: "Project"
+category: "Code"
+plate: "honey"
+glyph: "M"
+label: "MPC Sample firmware"
+status: "In progress"
+year: "2026"
+tag1: "Audio"
+tag2: "Firmware"
+tag3: "Accessibility"
+repo: "https://github.com/thoughtgrain/magpie"
+---
+
+<Dropcap text="Magpie is an independent firmware for the Akai MPC Sample, a small sampler with sixteen pads, three knobs and a screen. It gives the unit four tracks. Each track is a sound (a sample, a drum kit or a synth) with up to four effects after it, a sequencer and a loop of tape. It runs from the SD card, next to Akai's own software." />
+
+Akai announced on 28 October 2026 that it was opening the MPC Sample to custom firmware. I put up a design for one the same day. The first complete build came on 6 December, and version 0.7.4 came out on 27 December.
+
+You can [play it in a browser](https://thoughtgrain.github.io/magpie/play/) without owning the hardware. It's the same engine, screens and button code. Only the parts that talk to the hardware are swapped out.
+
+<Screenshot src="magpie/sound" alt="Magpie's Sound screen in white on black. Tabs read Sound, Shape and Engine. Below a row of eight drum levels are six settings: Drum BD, Model Analog, Tune plus 0, Decay 300, Level 0.0 and APX 18." caption="The home screen, with a drum kit on track 1. The three knobs turn the highlighted row, and holding SHIFT moves them to the row below." />
+
+## Where it started
+
+I own two [Torso S-4s](https://torsoelectronics.com/). What I like about them is that you start with a sound and keep carving. I wanted that on a box with pads.
+
+So the first version copied the S-4's views and its pages of eight settings. On paper that made sense. On the unit it did not. The S-4 has four knobs in a row and the MPC has three. The MPC's buttons also have words printed on them, and I had ignored most of those.
+
+## The first layout and what was wrong with it
+
+On 10 December I checked every screen against every control and wrote down what I found. These were the worst of it:
+
+- **The pads didn't play the sound on the home screen.** They ran actions, picked effects and chose tracks. To hear a note you had to go to another screen.
+- **Choosing a track had three rules.** It was pads 13 to 16 on two screens, pads 5 to 8 on another, and nothing on the rest.
+- **Buttons ignored their labels.** SEQ opened scenes. CHOP opened a keyboard.
+- **Some modes stayed on after you left them.** Then a knob that should change the sound changed something else.
+
+They had one cause. I had organised the firmware around the S-4's feature list instead of the box in my hands.
+
+## The second layout
+
+The rebuilt version starts from Akai's own habits. A button does what's printed on it. With SHIFT held, it does what's printed under it. That way the panel is most of the manual, and anything Akai already taught your hands still works.
+
+Three more rules came out of that list:
+
+- **The pads play the sound.** A screen can borrow them, for steps or scenes, and its button stays lit while it does.
+- **PAD BANK picks the track, on every screen.** One rule instead of three.
+- **The dial can reach everything the pads can.** Pads are shortcuts. This helps anyone who finds pads hard to use, and it means the design could move to hardware that has none.
+
+To compare the two, I counted one job on paper: put a sample on track 2, play it and add an effect. The old layout took about 14 presses over two screens, and the pads were silent while you edited. The new one takes about 10, and the pads play the whole time.
+
+<Screenshot src="magpie/pattern" alt="Magpie's Pattern screen. Chords are drawn as bars on a sixteen-step grid, above settings for length, speed, swing, tighten, quantize and skip." caption="The Pattern page, added in 0.7.4. Nine separate shortcuts used to change a sequence. Their settings are now on one page." />
+
+## Button presses nobody made
+
+For a while, Magpie changed screens by itself. A hard pad hit would open Effects. Turning a knob would land you on another page. It looked random.
+
+Two other MPC Sample firmwares, [MPC 600 S](https://github.com/LA-2500/MPC-600-S) and [EPICYCLE](https://github.com/tubedigga/EPICYCLE), had met the same problem, and their notes pointed at the cause. Turning a knob or hitting a pad shakes the panel, and the panel can then report buttons that nobody touched.
+
+One of those did more damage than it should have. A stray KNOB FX press with no release looks the same as KNOB FX being held down. Holding KNOB FX changed what the pads did. So the screen moved on the next pad you really hit, a moment after the press that caused it.
+
+Magpie now asks a few questions before it accepts a press:
+
+- Did the button go down and come back up, and stay down for at least 12 milliseconds?
+- Is a knob turning? If so, most buttons wait.
+- Was a pad hit in the last quarter of a second? If so, the dial is off for that moment, because the dial sits right beside the pads.
+
+When it ignores something, the screen says so: `IGNORED B1 · A KNOB WAS TURNING`. I didn't want to fix presses nobody made by silently dropping ones somebody did.
+
+To test this, I have a program that plays long random sessions and shakes the panel on purpose. The build before these rules changed screens 1,946 times for no reason in 360,000 events. The build after them did not do it once in 2.9 million.
+
+## Using it without seeing the screen
+
+The MPC Sample has no screen reader, so Magpie describes its own screen. It sends the words over USB as MIDI messages, and [a web page](https://thoughtgrain.github.io/magpie/listen/) puts them in a live region. Your own screen reader reads them, in the voice and at the speed you already use.
+
+Other parts of the same work:
+
+- The screen is black and white, so nothing depends on colour. Red appears only while recording, always with the word REC.
+- Every track has a shape as well as a colour: triangle, square, hexagon and circle.
+- Everything you would hold has another way to do it, for anyone playing with one hand.
+- Large text shows three settings at a time, at twice the size.
+
+<Screenshot src="magpie/large-text" alt="Magpie with large text on. Three settings fill the screen: Model FM, Timbre 2.00 and Color 45." caption="Large text. The lists get bigger too. The step grid stays as it is, because there the picture is the point." />
+
+I've tested the spoken screen myself. I have not tested it with people who use a screen reader every day, and that is the test that counts.
+
+## Adding your own sounds
+
+A synth, a drum or an effect can be a text file on the SD card. Magpie compiles it when it loads, and if there's a mistake it names the line. I wrote it this way so that adding a sound doesn't mean learning C++ or building the firmware. The docs have [a tutorial for a synth](https://thoughtgrain.github.io/magpie/spec/) and one for an effect.
+
+## Status
+
+Magpie runs on a real MPC Sample and in the browser. These are still open:
+
+- Whether every screen can be read at arm's length in sunlight.
+- Whether one hand can reach everything.
+- Whether someone can make a whole song by ear alone.
+
+All three need people other than me. If you have an MPC Sample and would like to try it, [the downloads and setup notes are on GitHub](https://github.com/thoughtgrain/magpie/releases). It doesn't replace Akai's software, and running it is at your own risk.
+
+Magpie isn't affiliated with or endorsed by Akai Professional or Torso Electronics.
