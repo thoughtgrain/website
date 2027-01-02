@@ -1,0 +1,439 @@
+# The words on the Operator Design pages, one block per machine.
+#
+#   id: what the machine does
+#     Control = what it changes in the sound | what it changes in the drawing
+#
+# Either side of the | can be empty. scripts/operator-library.mjs joins this with
+# the drawings and the values. Write literally: say what it does, no comparisons.
+
+abacus: Plays a chord from one key. Each row of beads is one note.
+  Voices = Number of notes | Number of rows
+  Double = Octaves added to each note | Number of beads moved in each row
+  Root = Lowest note, in semitones | The moved beads slide together
+  Spread = Distance between the notes | Beads on higher rows slide further
+anvil: Makes the sound of a hammer hitting iron. Where it hits decides which tones you hear.
+  Force = How hard the hit is | The hammer is higher and the sparks go further
+  Spot = Which tones you hear | The hammer moves along the top of the anvil
+  Mass = Pitch and length of the sound | The anvil gets bigger
+  Horn = | The horn of the anvil gets longer
+balance: Fades between two tracks and swaps notes between them.
+  Mix = Volume of each track | The scale tips to one side
+  Trade = How many notes swap tracks | Square and round weights change sides
+  Notes = Number of notes | Number of weights on each side
+  Curve = Shape of the fade | The beam slides over its center point
+carom: Plays one note of a chord each time a billiard ball hits the side of the table.
+  Bounces = Number of notes | Number of hits drawn on the path
+  Angle = Order and timing of the notes | The cue turns and the path changes
+  Table = Time between notes | The table gets wider
+  Start = Where the pattern begins | The ball and cue move to the right
+carousel: Cuts a sample into slices and plays the one at the front.
+  Slide = Which slice plays | The tray turns
+  Slots = Number of slices | Number of slides in the tray
+  Size = Length of each slice | The slides get taller
+  Tilt = | The tray tips towards you
+chimes: Makes the sound of hanging metal tubes. Longer tubes are lower.
+  Spot = Which tube is hit | The hammer moves to another tube
+  Length = Pitch of all the tubes | Every tube gets longer
+  Tubes = Number of tubes | More tubes on the bar
+  Grade = Difference in pitch between tubes | Tubes on the left get longer than those on the right
+coil: A synth that bends the pitch of one tone with another, very quickly.
+  Depth = How far the pitch bends | The coil gets wider
+  Turns = Speed of the bending | More turns in the coil
+  Stretch = | The coil gets longer
+  Taper = | The turns in the middle get smaller
+crane: Copies notes from a pattern and plays them later, at a higher or lower pitch.
+  Time = Steps to wait | The load moves along the crane
+  Pitch = Change in pitch, in semitones | The load moves up or down
+  Notes = Number of notes copied | Number of containers lifted
+  Stack = Number of copies | The stacks get taller
+domino: Plays the notes of a chord one after another.
+  Tiles = Number of notes | Number of dominoes
+  Gap = Time between notes | Dominoes move apart
+  Ease = Whether the notes speed up or slow down | Dominoes bunch up at one end
+  Ramp = Whether the notes get louder or quieter | Dominoes get taller or shorter along the row
+escape: A step sequencer. Each tooth on the clock wheel is one step.
+  Teeth = Number of steps | Number of teeth on the wheel
+  Swing = Delay of every second step | The rocking part gets wider
+  Interval = Distance between the two pitches | The rocking part tips further
+  Start = First step to play | The wheel turns
+fan: A synth that cuts noise into pulses. Each fan blade cuts the sound once.
+  Speed = Speed of the pulses | The lines behind the blades get longer
+  Blades = Number of pulses in each turn | Number of blades
+  Angle = Sharpness of each pulse | The blades get wider
+  Shroud = | A ring covers more of the blades
+ferris: Plays the notes of a chord in a circle. The height of each car sets its pitch.
+  Cars = Number of notes | Number of cars
+  Range = Octaves covered | The wheel gets bigger
+  Start = First note to play | The wheel turns
+  Gate = Length of each note | The cars get bigger
+flipbook: Cuts a sample into short pages and plays through them.
+  Page = Where playback starts | Pages move from right to left
+  Pages = Number of pieces | Number of pages
+  Flick = Speed of playback | The pages curl more
+  Spread = | The pages open wider
+flue: Makes the sound of an organ pipe.
+  Wind = Amount of air | The wave inside the pipe gets taller
+  Length = Pitch | The pipe gets longer
+  Cut = Brightness | The opening gets wider
+  Stop = Whether the end of the pipe is closed | A lid covers the end
+funnel: Keeps one band of frequencies and removes the rest.
+  Width = Range of sound going in | The top of the funnel gets wider
+  Band = Range of sound that is kept | The spout gets wider
+  Centre = Frequency that is kept | The spout moves from left to right
+  Slope = How sharply the rest is removed | The funnel gets steeper
+fuse: Plays a held note, then repeats it in short bursts.
+  Length = Length of the pattern | More bends in the fuse
+  Bursts = Number of bursts | Number of side branches
+  Repeats = Notes in each burst | The branches get longer
+  Start = Where the pattern begins | The spark moves along the fuse
+goblet: Makes the sound of a wet finger on the rim of a glass.
+  Rub = How the finger moves | The finger moves around the rim
+  Fill = Pitch. More water makes it lower | The water rises
+  Size = Pitch. A bigger glass is lower | The glass gets bigger
+  Stem = | The stem gets thicker
+gong: Makes the sound of a large metal gong.
+  Size = Pitch and length of the sound | The gong gets bigger
+  Spot = Which tones you hear | The mallet moves from the center to the edge
+  Wash = Amount of high, hissing sound | More ripples on the gong
+  Boss = | The raised center gets wider
+grater: Turns a smooth signal into steps, so it sounds rough and digital.
+  Crush = Number of volume levels | The holes and pieces get bigger
+  Hold = Length of each step | The pieces get wider
+  Jitter = Randomness of the steps | The pieces scatter
+  Drive = Volume going in | The wave on the left gets taller
+harp: Plucks one string, and the strings related to it ring too.
+  Pluck = Where the string is plucked | The pick moves down the string
+  Strings = Number of strings | Number of strings
+  Tension = Tightness of the strings | The top of the harp bends down
+  Damp = How quickly the sound stops | The felt strip covers more strings
+hourglass: Holds a short piece of sound so it keeps playing.
+  Length = How much audio is held | More sand at the top
+  Hold = How long it is held | The pile of sand gets taller
+  Grain = Size of each piece of audio | The grains get bigger
+  Spray = How spread out the pieces are | The sand scatters and the pile flattens
+jug: Makes the sound of blowing across the top of a jug.
+  Fill = Pitch. More water makes it higher | The water rises
+  Breath = Amount of air | The lines of air get longer
+  Size = Pitch. A bigger jug is lower | The jug gets bigger
+  Neck = Pitch and brightness | The neck gets wider
+juggle: Plays a chord as several patterns at once. Each arc is one note.
+  Arcs = Number of notes | Number of arcs
+  Balls = How often each note plays | Number of balls
+  Height = Time between notes | The arcs get taller
+  Phase = Timing between the patterns | The balls move along their arcs
+kettle: Makes the sound of a kettledrum. The pedal changes the pitch.
+  Pedal = Pitch | The pedal tips and the drum skin tightens
+  Size = Lowest pitch | The drum gets wider
+  Spot = Which tones you hear | The mallet moves from the center to the edge
+  Bowl = | The bowl gets deeper
+ladder: Removes high frequencies above a point you set.
+  Cutoff = Where the sound is cut | The wave goes further along the ladder
+  Res = Boost just before the cut | The wave gets taller just before it fades
+  Slope = How sharply the sound is cut | More steps on the ladder
+  Drive = Amount of distortion | The whole wave gets taller
+loupe: Plays a small part of a sample again and again.
+  Spot = Which part plays | The magnifying glass moves along the sample
+  Window = Length of the part | The magnifying glass gets bigger
+  Zoom = Playback speed | The bars under the glass get wider
+  Grain = | The bars under the glass move up and down
+louver: Makes the volume of different frequencies rise and fall in turn.
+  Angle = Average volume | The slats open
+  Slats = Number of frequency bands | Number of slats
+  Rate = Speed of the changes | The pattern repeats more often
+  Depth = Size of the changes | The slats turn further apart
+mangle: Distorts a sound by flattening its loudest parts.
+  Drive = Volume going in | The wave going in gets taller
+  Press = Amount of flattening | The rollers close
+  Bias = Whether the top or bottom is flattened more | The wave going in moves up
+  Knee = How gradually it flattens | The rollers get bigger
+musicbox: A sequencer. Each pin on the cylinder plays one note.
+  Length = Number of steps | The cylinder gets thicker
+  Teeth = Number of pitches | Number of teeth on the comb
+  Pins = Number of notes | Number of pins
+  Start = First step to play | The cylinder turns
+periscope: Raises or lowers the pitch of a sound.
+  Shift = Change in pitch, in semitones | The mirrors move apart
+  Fine = Small changes in pitch | The wave leaving the tube tilts
+  Window = Smoothness of the result | The tube gets wider
+  Mix = Balance of changed and original sound | The changed wave gets taller
+press: Makes loud parts quieter, then raises the whole level.
+  Threshold = Level where it starts working | The plates move apart
+  Ratio = How much quieter loud parts get | The posts get thicker
+  Gain = Volume added afterwards | The wave leaving the press gets taller
+  Release = Time to return to normal | The wave takes longer to grow again
+punch: A sequencer that reads holes in a roll of paper. Each hole is one note.
+  Lanes = Number of pitches | Number of rows across the paper
+  Holes = Number of notes | Number of holes
+  Length = Length of each note | The holes get longer
+  Feed = Position in the pattern | The paper moves
+rake: A synth that plays several copies of one note, slightly out of tune.
+  Detune = How far out of tune | The ends of the rake spread out
+  Voices = Number of copies | Number of teeth on the rake
+  Depth = | The rake goes deeper into the sand
+  Drag = | The lines in the sand get rougher
+reel: Plays the part of a sample between two vertical lines.
+  Start = Where playback starts | The tape moves to the right reel
+  Length = How much plays | The vertical lines move apart
+  Speed = Playback speed | The arcs above the reels get longer
+  Wow = Amount of pitch wobble | The top of the tape gets wavy
+saw: Makes the sound of a saw blade played with a bow.
+  Bend = Pitch | The blade bends more
+  Bow = Where the bow touches | The bow moves along the blade
+  Length = Lowest pitch | The blade gets longer
+  Teeth = | Number of teeth on the saw
+semaphore: Mutes and unmutes the eight tracks. A raised arm means the track is playing.
+  Open = Number of tracks playing | Number of raised arms
+  Shift = Which tracks play | Different arms are raised
+  Level = Volume of the playing tracks | The raised arms change angle
+  Stagger = Delay between tracks | The posts become uneven
+shred: Cuts a sample into strips and plays them in a different order.
+  Shuffle = Order of the strips | The strips change places
+  Slices = Number of pieces | Number of strips
+  Gap = Silence between pieces | The strips get thinner
+  Feed = Where the sample starts | The paper goes further into the shredder
+slit: Makes the sound of a hollow wooden log.
+  Tongue = Pitch of the two notes | The cut in the log gets longer
+  Length = | The log gets longer
+  Beater = Softness of the hit | The head of the beater gets smaller
+  Slot = | The cut gets wider
+sluice: Silences a sound when it is quieter than a level you set.
+  Threshold = Level needed to pass | The gate rises
+  Attack = Time to open | The ramp in front of the gate gets longer
+  Release = Time to close | The ramp behind the gate gets longer
+  Floor = Volume when closed | The water behind the gate rises
+span: Makes the sound of a long metal structure with many strings.
+  Slack = | The main cable hangs lower
+  Strings = Number of strings | Number of vertical cables
+  Height = | The towers get taller
+  Load = | The road sags in the middle
+spintop: Repeats notes at a changing speed, once for each turn of the top.
+  Wobble = How uneven the timing is | The top leans further
+  Rate = Number of repeats | More sections on the top
+  Weight = Speed of the changes | The top gets wider
+  Drift = How far notes move from the beat | The rings on the floor get bigger
+spring: A reverb effect. The drawing shows the two springs inside a spring reverb.
+  Length = Length of the spring | The springs stretch
+  Tension = Tightness of the spring | The coils move apart
+  Drip = Amount of splash on sharp sounds | The springs bend
+  Mix = Amount of reverb | The coils get wider
+stairs: Repeats a sound. Each repeat is quieter than the last.
+  Time = Time between repeats | The steps get wider
+  Repeats = Number of repeats | The ball lands on more steps
+  Decay = How slowly the repeats fade | The bounces stay higher
+  Slope = | The stairs get steeper
+throat: Makes vowel sounds, using the shape of a throat and mouth.
+  Tongue = Which vowel you hear | The tongue rises
+  Place = Which vowel you hear | The tongue moves forward
+  Lips = Brightness of the vowel | The lips open
+  Breath = Amount of breath noise | The lines of air get wavy
+tines: Makes the sound of a thumb piano.
+  Length = Pitch | The metal strips get longer
+  Tines = Number of notes | Number of metal strips
+  Spread = | The ends of the strips change from a valley to an arch
+  Body = Resonance of the box | The hole gets bigger
+train: A step sequencer. Each train car is one step, and it plays when it reaches the middle of the bridge.
+  Cars = Number of steps | Number of train cars
+  Load = Volume of each step | The loads in the cars get taller
+  Beats = Number of accents | Number of bridge supports
+  Shift = Where the accents fall | The train moves along the bridge
+umbrella: Lowers the volume for a moment each time a trigger plays.
+  Depth = How far the volume drops | The umbrella opens wider
+  Threshold = Level that starts the drop | The umbrella moves up
+  Attack = Time for the volume to drop | The umbrella gets taller
+  Release = Time for the volume to return | The dry area gets longer
+vane: Moves a sound between the left and right speakers.
+  Rate = Speed of the movement | More waves in the wind
+  Width = How far it moves | The arrow gets longer
+  Centre = Middle position | The weather vane moves along the roof
+  Shape = Smooth or sudden movement | The wind lines change from round to square
+wires: Makes the sound of a snare drum.
+  Wires = Amount of rattle | Number of wires
+  Shell = Depth of the sound | The drum gets deeper
+  Throw = Whether the wires touch the drum | The lever moves down
+  Loose = Length of the rattle | The wires get wavy
+zipper: A synth that makes one pulse for each tooth on a zipper.
+  Open = | The zipper opens further
+  Teeth = Number of pulses | Number of teeth
+  Spread = | The two sides move further apart
+  Bite = Sharpness of each pulse | The teeth get longer
+
+ants: Plays notes as ants walk over a grid. Paths they use often become repeated phrases.
+  Ants = Number of ants |
+  Scent = How strongly ants follow old paths |
+  Fade = How quickly paths disappear |
+  Scale = Notes the ants can play |
+ariadne: Changes the sound of another track. The drawing shows a grid of blocks, one column for each step.
+  Target (T3) = The track to change |
+  Amount (25) = How much it changes |
+  Rate (1/16) = How often it changes |
+  Hold (mom) = Whether the change stays on |
+beacon: A synth that turns a stream of clicks into a clear pitch.
+  Pulse = Width of each click | The bands in the light get wider
+  Lens = Clearness of the pitch | The beam of light gets narrower
+  Sweep = How far the pitch moves | The beam turns away
+  Fog = Softness of the sound | Fog rises from the sea
+bell: Makes loud parts quieter.
+  Depth = Level where it starts working | The diving bell goes deeper
+  Air = Time to return to normal | The water inside the bell drops
+  Knee = How gradually it works | The top of the bell gets rounder
+  Gain = Volume added afterwards |
+bellows: Makes the sound of a reed instrument, such as an accordion.
+  Press = Air pressure | The whole wave gets taller
+  Reed = Brightness | The wave gets narrow and pointed
+  Leak = Amount of breath noise | A rough band grows under the wave
+  Choir = Second reed, slightly out of tune | A second wave moves out of step
+canyon: Repeats a sound as echoes between two rock walls.
+  Distance = Time between echoes | The walls move apart
+  Walls = Number of echoes | More dots up the path
+  Absorb = How quickly echoes get darker | The dots get smaller
+  Wind = Amount of pitch wobble | The path bends
+conductor: Writes a chord pattern. The drawing shows the chords in order, with arcs for each change.
+  Key = Key of the chords |
+  Scale = Scale the chords use |
+  Progression = Order of the chords |
+  Density = Number of notes |
+crease: Distorts a wave by folding its peaks back on themselves.
+  Crease = Number of folds | More folds in the paper
+  Sym = Balance between top and bottom | The folds become uneven
+  Paper = Softness of the folds | The corners get rounder
+  Mix = Balance of folded and original sound | The original wave appears behind
+drill: A synth that makes its sound by changing the phase of a sine wave in steps.
+  Ratio = How often the steps repeat in each cycle | The handle gets deeper
+  Teeth = Number of steps | More grooves on the drill bit
+  Wear = Roundness of the steps | The tip of the drill bit gets blunter
+  Bite = How strongly the steps change the wave | The drill goes deeper into the wood
+ebb: Plays notes that rise and fall like a tide.
+  Tide = How far the notes rise and fall | The curve gets taller
+  Period = Time for one rise and fall | The curve gets wider
+  Foam = Number of extra short notes | Small dots appear around the curve
+  Scale = Notes it can play | The rows of dots change spacing
+eddy: Makes the sound of a rotating speaker.
+  Spin = Speed of the speaker | The trail behind the horn gets longer
+  Flutter = Randomness of the speed | The trail gets uneven
+  Depth = Amount of pitch change | The horn gets longer
+  Mix = Balance of changed and original sound | More copies of the horn appear
+ferry: Plays the notes of a chord as a ferry visits each port.
+  Route = Order of the notes |
+  Ports = Number of notes |
+  Swell = Randomness of the timing |
+  Dwell = Length of each note |
+flock: Plays notes that follow a flock of birds.
+  Cohere = How close the notes are | The birds move apart or together
+  Speed = Number of notes | The handle turns
+  Scatter = Randomness of the notes | The rods lean out of line
+  Scale = Notes it can play | Number of teeth on the comb
+gears: Plays one note each time two gear teeth meet.
+  Ratio = Speed of one gear compared to the other | One gear gets bigger
+  Teeth = Number of notes in each turn | Number of teeth
+  Mesh = How many teeth play | Some teeth get shorter
+  Scale = Notes it can play | The holes in the gear move
+hinge: Catches a short piece of sound and plays it back and forth.
+  Hold = Length of the piece |
+  Creak = Roughness of the sound |
+  Swing = Time to play it each way |
+  Mix = Balance of changed and original sound |
+kiln: Makes the sound of hitting a ceramic bowl.
+  Strike = How hard the hit is | The mallet swings back further
+  Glaze = How quickly the sound stops | The glaze line rises inside the bowl
+  Crack = How out of tune the tones are | A crack grows down the bowl
+  Fire = Pitch and brightness | The sides of the bowl get thinner
+lathe: Makes a sound like a worn vinyl record.
+  Cut = Amount of distortion | The groove swings wider
+  Groove = Position on the record | The grooves move sideways
+  Wear = Amount of crackle | Specks appear between the grooves
+  Rumble = Amount of low noise | The record tilts
+lattice: Makes the sound of hitting a metal plate.
+  Size = Pitch. A bigger plate is lower | The plate gets bigger
+  Tension = Tightness of the plate | The surface gets tighter
+  Damp = How quickly the sound stops | The felt pad moves down
+  Pickup = Where the sound is heard | The pin moves across the plate
+lichen: Plays notes as a pattern of cells grows and dies.
+  Grow = Speed of growth | The patches spread
+  Decay = Speed of dying | The dead patches lift
+  Seed = Number of new cells | Number of falling spores
+  Scale = Notes it can play | Cracks appear between patches
+loom: Turns a pattern into notes on a keyboard. The bright key is the note playing now.
+  Pitch (F#) = Root note of the scale |
+  Scale (major) = Scale the notes fit |
+  Channel (ch 3) = Which channel plays |
+  Random (0%) = Chance of a random note |
+marble: Plays notes as marbles fall through rows of pegs.
+  Pegs = Number of rows |
+  Drop = Time between marbles |
+  Bounce = How far marbles move sideways |
+  Scale = Notes it can play |
+meikyu: Plays notes set by planets moving around a sun.
+  Density (60) = Number of notes |
+  Scale (minor) = Scale the notes use |
+  Corruption (20) = Amount of random change |
+  Rhythm (off) = Rhythm the notes follow |
+nave: A reverb effect that copies the inside of a stone church.
+  Nave = Length of the reverb | The church gets longer
+  Stone = Brightness of the reverb |
+  Choir = How quickly the echoes blend | More lines leave the door
+  Doors = Delay before the reverb starts |
+pendula: Plays a note each time a swinging weight passes the center.
+  Length = Speed of the swings | The rods get longer
+  Count = Number of weights | Number of weights
+  Swing = How far the weights swing | The circles get wider
+  Scale = Notes it can play | The marks on the base change
+pylon: Makes the sound of wind in power lines.
+  Wind = Which tones you hear | The waves get shorter or longer
+  Span = Length of the sound | The rows go further back
+  Gust = Randomness of the tones | The rows stop matching
+  Hum = Amount of electrical hum | The bottom wave gets taller
+rain: Plays notes as raindrops land on a roof.
+  Rate = Number of drops |
+  Roof = Range of notes |
+  Gust = Direction of the drops |
+  Puddle = Number of repeated notes |
+relay: Repeats a sound, with faults in the repeats.
+  Stages = Time between repeats | Number of balls
+  Leak = Amount of sound lost | Some balls have a dent
+  Clock = Randomness of the timing | The balls hang unevenly
+  Feedback = Number of repeats | The first ball swings higher
+ringer: Plays a set of bells in a changing order.
+  Bells = Number of bells | Number of bells
+  Method = Order of the changes | The bells change places
+  Pace = Time between bells | The bells move apart
+  Stroke = Delay on every second row | The row of bells moves back
+sieve: Keeps some of the tones in a sound and removes the rest.
+  Mesh = Which tones are kept | The wave repeats more or less often
+  Shake = Amount of other sound let through | Small grains appear under the wave
+  Keep = Length of the kept tones | The dashed lines move
+  Mix = Balance of changed and original sound | The original wave appears behind
+silt: A synth whose high tones rise when stirred, then fade.
+  Settle = Time for the high tones to fade | The small grains hang higher in the water
+  Layers = Number of tones | Number of grains
+  Stir = Amount of high tones | The surface of the water tilts
+  Grain = | The grains get bigger
+spool: Plays a short loop of tape that wears out as it repeats.
+  Wear = How worn the sound gets | The far end of the thread loses its shape
+  Wow = Amount of pitch wobble | The thread bends
+  Length = Length of the loop | The waves in the thread get longer
+  Bias = Brightness and distortion | The thread gets tighter or looser
+theseus: Makes drum sounds. The drawing is a tower of round drums.
+  Decay = Length of each hit |
+  Punch = Strength of each hit |
+  Cutoff = Brightness of each hit |
+  FM = Amount of metallic tone |
+tide: Makes ringing tones from waves of noise.
+  Swell = Time between waves | The ripples move apart
+  Depth = Length of the ringing | Number of bubbles
+  Salt = Difference in pitch between tones | The bubbles become different sizes
+  Drift = Randomness of the tones | The bubbles move out of place
+tilt: Makes a sound brighter or darker, and blurs part of it.
+  Focus = Frequency that stays clear | The clear part of the line moves
+  Tilt = Brighter or darker | The line turns
+  Blur = Amount of blur | The ends of the line get smoother
+  Mix = Balance of changed and original sound | The line moves away from the original
+toro: A synth with two oscillators, a wavefolder and a filter.
+  Spread = Difference in pitch between oscillators |
+  Fold = Amount of wave folding |
+  Cutoff = Where the filter cuts the sound |
+  Res = Boost at the filter cutoff |
+vapor: Makes breathy vowel sounds.
+  Vowel = Which vowel you hear |
+  Breath = Amount of breath noise |
+  Throat = Size of the throat |
+  Glide = Time to move between vowels |

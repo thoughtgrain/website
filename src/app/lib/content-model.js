@@ -178,6 +178,10 @@ export function routesFor(content) {
 
   routes.push('/apps/');
 
+  const operator = (content.data.operator || {}).machines || [];
+  if (operator.length) routes.push('/operator-design/');
+  operator.forEach((m) => routes.push(`/operator-design/${m.id}/`));
+
   routes.push('/projects/');
   MAKING_CATEGORIES.forEach((c) => routes.push(`/projects/cat/${c.slug}/`));
   content.projects.forEach((p) => {
@@ -256,6 +260,11 @@ export function metaFor(route, content) {
     }
     const it = find(content[a], b);
     return page(it?.title, it?.summary);
+  }
+  if (a === 'operator-design') {
+    const list = (content.data.operator || {}).machines || [];
+    const m = b && list.find((x) => x.id === b);
+    return b ? page(`${m?.name}, Operator Design`, m?.what) : page('Operator Design', `A visual language generator for the OP-XY, with ${list.length} machines.`);
   }
   if (a === 'build') {
     const it = find(content.buildSeries, b);

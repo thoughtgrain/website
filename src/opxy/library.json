@@ -1,0 +1,5909 @@
+{
+ "counts": {
+  "machines": 86,
+  "passes": 49,
+  "drawings": 245,
+  "picked": 25,
+  "chosen": 24,
+  "concepts": 50
+ },
+ "machines": [
+  {
+   "id": "abacus",
+   "name": "Abacus",
+   "kind": "Note player",
+   "from": "concept",
+   "what": "Plays a chord from one key. Each row of beads is one note.",
+   "art": "abacus.svg",
+   "controls": [
+    {
+     "label": "Voices",
+     "value": "5",
+     "sound": "Number of notes",
+     "drawing": "Number of rows",
+     "ends": [
+      {
+       "art": "abacus-1-low.svg",
+       "value": "3"
+      },
+      {
+       "art": "abacus-1-high.svg",
+       "value": "8"
+      }
+     ]
+    },
+    {
+     "label": "Double",
+     "value": "3",
+     "sound": "Octaves added to each note",
+     "drawing": "Number of beads moved in each row",
+     "ends": [
+      {
+       "art": "abacus-2-low.svg",
+       "value": "1"
+      },
+      {
+       "art": "abacus-2-high.svg",
+       "value": "5"
+      }
+     ]
+    },
+    {
+     "label": "Root",
+     "value": "-1",
+     "sound": "Lowest note, in semitones",
+     "drawing": "The moved beads slide together",
+     "ends": [
+      {
+       "art": "abacus-3-low.svg",
+       "value": "-12"
+      },
+      {
+       "art": "abacus-3-high.svg",
+       "value": "12"
+      }
+     ]
+    },
+    {
+     "label": "Spread",
+     "value": "44",
+     "sound": "Distance between the notes",
+     "drawing": "Beads on higher rows slide further",
+     "ends": [
+      {
+       "art": "abacus-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "abacus-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "ants",
+   "name": "Ants",
+   "kind": "Note player",
+   "from": "screen",
+   "what": "Plays notes as ants walk over a grid. Paths they use often become repeated phrases.",
+   "art": "ants.svg",
+   "controls": [
+    {
+     "label": "Ants",
+     "value": "4",
+     "sound": "Number of ants",
+     "drawing": ""
+    },
+    {
+     "label": "Scent",
+     "value": "50",
+     "sound": "How strongly ants follow old paths",
+     "drawing": ""
+    },
+    {
+     "label": "Fade",
+     "value": "30",
+     "sound": "How quickly paths disappear",
+     "drawing": ""
+    },
+    {
+     "label": "Scale",
+     "value": "pent",
+     "sound": "Notes the ants can play",
+     "drawing": ""
+    }
+   ],
+   "rounds": 3,
+   "picks": [
+    {
+     "round": 1,
+     "result": "rejected",
+     "variant": null,
+     "reason": "Five new, unique ones. v1 is kept aside for the sequencer idea.",
+     "at": "2026-11-06T08:11:59"
+    },
+    {
+     "round": 2,
+     "result": "rejected",
+     "variant": null,
+     "reason": "Too literal: drawn ants and ant scenes. Five unique, less literal versions; the lead shortlists two.",
+     "at": "2026-11-06T08:48:16"
+    }
+   ]
+  },
+  {
+   "id": "anvil",
+   "name": "Anvil",
+   "kind": "Drum",
+   "from": "concept",
+   "what": "Makes the sound of a hammer hitting iron. Where it hits decides which tones you hear.",
+   "art": "anvil.svg",
+   "controls": [
+    {
+     "label": "Force",
+     "value": "50",
+     "sound": "How hard the hit is",
+     "drawing": "The hammer is higher and the sparks go further",
+     "ends": [
+      {
+       "art": "anvil-1-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "anvil-1-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Spot",
+     "value": "50",
+     "sound": "Which tones you hear",
+     "drawing": "The hammer moves along the top of the anvil",
+     "ends": [
+      {
+       "art": "anvil-2-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "anvil-2-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Mass",
+     "value": "78",
+     "sound": "Pitch and length of the sound",
+     "drawing": "The anvil gets bigger",
+     "ends": [
+      {
+       "art": "anvil-3-low.svg",
+       "value": "5"
+      },
+      {
+       "art": "anvil-3-high.svg",
+       "value": "150"
+      }
+     ]
+    },
+    {
+     "label": "Horn",
+     "value": "50",
+     "sound": "",
+     "drawing": "The horn of the anvil gets longer",
+     "ends": [
+      {
+       "art": "anvil-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "anvil-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "ariadne",
+   "name": "Ariadne",
+   "kind": "Track control",
+   "from": "screen",
+   "what": "Changes the sound of another track. The drawing shows a grid of blocks, one column for each step.",
+   "art": "ariadne.webp",
+   "controls": [
+    {
+     "label": "Target",
+     "value": "T3",
+     "sound": "The track to change",
+     "drawing": ""
+    },
+    {
+     "label": "Amount",
+     "value": "25",
+     "sound": "How much it changes",
+     "drawing": ""
+    },
+    {
+     "label": "Rate",
+     "value": "1/16",
+     "sound": "How often it changes",
+     "drawing": ""
+    },
+    {
+     "label": "Hold",
+     "value": "mom",
+     "sound": "Whether the change stays on",
+     "drawing": ""
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "balance",
+   "name": "Balance",
+   "kind": "Track control",
+   "from": "concept",
+   "what": "Fades between two tracks and swaps notes between them.",
+   "art": "balance.svg",
+   "controls": [
+    {
+     "label": "Mix",
+     "value": "-24",
+     "sound": "Volume of each track",
+     "drawing": "The scale tips to one side",
+     "ends": [
+      {
+       "art": "balance-1-low.svg",
+       "value": "-99"
+      },
+      {
+       "art": "balance-1-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Trade",
+     "value": "20",
+     "sound": "How many notes swap tracks",
+     "drawing": "Square and round weights change sides",
+     "ends": [
+      {
+       "art": "balance-2-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "balance-2-high.svg",
+       "value": "100"
+      }
+     ]
+    },
+    {
+     "label": "Notes",
+     "value": "6",
+     "sound": "Number of notes",
+     "drawing": "Number of weights on each side",
+     "ends": [
+      {
+       "art": "balance-3-low.svg",
+       "value": "2"
+      },
+      {
+       "art": "balance-3-high.svg",
+       "value": "10"
+      }
+     ]
+    },
+    {
+     "label": "Curve",
+     "value": "0",
+     "sound": "Shape of the fade",
+     "drawing": "The beam slides over its center point",
+     "ends": [
+      {
+       "art": "balance-4-low.svg",
+       "value": "-99"
+      },
+      {
+       "art": "balance-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "beacon",
+   "name": "Beacon",
+   "kind": "Synth",
+   "from": "screen",
+   "what": "A synth that turns a stream of clicks into a clear pitch.",
+   "art": "beacon.svg",
+   "controls": [
+    {
+     "label": "Pulse",
+     "value": "25",
+     "sound": "Width of each click",
+     "drawing": "The bands in the light get wider",
+     "ends": [
+      {
+       "art": "beacon-1-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "beacon-1-high.svg",
+       "value": "100"
+      }
+     ]
+    },
+    {
+     "label": "Lens",
+     "value": "83",
+     "sound": "Clearness of the pitch",
+     "drawing": "The beam of light gets narrower",
+     "ends": [
+      {
+       "art": "beacon-2-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "beacon-2-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Sweep",
+     "value": "2.4",
+     "sound": "How far the pitch moves",
+     "drawing": "The beam turns away",
+     "ends": [
+      {
+       "art": "beacon-3-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "beacon-3-high.svg",
+       "value": "12"
+      }
+     ]
+    },
+    {
+     "label": "Fog",
+     "value": "0",
+     "sound": "Softness of the sound",
+     "drawing": "Fog rises from the sea",
+     "ends": [
+      {
+       "art": "beacon-4-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "beacon-4-high.svg",
+       "value": "100"
+      }
+     ]
+    }
+   ],
+   "rounds": 2,
+   "picks": [
+    {
+     "round": 1,
+     "result": "rejected",
+     "variant": null,
+     "reason": "Try a lighthouse. Five new, unique variations of a lighthouse.",
+     "at": "2026-11-06T08:11:59"
+    },
+    {
+     "round": 2,
+     "result": "selected",
+     "variant": "v5",
+     "reason": "Owner likes the angle of v5; simplify it, no cutaway, and the waves on the right become surface ripples.",
+     "at": "2026-11-06T12:29:16"
+    }
+   ]
+  },
+  {
+   "id": "bell",
+   "name": "Bell",
+   "kind": "Effect",
+   "from": "screen",
+   "what": "Makes loud parts quieter.",
+   "art": "bell.svg",
+   "controls": [
+    {
+     "label": "Depth",
+     "value": "12",
+     "sound": "Level where it starts working",
+     "drawing": "The diving bell goes deeper",
+     "ends": [
+      {
+       "art": "bell-1-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "bell-1-high.svg",
+       "value": "48"
+      }
+     ]
+    },
+    {
+     "label": "Air",
+     "value": "0.2s",
+     "sound": "Time to return to normal",
+     "drawing": "The water inside the bell drops",
+     "ends": [
+      {
+       "art": "bell-2-low.svg",
+       "value": "20ms"
+      },
+      {
+       "art": "bell-2-high.svg",
+       "value": "2.0s"
+      }
+     ]
+    },
+    {
+     "label": "Knee",
+     "value": "6.0",
+     "sound": "How gradually it works",
+     "drawing": "The top of the bell gets rounder",
+     "ends": [
+      {
+       "art": "bell-3-low.svg",
+       "value": "0.0"
+      },
+      {
+       "art": "bell-3-high.svg",
+       "value": "24.0"
+      }
+     ]
+    },
+    {
+     "label": "Gain",
+     "value": "2.00",
+     "sound": "Volume added afterwards",
+     "drawing": "",
+     "ends": [
+      {
+       "art": "bell-4-low.svg",
+       "value": "1.00"
+      },
+      {
+       "art": "bell-4-high.svg",
+       "value": "16.0"
+      }
+     ]
+    }
+   ],
+   "rounds": 2,
+   "picks": [
+    {
+     "round": 1,
+     "result": "selected",
+     "variant": "v1",
+     "reason": "Refine pick 1, with variations focused on the bell shape and its interaction; drop the signal visualization.",
+     "at": "2026-11-06T08:11:59"
+    },
+    {
+     "round": 2,
+     "result": "selected",
+     "variant": "v5",
+     "reason": "Owner likes v5; remove the hatched background and think about simple environmental grounding.",
+     "at": "2026-11-06T12:31:45"
+    }
+   ]
+  },
+  {
+   "id": "bellows",
+   "name": "Bellows",
+   "kind": "Synth",
+   "from": "screen",
+   "what": "Makes the sound of a reed instrument, such as an accordion.",
+   "art": "bellows.svg",
+   "controls": [
+    {
+     "label": "Press",
+     "value": "50",
+     "sound": "Air pressure",
+     "drawing": "The whole wave gets taller"
+    },
+    {
+     "label": "Reed",
+     "value": "40",
+     "sound": "Brightness",
+     "drawing": "The wave gets narrow and pointed"
+    },
+    {
+     "label": "Leak",
+     "value": "0",
+     "sound": "Amount of breath noise",
+     "drawing": "A rough band grows under the wave"
+    },
+    {
+     "label": "Choir",
+     "value": "0.00",
+     "sound": "Second reed, slightly out of tune",
+     "drawing": "A second wave moves out of step"
+    }
+   ],
+   "rounds": 1,
+   "picks": [
+    {
+     "round": 1,
+     "result": "selected",
+     "variant": "v4",
+     "reason": "Pick 1 is nice; add it.",
+     "at": "2026-11-06T08:11:59"
+    }
+   ]
+  },
+  {
+   "id": "canyon",
+   "name": "Canyon",
+   "kind": "Effect",
+   "from": "screen",
+   "what": "Repeats a sound as echoes between two rock walls.",
+   "art": "canyon.svg",
+   "controls": [
+    {
+     "label": "Distance",
+     "value": "253ms",
+     "sound": "Time between echoes",
+     "drawing": "The walls move apart"
+    },
+    {
+     "label": "Walls",
+     "value": "4",
+     "sound": "Number of echoes",
+     "drawing": "More dots up the path"
+    },
+    {
+     "label": "Absorb",
+     "value": "35",
+     "sound": "How quickly echoes get darker",
+     "drawing": "The dots get smaller"
+    },
+    {
+     "label": "Wind",
+     "value": "0",
+     "sound": "Amount of pitch wobble",
+     "drawing": "The path bends"
+    }
+   ],
+   "rounds": 1,
+   "picks": [
+    {
+     "round": 1,
+     "result": "selected",
+     "variant": "v4",
+     "reason": "Pick 1 is nice; needs refinement: the distance number clips, no letters at the dots.",
+     "at": "2026-11-06T08:11:59"
+    }
+   ]
+  },
+  {
+   "id": "carom",
+   "name": "Carom",
+   "kind": "Note player",
+   "from": "concept",
+   "what": "Plays one note of a chord each time a billiard ball hits the side of the table.",
+   "art": "carom.svg",
+   "controls": [
+    {
+     "label": "Bounces",
+     "value": "6",
+     "sound": "Number of notes",
+     "drawing": "Number of hits drawn on the path",
+     "ends": [
+      {
+       "art": "carom-1-low.svg",
+       "value": "1"
+      },
+      {
+       "art": "carom-1-high.svg",
+       "value": "12"
+      }
+     ]
+    },
+    {
+     "label": "Angle",
+     "value": "42",
+     "sound": "Order and timing of the notes",
+     "drawing": "The cue turns and the path changes",
+     "ends": [
+      {
+       "art": "carom-2-low.svg",
+       "value": "17"
+      },
+      {
+       "art": "carom-2-high.svg",
+       "value": "72"
+      }
+     ]
+    },
+    {
+     "label": "Table",
+     "value": "44",
+     "sound": "Time between notes",
+     "drawing": "The table gets wider",
+     "ends": [
+      {
+       "art": "carom-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "carom-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Start",
+     "value": "44",
+     "sound": "Where the pattern begins",
+     "drawing": "The ball and cue move to the right",
+     "ends": [
+      {
+       "art": "carom-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "carom-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "carousel",
+   "name": "Carousel",
+   "kind": "Sampler",
+   "from": "concept",
+   "what": "Cuts a sample into slices and plays the one at the front.",
+   "art": "carousel.svg",
+   "controls": [
+    {
+     "label": "Slide",
+     "value": "19",
+     "sound": "Which slice plays",
+     "drawing": "The tray turns",
+     "ends": [
+      {
+       "art": "carousel-1-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "carousel-1-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Slots",
+     "value": "14",
+     "sound": "Number of slices",
+     "drawing": "Number of slides in the tray",
+     "ends": [
+      {
+       "art": "carousel-2-low.svg",
+       "value": "6"
+      },
+      {
+       "art": "carousel-2-high.svg",
+       "value": "22"
+      }
+     ]
+    },
+    {
+     "label": "Size",
+     "value": "50",
+     "sound": "Length of each slice",
+     "drawing": "The slides get taller",
+     "ends": [
+      {
+       "art": "carousel-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "carousel-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Tilt",
+     "value": "50",
+     "sound": "",
+     "drawing": "The tray tips towards you",
+     "ends": [
+      {
+       "art": "carousel-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "carousel-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "chimes",
+   "name": "Chimes",
+   "kind": "Drum",
+   "from": "concept",
+   "what": "Makes the sound of hanging metal tubes. Longer tubes are lower.",
+   "art": "chimes.svg",
+   "controls": [
+    {
+     "label": "Spot",
+     "value": "39",
+     "sound": "Which tube is hit",
+     "drawing": "The hammer moves to another tube",
+     "ends": [
+      {
+       "art": "chimes-1-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "chimes-1-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Length",
+     "value": "50",
+     "sound": "Pitch of all the tubes",
+     "drawing": "Every tube gets longer",
+     "ends": [
+      {
+       "art": "chimes-2-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "chimes-2-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Tubes",
+     "value": "10",
+     "sound": "Number of tubes",
+     "drawing": "More tubes on the bar",
+     "ends": [
+      {
+       "art": "chimes-3-low.svg",
+       "value": "4"
+      },
+      {
+       "art": "chimes-3-high.svg",
+       "value": "15"
+      }
+     ]
+    },
+    {
+     "label": "Grade",
+     "value": "59",
+     "sound": "Difference in pitch between tubes",
+     "drawing": "Tubes on the left get longer than those on the right",
+     "ends": [
+      {
+       "art": "chimes-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "chimes-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "coil",
+   "name": "Coil",
+   "kind": "Synth",
+   "from": "concept",
+   "what": "A synth that bends the pitch of one tone with another, very quickly.",
+   "art": "coil.svg",
+   "controls": [
+    {
+     "label": "Depth",
+     "value": "50",
+     "sound": "How far the pitch bends",
+     "drawing": "The coil gets wider",
+     "ends": [
+      {
+       "art": "coil-1-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "coil-1-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Turns",
+     "value": "7",
+     "sound": "Speed of the bending",
+     "drawing": "More turns in the coil",
+     "ends": [
+      {
+       "art": "coil-2-low.svg",
+       "value": "3"
+      },
+      {
+       "art": "coil-2-high.svg",
+       "value": "13"
+      }
+     ]
+    },
+    {
+     "label": "Stretch",
+     "value": "0",
+     "sound": "",
+     "drawing": "The coil gets longer",
+     "ends": [
+      {
+       "art": "coil-3-low.svg",
+       "value": "-50"
+      },
+      {
+       "art": "coil-3-high.svg",
+       "value": "50"
+      }
+     ]
+    },
+    {
+     "label": "Taper",
+     "value": "00",
+     "sound": "",
+     "drawing": "The turns in the middle get smaller",
+     "ends": [
+      {
+       "art": "coil-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "coil-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "conductor",
+   "name": "Conductor",
+   "kind": "Sequencer",
+   "from": "screen",
+   "what": "Writes a chord pattern. The drawing shows the chords in order, with arcs for each change.",
+   "art": "conductor.svg",
+   "controls": [
+    {
+     "label": "Key",
+     "value": "C",
+     "sound": "Key of the chords",
+     "drawing": ""
+    },
+    {
+     "label": "Scale",
+     "value": "maj",
+     "sound": "Scale the chords use",
+     "drawing": ""
+    },
+    {
+     "label": "Progression",
+     "value": "pop",
+     "sound": "Order of the chords",
+     "drawing": ""
+    },
+    {
+     "label": "Density",
+     "value": "50",
+     "sound": "Number of notes",
+     "drawing": ""
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "crane",
+   "name": "Crane",
+   "kind": "Track control",
+   "from": "concept",
+   "what": "Copies notes from a pattern and plays them later, at a higher or lower pitch.",
+   "art": "crane.svg",
+   "controls": [
+    {
+     "label": "Time",
+     "value": "7",
+     "sound": "Steps to wait",
+     "drawing": "The load moves along the crane",
+     "ends": [
+      {
+       "art": "crane-1-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "crane-1-high.svg",
+       "value": "16"
+      }
+     ]
+    },
+    {
+     "label": "Pitch",
+     "value": "-2",
+     "sound": "Change in pitch, in semitones",
+     "drawing": "The load moves up or down",
+     "ends": [
+      {
+       "art": "crane-2-low.svg",
+       "value": "-24"
+      },
+      {
+       "art": "crane-2-high.svg",
+       "value": "24"
+      }
+     ]
+    },
+    {
+     "label": "Notes",
+     "value": "2",
+     "sound": "Number of notes copied",
+     "drawing": "Number of containers lifted",
+     "ends": [
+      {
+       "art": "crane-3-low.svg",
+       "value": "1"
+      },
+      {
+       "art": "crane-3-high.svg",
+       "value": "4"
+      }
+     ]
+    },
+    {
+     "label": "Stack",
+     "value": "44",
+     "sound": "Number of copies",
+     "drawing": "The stacks get taller",
+     "ends": [
+      {
+       "art": "crane-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "crane-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "crease",
+   "name": "Crease",
+   "kind": "Effect",
+   "from": "screen",
+   "what": "Distorts a wave by folding its peaks back on themselves.",
+   "art": "crease.svg",
+   "controls": [
+    {
+     "label": "Crease",
+     "value": "2.00",
+     "sound": "Number of folds",
+     "drawing": "More folds in the paper"
+    },
+    {
+     "label": "Sym",
+     "value": "0",
+     "sound": "Balance between top and bottom",
+     "drawing": "The folds become uneven"
+    },
+    {
+     "label": "Paper",
+     "value": "40",
+     "sound": "Softness of the folds",
+     "drawing": "The corners get rounder"
+    },
+    {
+     "label": "Mix",
+     "value": "100",
+     "sound": "Balance of folded and original sound",
+     "drawing": "The original wave appears behind"
+    }
+   ],
+   "rounds": 1,
+   "picks": [
+    {
+     "round": 1,
+     "result": "selected",
+     "variant": "v5",
+     "reason": "Owner likes v5 (cleaned); v4 kept as a reference visual.",
+     "at": "2026-11-06T12:32:19"
+    }
+   ]
+  },
+  {
+   "id": "domino",
+   "name": "Domino",
+   "kind": "Note player",
+   "from": "concept",
+   "what": "Plays the notes of a chord one after another.",
+   "art": "domino.svg",
+   "controls": [
+    {
+     "label": "Tiles",
+     "value": "9",
+     "sound": "Number of notes",
+     "drawing": "Number of dominoes",
+     "ends": [
+      {
+       "art": "domino-1-low.svg",
+       "value": "4"
+      },
+      {
+       "art": "domino-1-high.svg",
+       "value": "15"
+      }
+     ]
+    },
+    {
+     "label": "Gap",
+     "value": "55",
+     "sound": "Time between notes",
+     "drawing": "Dominoes move apart",
+     "ends": [
+      {
+       "art": "domino-2-low.svg",
+       "value": "5"
+      },
+      {
+       "art": "domino-2-high.svg",
+       "value": "400"
+      }
+     ]
+    },
+    {
+     "label": "Ease",
+     "value": "-10",
+     "sound": "Whether the notes speed up or slow down",
+     "drawing": "Dominoes bunch up at one end",
+     "ends": [
+      {
+       "art": "domino-3-low.svg",
+       "value": "-99"
+      },
+      {
+       "art": "domino-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Ramp",
+     "value": "20",
+     "sound": "Whether the notes get louder or quieter",
+     "drawing": "Dominoes get taller or shorter along the row",
+     "ends": [
+      {
+       "art": "domino-4-low.svg",
+       "value": "-99"
+      },
+      {
+       "art": "domino-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "drill",
+   "name": "Drill",
+   "kind": "Synth",
+   "from": "screen",
+   "what": "A synth that makes its sound by changing the phase of a sine wave in steps.",
+   "art": "drill.svg",
+   "controls": [
+    {
+     "label": "Ratio",
+     "value": "2.00",
+     "sound": "How often the steps repeat in each cycle",
+     "drawing": "The handle gets deeper",
+     "ends": [
+      {
+       "art": "drill-1-low.svg",
+       "value": "0.50"
+      },
+      {
+       "art": "drill-1-high.svg",
+       "value": "8.00"
+      }
+     ]
+    },
+    {
+     "label": "Teeth",
+     "value": "6",
+     "sound": "Number of steps",
+     "drawing": "More grooves on the drill bit",
+     "ends": [
+      {
+       "art": "drill-2-low.svg",
+       "value": "3"
+      },
+      {
+       "art": "drill-2-high.svg",
+       "value": "24"
+      }
+     ]
+    },
+    {
+     "label": "Wear",
+     "value": "0",
+     "sound": "Roundness of the steps",
+     "drawing": "The tip of the drill bit gets blunter",
+     "ends": [
+      {
+       "art": "drill-3-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "drill-3-high.svg",
+       "value": "100"
+      }
+     ]
+    },
+    {
+     "label": "Bite",
+     "value": "35",
+     "sound": "How strongly the steps change the wave",
+     "drawing": "The drill goes deeper into the wood",
+     "ends": [
+      {
+       "art": "drill-4-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "drill-4-high.svg",
+       "value": "100"
+      }
+     ]
+    }
+   ],
+   "rounds": 2,
+   "picks": [
+    {
+     "round": 1,
+     "result": "rejected",
+     "variant": null,
+     "reason": "Be true to the name: an old crank-style hand drill. Five new variations.",
+     "at": "2026-11-06T08:11:59"
+    },
+    {
+     "round": 2,
+     "result": "selected",
+     "variant": "v3",
+     "reason": "Owner: v3 is the best, but it needs to be more refined and more readable visually.",
+     "at": "2026-11-06T12:27:43"
+    }
+   ]
+  },
+  {
+   "id": "ebb",
+   "name": "Ebb",
+   "kind": "Note player",
+   "from": "screen",
+   "what": "Plays notes that rise and fall like a tide.",
+   "art": "ebb.svg",
+   "controls": [
+    {
+     "label": "Tide",
+     "value": "12",
+     "sound": "How far the notes rise and fall",
+     "drawing": "The curve gets taller"
+    },
+    {
+     "label": "Period",
+     "value": "8.0s",
+     "sound": "Time for one rise and fall",
+     "drawing": "The curve gets wider"
+    },
+    {
+     "label": "Foam",
+     "value": "0",
+     "sound": "Number of extra short notes",
+     "drawing": "Small dots appear around the curve"
+    },
+    {
+     "label": "Scale",
+     "value": "maj",
+     "sound": "Notes it can play",
+     "drawing": "The rows of dots change spacing"
+    }
+   ],
+   "rounds": 1,
+   "picks": [
+    {
+     "round": 1,
+     "result": "selected",
+     "variant": "v5",
+     "reason": "Cleaning up v5 would work well.",
+     "at": "2026-11-06T08:11:59"
+    }
+   ]
+  },
+  {
+   "id": "eddy",
+   "name": "Eddy",
+   "kind": "Effect",
+   "from": "screen",
+   "what": "Makes the sound of a rotating speaker.",
+   "art": "eddy.svg",
+   "controls": [
+    {
+     "label": "Spin",
+     "value": "0.82",
+     "sound": "Speed of the speaker",
+     "drawing": "The trail behind the horn gets longer"
+    },
+    {
+     "label": "Flutter",
+     "value": "0",
+     "sound": "Randomness of the speed",
+     "drawing": "The trail gets uneven"
+    },
+    {
+     "label": "Depth",
+     "value": "50",
+     "sound": "Amount of pitch change",
+     "drawing": "The horn gets longer"
+    },
+    {
+     "label": "Mix",
+     "value": "100",
+     "sound": "Balance of changed and original sound",
+     "drawing": "More copies of the horn appear"
+    }
+   ],
+   "rounds": 1,
+   "picks": [
+    {
+     "round": 1,
+     "result": "selected",
+     "variant": "v1",
+     "reason": "Really good; remove 'rotor: 0.82hz', which the header already shows.",
+     "at": "2026-11-06T08:11:59"
+    }
+   ]
+  },
+  {
+   "id": "escape",
+   "name": "Escape",
+   "kind": "Sequencer",
+   "from": "concept",
+   "what": "A step sequencer. Each tooth on the clock wheel is one step.",
+   "art": "escape.svg",
+   "controls": [
+    {
+     "label": "Teeth",
+     "value": "17",
+     "sound": "Number of steps",
+     "drawing": "Number of teeth on the wheel",
+     "ends": [
+      {
+       "art": "escape-1-low.svg",
+       "value": "10"
+      },
+      {
+       "art": "escape-1-high.svg",
+       "value": "36"
+      }
+     ]
+    },
+    {
+     "label": "Swing",
+     "value": "61",
+     "sound": "Delay of every second step",
+     "drawing": "The rocking part gets wider",
+     "ends": [
+      {
+       "art": "escape-2-low.svg",
+       "value": "50"
+      },
+      {
+       "art": "escape-2-high.svg",
+       "value": "75"
+      }
+     ]
+    },
+    {
+     "label": "Interval",
+     "value": "11",
+     "sound": "Distance between the two pitches",
+     "drawing": "The rocking part tips further",
+     "ends": [
+      {
+       "art": "escape-3-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "escape-3-high.svg",
+       "value": "24"
+      }
+     ]
+    },
+    {
+     "label": "Start",
+     "value": "44",
+     "sound": "First step to play",
+     "drawing": "The wheel turns",
+     "ends": [
+      {
+       "art": "escape-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "escape-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "fan",
+   "name": "Fan",
+   "kind": "Synth",
+   "from": "concept",
+   "what": "A synth that cuts noise into pulses. Each fan blade cuts the sound once.",
+   "art": "fan.svg",
+   "controls": [
+    {
+     "label": "Speed",
+     "value": "2.3",
+     "sound": "Speed of the pulses",
+     "drawing": "The lines behind the blades get longer",
+     "ends": [
+      {
+       "art": "fan-1-low.svg",
+       "value": "0.5"
+      },
+      {
+       "art": "fan-1-high.svg",
+       "value": "80.0"
+      }
+     ]
+    },
+    {
+     "label": "Blades",
+     "value": "4",
+     "sound": "Number of pulses in each turn",
+     "drawing": "Number of blades",
+     "ends": [
+      {
+       "art": "fan-2-low.svg",
+       "value": "2"
+      },
+      {
+       "art": "fan-2-high.svg",
+       "value": "9"
+      }
+     ]
+    },
+    {
+     "label": "Angle",
+     "value": "35",
+     "sound": "Sharpness of each pulse",
+     "drawing": "The blades get wider",
+     "ends": [
+      {
+       "art": "fan-3-low.svg",
+       "value": "10"
+      },
+      {
+       "art": "fan-3-high.svg",
+       "value": "60"
+      }
+     ]
+    },
+    {
+     "label": "Shroud",
+     "value": "14",
+     "sound": "",
+     "drawing": "A ring covers more of the blades",
+     "ends": [
+      {
+       "art": "fan-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "fan-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "ferris",
+   "name": "Ferris",
+   "kind": "Note player",
+   "from": "concept",
+   "what": "Plays the notes of a chord in a circle. The height of each car sets its pitch.",
+   "art": "ferris.svg",
+   "controls": [
+    {
+     "label": "Cars",
+     "value": "9",
+     "sound": "Number of notes",
+     "drawing": "Number of cars",
+     "ends": [
+      {
+       "art": "ferris-1-low.svg",
+       "value": "3"
+      },
+      {
+       "art": "ferris-1-high.svg",
+       "value": "16"
+      }
+     ]
+    },
+    {
+     "label": "Range",
+     "value": "3.6",
+     "sound": "Octaves covered",
+     "drawing": "The wheel gets bigger",
+     "ends": [
+      {
+       "art": "ferris-2-low.svg",
+       "value": "1.0"
+      },
+      {
+       "art": "ferris-2-high.svg",
+       "value": "4.0"
+      }
+     ]
+    },
+    {
+     "label": "Start",
+     "value": "44",
+     "sound": "First note to play",
+     "drawing": "The wheel turns",
+     "ends": [
+      {
+       "art": "ferris-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "ferris-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Gate",
+     "value": "62",
+     "sound": "Length of each note",
+     "drawing": "The cars get bigger",
+     "ends": [
+      {
+       "art": "ferris-4-low.svg",
+       "value": "5"
+      },
+      {
+       "art": "ferris-4-high.svg",
+       "value": "100"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "ferry",
+   "name": "Ferry",
+   "kind": "Note player",
+   "from": "screen",
+   "what": "Plays the notes of a chord as a ferry visits each port.",
+   "art": "ferry.svg",
+   "controls": [
+    {
+     "label": "Route",
+     "value": "up",
+     "sound": "Order of the notes",
+     "drawing": ""
+    },
+    {
+     "label": "Ports",
+     "value": "4",
+     "sound": "Number of notes",
+     "drawing": ""
+    },
+    {
+     "label": "Swell",
+     "value": "0",
+     "sound": "Randomness of the timing",
+     "drawing": ""
+    },
+    {
+     "label": "Dwell",
+     "value": "1/8",
+     "sound": "Length of each note",
+     "drawing": ""
+    }
+   ],
+   "rounds": 1,
+   "picks": []
+  },
+  {
+   "id": "flipbook",
+   "name": "Flipbook",
+   "kind": "Sampler",
+   "from": "concept",
+   "what": "Cuts a sample into short pages and plays through them.",
+   "art": "flipbook.svg",
+   "controls": [
+    {
+     "label": "Page",
+     "value": "39",
+     "sound": "Where playback starts",
+     "drawing": "Pages move from right to left",
+     "ends": [
+      {
+       "art": "flipbook-1-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "flipbook-1-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Pages",
+     "value": "39",
+     "sound": "Number of pieces",
+     "drawing": "Number of pages",
+     "ends": [
+      {
+       "art": "flipbook-2-low.svg",
+       "value": "39"
+      },
+      {
+       "art": "flipbook-2-high.svg",
+       "value": "39"
+      }
+     ]
+    },
+    {
+     "label": "Flick",
+     "value": "39",
+     "sound": "Speed of playback",
+     "drawing": "The pages curl more",
+     "ends": [
+      {
+       "art": "flipbook-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "flipbook-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Spread",
+     "value": "29",
+     "sound": "",
+     "drawing": "The pages open wider",
+     "ends": [
+      {
+       "art": "flipbook-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "flipbook-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "flock",
+   "name": "Flock",
+   "kind": "Note player",
+   "from": "screen",
+   "what": "Plays notes that follow a flock of birds.",
+   "art": "flock.svg",
+   "controls": [
+    {
+     "label": "Cohere",
+     "value": "50",
+     "sound": "How close the notes are",
+     "drawing": "The birds move apart or together",
+     "ends": [
+      {
+       "art": "flock-1-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "flock-1-high.svg",
+       "value": "100"
+      }
+     ]
+    },
+    {
+     "label": "Speed",
+     "value": "1.00",
+     "sound": "Number of notes",
+     "drawing": "The handle turns",
+     "ends": [
+      {
+       "art": "flock-2-low.svg",
+       "value": "0.25"
+      },
+      {
+       "art": "flock-2-high.svg",
+       "value": "4.00"
+      }
+     ]
+    },
+    {
+     "label": "Scatter",
+     "value": "0",
+     "sound": "Randomness of the notes",
+     "drawing": "The rods lean out of line",
+     "ends": [
+      {
+       "art": "flock-3-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "flock-3-high.svg",
+       "value": "100"
+      }
+     ]
+    },
+    {
+     "label": "Scale",
+     "value": "pent",
+     "sound": "Notes it can play",
+     "drawing": "Number of teeth on the comb",
+     "ends": [
+      {
+       "art": "flock-4-low.svg",
+       "value": "pent"
+      },
+      {
+       "art": "flock-4-high.svg",
+       "value": "chr"
+      }
+     ]
+    }
+   ],
+   "rounds": 2,
+   "picks": [
+    {
+     "round": 1,
+     "result": "rejected",
+     "variant": null,
+     "reason": "Five new, unique iterations.",
+     "at": "2026-11-06T08:11:59"
+    },
+    {
+     "round": 2,
+     "result": "selected",
+     "variant": "v5",
+     "reason": "Owner: v5, slightly simplified, maybe with fills on the box.",
+     "at": "2026-11-06T12:36:30"
+    }
+   ]
+  },
+  {
+   "id": "flue",
+   "name": "Flue",
+   "kind": "Synth",
+   "from": "concept",
+   "what": "Makes the sound of an organ pipe.",
+   "art": "flue.svg",
+   "controls": [
+    {
+     "label": "Wind",
+     "value": "50",
+     "sound": "Amount of air",
+     "drawing": "The wave inside the pipe gets taller",
+     "ends": [
+      {
+       "art": "flue-1-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "flue-1-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Length",
+     "value": "6",
+     "sound": "Pitch",
+     "drawing": "The pipe gets longer",
+     "ends": [
+      {
+       "art": "flue-2-low.svg",
+       "value": "1"
+      },
+      {
+       "art": "flue-2-high.svg",
+       "value": "16"
+      }
+     ]
+    },
+    {
+     "label": "Cut",
+     "value": "29",
+     "sound": "Brightness",
+     "drawing": "The opening gets wider",
+     "ends": [
+      {
+       "art": "flue-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "flue-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Stop",
+     "value": "00",
+     "sound": "Whether the end of the pipe is closed",
+     "drawing": "A lid covers the end",
+     "ends": [
+      {
+       "art": "flue-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "flue-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "funnel",
+   "name": "Funnel",
+   "kind": "Effect",
+   "from": "concept",
+   "what": "Keeps one band of frequencies and removes the rest.",
+   "art": "funnel.svg",
+   "controls": [
+    {
+     "label": "Width",
+     "value": "45",
+     "sound": "Range of sound going in",
+     "drawing": "The top of the funnel gets wider",
+     "ends": [
+      {
+       "art": "funnel-1-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "funnel-1-high.svg",
+       "value": "100"
+      }
+     ]
+    },
+    {
+     "label": "Band",
+     "value": "397",
+     "sound": "Range of sound that is kept",
+     "drawing": "The spout gets wider",
+     "ends": [
+      {
+       "art": "funnel-2-low.svg",
+       "value": "50"
+      },
+      {
+       "art": "funnel-2-high.svg",
+       "value": "5000"
+      }
+     ]
+    },
+    {
+     "label": "Centre",
+     "value": "895",
+     "sound": "Frequency that is kept",
+     "drawing": "The spout moves from left to right",
+     "ends": [
+      {
+       "art": "funnel-3-low.svg",
+       "value": "100"
+      },
+      {
+       "art": "funnel-3-high.svg",
+       "value": "8000"
+      }
+     ]
+    },
+    {
+     "label": "Slope",
+     "value": "44",
+     "sound": "How sharply the rest is removed",
+     "drawing": "The funnel gets steeper",
+     "ends": [
+      {
+       "art": "funnel-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "funnel-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "fuse",
+   "name": "Fuse",
+   "kind": "Note player",
+   "from": "concept",
+   "what": "Plays a held note, then repeats it in short bursts.",
+   "art": "fuse.svg",
+   "controls": [
+    {
+     "label": "Length",
+     "value": "3.8",
+     "sound": "Length of the pattern",
+     "drawing": "More bends in the fuse",
+     "ends": [
+      {
+       "art": "fuse-1-low.svg",
+       "value": "1.0"
+      },
+      {
+       "art": "fuse-1-high.svg",
+       "value": "8.0"
+      }
+     ]
+    },
+    {
+     "label": "Bursts",
+     "value": "6",
+     "sound": "Number of bursts",
+     "drawing": "Number of side branches",
+     "ends": [
+      {
+       "art": "fuse-2-low.svg",
+       "value": "2"
+      },
+      {
+       "art": "fuse-2-high.svg",
+       "value": "12"
+      }
+     ]
+    },
+    {
+     "label": "Repeats",
+     "value": "8",
+     "sound": "Notes in each burst",
+     "drawing": "The branches get longer",
+     "ends": [
+      {
+       "art": "fuse-3-low.svg",
+       "value": "2"
+      },
+      {
+       "art": "fuse-3-high.svg",
+       "value": "16"
+      }
+     ]
+    },
+    {
+     "label": "Start",
+     "value": "35",
+     "sound": "Where the pattern begins",
+     "drawing": "The spark moves along the fuse",
+     "ends": [
+      {
+       "art": "fuse-4-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "fuse-4-high.svg",
+       "value": "100"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "gears",
+   "name": "Gears",
+   "kind": "Note player",
+   "from": "screen",
+   "what": "Plays one note each time two gear teeth meet.",
+   "art": "gears.svg",
+   "controls": [
+    {
+     "label": "Ratio",
+     "value": "3:2",
+     "sound": "Speed of one gear compared to the other",
+     "drawing": "One gear gets bigger"
+    },
+    {
+     "label": "Teeth",
+     "value": "8",
+     "sound": "Number of notes in each turn",
+     "drawing": "Number of teeth"
+    },
+    {
+     "label": "Mesh",
+     "value": "100",
+     "sound": "How many teeth play",
+     "drawing": "Some teeth get shorter"
+    },
+    {
+     "label": "Scale",
+     "value": "maj",
+     "sound": "Notes it can play",
+     "drawing": "The holes in the gear move"
+    }
+   ],
+   "rounds": 3,
+   "picks": [
+    {
+     "round": 1,
+     "result": "rejected",
+     "variant": null,
+     "reason": "More literal, focused on the gears themselves. Five new variations.",
+     "at": "2026-11-06T08:11:59"
+    },
+    {
+     "round": 2,
+     "result": "selected",
+     "variant": "v4",
+     "reason": "Owner: v4 is the best option.",
+     "at": "2026-11-06T12:35:29"
+    }
+   ]
+  },
+  {
+   "id": "goblet",
+   "name": "Goblet",
+   "kind": "Synth",
+   "from": "concept",
+   "what": "Makes the sound of a wet finger on the rim of a glass.",
+   "art": "goblet.svg",
+   "controls": [
+    {
+     "label": "Rub",
+     "value": "34",
+     "sound": "How the finger moves",
+     "drawing": "The finger moves around the rim",
+     "ends": [
+      {
+       "art": "goblet-1-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "goblet-1-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Fill",
+     "value": "39",
+     "sound": "Pitch. More water makes it lower",
+     "drawing": "The water rises",
+     "ends": [
+      {
+       "art": "goblet-2-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "goblet-2-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Size",
+     "value": "59",
+     "sound": "Pitch. A bigger glass is lower",
+     "drawing": "The glass gets bigger",
+     "ends": [
+      {
+       "art": "goblet-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "goblet-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Stem",
+     "value": "29",
+     "sound": "",
+     "drawing": "The stem gets thicker",
+     "ends": [
+      {
+       "art": "goblet-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "goblet-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "gong",
+   "name": "Gong",
+   "kind": "Drum",
+   "from": "concept",
+   "what": "Makes the sound of a large metal gong.",
+   "art": "gong.svg",
+   "controls": [
+    {
+     "label": "Size",
+     "value": "69",
+     "sound": "Pitch and length of the sound",
+     "drawing": "The gong gets bigger",
+     "ends": [
+      {
+       "art": "gong-1-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "gong-1-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Spot",
+     "value": "29",
+     "sound": "Which tones you hear",
+     "drawing": "The mallet moves from the center to the edge",
+     "ends": [
+      {
+       "art": "gong-2-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "gong-2-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Wash",
+     "value": "50",
+     "sound": "Amount of high, hissing sound",
+     "drawing": "More ripples on the gong",
+     "ends": [
+      {
+       "art": "gong-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "gong-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Boss",
+     "value": "34",
+     "sound": "",
+     "drawing": "The raised center gets wider",
+     "ends": [
+      {
+       "art": "gong-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "gong-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "grater",
+   "name": "Grater",
+   "kind": "Effect",
+   "from": "concept",
+   "what": "Turns a smooth signal into steps, so it sounds rough and digital.",
+   "art": "grater.svg",
+   "controls": [
+    {
+     "label": "Crush",
+     "value": "5",
+     "sound": "Number of volume levels",
+     "drawing": "The holes and pieces get bigger",
+     "ends": [
+      {
+       "art": "grater-1-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "grater-1-high.svg",
+       "value": "15"
+      }
+     ]
+    },
+    {
+     "label": "Hold",
+     "value": "4",
+     "sound": "Length of each step",
+     "drawing": "The pieces get wider",
+     "ends": [
+      {
+       "art": "grater-2-low.svg",
+       "value": "1"
+      },
+      {
+       "art": "grater-2-high.svg",
+       "value": "64"
+      }
+     ]
+    },
+    {
+     "label": "Jitter",
+     "value": "00",
+     "sound": "Randomness of the steps",
+     "drawing": "The pieces scatter",
+     "ends": [
+      {
+       "art": "grater-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "grater-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Drive",
+     "value": "10",
+     "sound": "Volume going in",
+     "drawing": "The wave on the left gets taller",
+     "ends": [
+      {
+       "art": "grater-4-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "grater-4-high.svg",
+       "value": "24"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "harp",
+   "name": "Harp",
+   "kind": "Synth",
+   "from": "concept",
+   "what": "Plucks one string, and the strings related to it ring too.",
+   "art": "harp.svg",
+   "controls": [
+    {
+     "label": "Pluck",
+     "value": "50",
+     "sound": "Where the string is plucked",
+     "drawing": "The pick moves down the string",
+     "ends": [
+      {
+       "art": "harp-1-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "harp-1-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Strings",
+     "value": "19",
+     "sound": "Number of strings",
+     "drawing": "Number of strings",
+     "ends": [
+      {
+       "art": "harp-2-low.svg",
+       "value": "7"
+      },
+      {
+       "art": "harp-2-high.svg",
+       "value": "30"
+      }
+     ]
+    },
+    {
+     "label": "Tension",
+     "value": "34",
+     "sound": "Tightness of the strings",
+     "drawing": "The top of the harp bends down",
+     "ends": [
+      {
+       "art": "harp-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "harp-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Damp",
+     "value": "14",
+     "sound": "How quickly the sound stops",
+     "drawing": "The felt strip covers more strings",
+     "ends": [
+      {
+       "art": "harp-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "harp-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "hinge",
+   "name": "Hinge",
+   "kind": "Effect",
+   "from": "screen",
+   "what": "Catches a short piece of sound and plays it back and forth.",
+   "art": "hinge.svg",
+   "controls": [
+    {
+     "label": "Hold",
+     "value": "200ms",
+     "sound": "Length of the piece",
+     "drawing": ""
+    },
+    {
+     "label": "Creak",
+     "value": "0",
+     "sound": "Roughness of the sound",
+     "drawing": ""
+    },
+    {
+     "label": "Swing",
+     "value": "3.2s",
+     "sound": "Time to play it each way",
+     "drawing": ""
+    },
+    {
+     "label": "Mix",
+     "value": "50",
+     "sound": "Balance of changed and original sound",
+     "drawing": ""
+    }
+   ],
+   "rounds": 1,
+   "picks": []
+  },
+  {
+   "id": "hourglass",
+   "name": "Hourglass",
+   "kind": "Effect",
+   "from": "concept",
+   "what": "Holds a short piece of sound so it keeps playing.",
+   "art": "hourglass.svg",
+   "controls": [
+    {
+     "label": "Length",
+     "value": "399",
+     "sound": "How much audio is held",
+     "drawing": "More sand at the top",
+     "ends": [
+      {
+       "art": "hourglass-1-low.svg",
+       "value": "20"
+      },
+      {
+       "art": "hourglass-1-high.svg",
+       "value": "2000"
+      }
+     ]
+    },
+    {
+     "label": "Hold",
+     "value": "2.5",
+     "sound": "How long it is held",
+     "drawing": "The pile of sand gets taller",
+     "ends": [
+      {
+       "art": "hourglass-2-low.svg",
+       "value": "0.2"
+      },
+      {
+       "art": "hourglass-2-high.svg",
+       "value": "30.0"
+      }
+     ]
+    },
+    {
+     "label": "Grain",
+     "value": "22",
+     "sound": "Size of each piece of audio",
+     "drawing": "The grains get bigger",
+     "ends": [
+      {
+       "art": "hourglass-3-low.svg",
+       "value": "5"
+      },
+      {
+       "art": "hourglass-3-high.svg",
+       "value": "200"
+      }
+     ]
+    },
+    {
+     "label": "Spray",
+     "value": "39",
+     "sound": "How spread out the pieces are",
+     "drawing": "The sand scatters and the pile flattens",
+     "ends": [
+      {
+       "art": "hourglass-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "hourglass-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "jug",
+   "name": "Jug",
+   "kind": "Synth",
+   "from": "concept",
+   "what": "Makes the sound of blowing across the top of a jug.",
+   "art": "jug.svg",
+   "controls": [
+    {
+     "label": "Fill",
+     "value": "34",
+     "sound": "Pitch. More water makes it higher",
+     "drawing": "The water rises",
+     "ends": [
+      {
+       "art": "jug-1-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "jug-1-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Breath",
+     "value": "50",
+     "sound": "Amount of air",
+     "drawing": "The lines of air get longer",
+     "ends": [
+      {
+       "art": "jug-2-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "jug-2-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Size",
+     "value": "12",
+     "sound": "Pitch. A bigger jug is lower",
+     "drawing": "The jug gets bigger",
+     "ends": [
+      {
+       "art": "jug-3-low.svg",
+       "value": "1"
+      },
+      {
+       "art": "jug-3-high.svg",
+       "value": "20"
+      }
+     ]
+    },
+    {
+     "label": "Neck",
+     "value": "29",
+     "sound": "Pitch and brightness",
+     "drawing": "The neck gets wider",
+     "ends": [
+      {
+       "art": "jug-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "jug-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "juggle",
+   "name": "Juggle",
+   "kind": "Note player",
+   "from": "concept",
+   "what": "Plays a chord as several patterns at once. Each arc is one note.",
+   "art": "juggle.svg",
+   "controls": [
+    {
+     "label": "Arcs",
+     "value": "4",
+     "sound": "Number of notes",
+     "drawing": "Number of arcs",
+     "ends": [
+      {
+       "art": "juggle-1-low.svg",
+       "value": "2"
+      },
+      {
+       "art": "juggle-1-high.svg",
+       "value": "6"
+      }
+     ]
+    },
+    {
+     "label": "Balls",
+     "value": "3",
+     "sound": "How often each note plays",
+     "drawing": "Number of balls",
+     "ends": [
+      {
+       "art": "juggle-2-low.svg",
+       "value": "1"
+      },
+      {
+       "art": "juggle-2-high.svg",
+       "value": "5"
+      }
+     ]
+    },
+    {
+     "label": "Height",
+     "value": "0.87",
+     "sound": "Time between notes",
+     "drawing": "The arcs get taller",
+     "ends": [
+      {
+       "art": "juggle-3-low.svg",
+       "value": "0.25"
+      },
+      {
+       "art": "juggle-3-high.svg",
+       "value": "4.00"
+      }
+     ]
+    },
+    {
+     "label": "Phase",
+     "value": "44",
+     "sound": "Timing between the patterns",
+     "drawing": "The balls move along their arcs",
+     "ends": [
+      {
+       "art": "juggle-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "juggle-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "kettle",
+   "name": "Kettle",
+   "kind": "Drum",
+   "from": "concept",
+   "what": "Makes the sound of a kettledrum. The pedal changes the pitch.",
+   "art": "kettle.svg",
+   "controls": [
+    {
+     "label": "Pedal",
+     "value": "0",
+     "sound": "Pitch",
+     "drawing": "The pedal tips and the drum skin tightens",
+     "ends": [
+      {
+       "art": "kettle-1-low.svg",
+       "value": "-12"
+      },
+      {
+       "art": "kettle-1-high.svg",
+       "value": "12"
+      }
+     ]
+    },
+    {
+     "label": "Size",
+     "value": "59",
+     "sound": "Lowest pitch",
+     "drawing": "The drum gets wider",
+     "ends": [
+      {
+       "art": "kettle-2-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "kettle-2-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Spot",
+     "value": "50",
+     "sound": "Which tones you hear",
+     "drawing": "The mallet moves from the center to the edge",
+     "ends": [
+      {
+       "art": "kettle-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "kettle-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Bowl",
+     "value": "50",
+     "sound": "",
+     "drawing": "The bowl gets deeper",
+     "ends": [
+      {
+       "art": "kettle-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "kettle-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "kiln",
+   "name": "Kiln",
+   "kind": "Synth",
+   "from": "screen",
+   "what": "Makes the sound of hitting a ceramic bowl.",
+   "art": "kiln.svg",
+   "controls": [
+    {
+     "label": "Strike",
+     "value": "50",
+     "sound": "How hard the hit is",
+     "drawing": "The mallet swings back further",
+     "ends": [
+      {
+       "art": "kiln-1-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "kiln-1-high.svg",
+       "value": "100"
+      }
+     ]
+    },
+    {
+     "label": "Glaze",
+     "value": "30",
+     "sound": "How quickly the sound stops",
+     "drawing": "The glaze line rises inside the bowl",
+     "ends": [
+      {
+       "art": "kiln-2-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "kiln-2-high.svg",
+       "value": "100"
+      }
+     ]
+    },
+    {
+     "label": "Crack",
+     "value": "0",
+     "sound": "How out of tune the tones are",
+     "drawing": "A crack grows down the bowl",
+     "ends": [
+      {
+       "art": "kiln-3-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "kiln-3-high.svg",
+       "value": "100"
+      }
+     ]
+    },
+    {
+     "label": "Fire",
+     "value": "1.12",
+     "sound": "Pitch and brightness",
+     "drawing": "The sides of the bowl get thinner",
+     "ends": [
+      {
+       "art": "kiln-4-low.svg",
+       "value": "1.00"
+      },
+      {
+       "art": "kiln-4-high.svg",
+       "value": "1.24"
+      }
+     ]
+    }
+   ],
+   "rounds": 2,
+   "picks": [
+    {
+     "round": 1,
+     "result": "rejected",
+     "variant": null,
+     "reason": "None of the five land. Five new, unique directions.",
+     "at": "2026-11-06T08:11:59"
+    },
+    {
+     "round": 2,
+     "result": "selected",
+     "variant": "v1",
+     "reason": "Owner likes v1; how it interacts is the most interesting piece.",
+     "at": "2026-11-06T12:24:47"
+    }
+   ]
+  },
+  {
+   "id": "ladder",
+   "name": "Ladder",
+   "kind": "Effect",
+   "from": "concept",
+   "what": "Removes high frequencies above a point you set.",
+   "art": "ladder.svg",
+   "controls": [
+    {
+     "label": "Cutoff",
+     "value": "1298",
+     "sound": "Where the sound is cut",
+     "drawing": "The wave goes further along the ladder",
+     "ends": [
+      {
+       "art": "ladder-1-low.svg",
+       "value": "30"
+      },
+      {
+       "art": "ladder-1-high.svg",
+       "value": "16000"
+      }
+     ]
+    },
+    {
+     "label": "Res",
+     "value": "29",
+     "sound": "Boost just before the cut",
+     "drawing": "The wave gets taller just before it fades",
+     "ends": [
+      {
+       "art": "ladder-2-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "ladder-2-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Slope",
+     "value": "24dB",
+     "sound": "How sharply the sound is cut",
+     "drawing": "More steps on the ladder",
+     "ends": [
+      {
+       "art": "ladder-3-low.svg",
+       "value": "6dB"
+      },
+      {
+       "art": "ladder-3-high.svg",
+       "value": "24dB"
+      }
+     ]
+    },
+    {
+     "label": "Drive",
+     "value": "0",
+     "sound": "Amount of distortion",
+     "drawing": "The whole wave gets taller",
+     "ends": [
+      {
+       "art": "ladder-4-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "ladder-4-high.svg",
+       "value": "24"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "lathe",
+   "name": "Lathe",
+   "kind": "Effect",
+   "from": "screen",
+   "what": "Makes a sound like a worn vinyl record.",
+   "art": "lathe.svg",
+   "controls": [
+    {
+     "label": "Cut",
+     "value": "1.00",
+     "sound": "Amount of distortion",
+     "drawing": "The groove swings wider",
+     "ends": [
+      {
+       "art": "lathe-1-low.svg",
+       "value": "0.50"
+      },
+      {
+       "art": "lathe-1-high.svg",
+       "value": "4.00"
+      }
+     ]
+    },
+    {
+     "label": "Groove",
+     "value": "0",
+     "sound": "Position on the record",
+     "drawing": "The grooves move sideways",
+     "ends": [
+      {
+       "art": "lathe-2-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "lathe-2-high.svg",
+       "value": "100"
+      }
+     ]
+    },
+    {
+     "label": "Wear",
+     "value": "0",
+     "sound": "Amount of crackle",
+     "drawing": "Specks appear between the grooves",
+     "ends": [
+      {
+       "art": "lathe-3-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "lathe-3-high.svg",
+       "value": "100"
+      }
+     ]
+    },
+    {
+     "label": "Rumble",
+     "value": "0",
+     "sound": "Amount of low noise",
+     "drawing": "The record tilts",
+     "ends": [
+      {
+       "art": "lathe-4-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "lathe-4-high.svg",
+       "value": "100"
+      }
+     ]
+    }
+   ],
+   "rounds": 2,
+   "picks": [
+    {
+     "round": 1,
+     "result": "rejected",
+     "variant": null,
+     "reason": "Five new unique variations; include a lathe profile view (the workpiece's profile turning on the lathe).",
+     "at": "2026-11-06T08:11:59"
+    },
+    {
+     "round": 2,
+     "result": "selected",
+     "variant": "v3",
+     "reason": "Owner likes v3.",
+     "at": "2026-11-06T12:29:59"
+    }
+   ]
+  },
+  {
+   "id": "lattice",
+   "name": "Lattice",
+   "kind": "Synth",
+   "from": "screen",
+   "what": "Makes the sound of hitting a metal plate.",
+   "art": "lattice.svg",
+   "controls": [
+    {
+     "label": "Size",
+     "value": "8",
+     "sound": "Pitch. A bigger plate is lower",
+     "drawing": "The plate gets bigger"
+    },
+    {
+     "label": "Tension",
+     "value": "40",
+     "sound": "Tightness of the plate",
+     "drawing": "The surface gets tighter"
+    },
+    {
+     "label": "Damp",
+     "value": "30",
+     "sound": "How quickly the sound stops",
+     "drawing": "The felt pad moves down"
+    },
+    {
+     "label": "Pickup",
+     "value": "60",
+     "sound": "Where the sound is heard",
+     "drawing": "The pin moves across the plate"
+    }
+   ],
+   "rounds": 1,
+   "picks": [
+    {
+     "round": 1,
+     "result": "selected",
+     "variant": "v2",
+     "reason": "Pick 1 is good; add it.",
+     "at": "2026-11-06T08:11:59"
+    }
+   ]
+  },
+  {
+   "id": "lichen",
+   "name": "Lichen",
+   "kind": "Note player",
+   "from": "screen",
+   "what": "Plays notes as a pattern of cells grows and dies.",
+   "art": "lichen.svg",
+   "controls": [
+    {
+     "label": "Grow",
+     "value": "35",
+     "sound": "Speed of growth",
+     "drawing": "The patches spread",
+     "ends": [
+      {
+       "art": "lichen-1-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "lichen-1-high.svg",
+       "value": "100"
+      }
+     ]
+    },
+    {
+     "label": "Decay",
+     "value": "20",
+     "sound": "Speed of dying",
+     "drawing": "The dead patches lift",
+     "ends": [
+      {
+       "art": "lichen-2-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "lichen-2-high.svg",
+       "value": "100"
+      }
+     ]
+    },
+    {
+     "label": "Seed",
+     "value": "1",
+     "sound": "Number of new cells",
+     "drawing": "Number of falling spores",
+     "ends": [
+      {
+       "art": "lichen-3-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "lichen-3-high.svg",
+       "value": "8"
+      }
+     ]
+    },
+    {
+     "label": "Scale",
+     "value": "maj",
+     "sound": "Notes it can play",
+     "drawing": "Cracks appear between patches",
+     "ends": [
+      {
+       "art": "lichen-4-low.svg",
+       "value": "maj"
+      },
+      {
+       "art": "lichen-4-high.svg",
+       "value": "pmin"
+      }
+     ]
+    }
+   ],
+   "rounds": 2,
+   "picks": [
+    {
+     "round": 1,
+     "result": "rejected",
+     "variant": null,
+     "reason": "Five new, unique iterations.",
+     "at": "2026-11-06T08:11:59"
+    },
+    {
+     "round": 2,
+     "result": "selected",
+     "variant": "v1",
+     "reason": "Owner likes v1; clean it up a bit, with more solid shapes.",
+     "at": "2026-11-06T12:38:14"
+    }
+   ]
+  },
+  {
+   "id": "loom",
+   "name": "Loom",
+   "kind": "Sequencer",
+   "from": "screen",
+   "what": "Turns a pattern into notes on a keyboard. The bright key is the note playing now.",
+   "art": "loom.webp",
+   "controls": [
+    {
+     "label": "Pitch",
+     "value": "F#",
+     "sound": "Root note of the scale",
+     "drawing": ""
+    },
+    {
+     "label": "Scale",
+     "value": "major",
+     "sound": "Scale the notes fit",
+     "drawing": ""
+    },
+    {
+     "label": "Channel",
+     "value": "ch 3",
+     "sound": "Which channel plays",
+     "drawing": ""
+    },
+    {
+     "label": "Random",
+     "value": "0%",
+     "sound": "Chance of a random note",
+     "drawing": ""
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "loupe",
+   "name": "Loupe",
+   "kind": "Sampler",
+   "from": "concept",
+   "what": "Plays a small part of a sample again and again.",
+   "art": "loupe.svg",
+   "controls": [
+    {
+     "label": "Spot",
+     "value": "39",
+     "sound": "Which part plays",
+     "drawing": "The magnifying glass moves along the sample",
+     "ends": [
+      {
+       "art": "loupe-1-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "loupe-1-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Window",
+     "value": "255",
+     "sound": "Length of the part",
+     "drawing": "The magnifying glass gets bigger",
+     "ends": [
+      {
+       "art": "loupe-2-low.svg",
+       "value": "10"
+      },
+      {
+       "art": "loupe-2-high.svg",
+       "value": "500"
+      }
+     ]
+    },
+    {
+     "label": "Zoom",
+     "value": "2.6",
+     "sound": "Playback speed",
+     "drawing": "The bars under the glass get wider",
+     "ends": [
+      {
+       "art": "loupe-3-low.svg",
+       "value": "1.0"
+      },
+      {
+       "art": "loupe-3-high.svg",
+       "value": "5.0"
+      }
+     ]
+    },
+    {
+     "label": "Grain",
+     "value": "00",
+     "sound": "",
+     "drawing": "The bars under the glass move up and down",
+     "ends": [
+      {
+       "art": "loupe-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "loupe-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "louver",
+   "name": "Louver",
+   "kind": "Effect",
+   "from": "concept",
+   "what": "Makes the volume of different frequencies rise and fall in turn.",
+   "art": "louver.svg",
+   "controls": [
+    {
+     "label": "Angle",
+     "value": "50",
+     "sound": "Average volume",
+     "drawing": "The slats open",
+     "ends": [
+      {
+       "art": "louver-1-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "louver-1-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Slats",
+     "value": "10",
+     "sound": "Number of frequency bands",
+     "drawing": "Number of slats",
+     "ends": [
+      {
+       "art": "louver-2-low.svg",
+       "value": "5"
+      },
+      {
+       "art": "louver-2-high.svg",
+       "value": "16"
+      }
+     ]
+    },
+    {
+     "label": "Rate",
+     "value": "0.9",
+     "sound": "Speed of the changes",
+     "drawing": "The pattern repeats more often",
+     "ends": [
+      {
+       "art": "louver-3-low.svg",
+       "value": "0.1"
+      },
+      {
+       "art": "louver-3-high.svg",
+       "value": "12.0"
+      }
+     ]
+    },
+    {
+     "label": "Depth",
+     "value": "50",
+     "sound": "Size of the changes",
+     "drawing": "The slats turn further apart",
+     "ends": [
+      {
+       "art": "louver-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "louver-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "mangle",
+   "name": "Mangle",
+   "kind": "Effect",
+   "from": "concept",
+   "what": "Distorts a sound by flattening its loudest parts.",
+   "art": "mangle.svg",
+   "controls": [
+    {
+     "label": "Drive",
+     "value": "11",
+     "sound": "Volume going in",
+     "drawing": "The wave going in gets taller",
+     "ends": [
+      {
+       "art": "mangle-1-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "mangle-1-high.svg",
+       "value": "36"
+      }
+     ]
+    },
+    {
+     "label": "Press",
+     "value": "50",
+     "sound": "Amount of flattening",
+     "drawing": "The rollers close",
+     "ends": [
+      {
+       "art": "mangle-2-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "mangle-2-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Bias",
+     "value": "00",
+     "sound": "Whether the top or bottom is flattened more",
+     "drawing": "The wave going in moves up",
+     "ends": [
+      {
+       "art": "mangle-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "mangle-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Knee",
+     "value": "50",
+     "sound": "How gradually it flattens",
+     "drawing": "The rollers get bigger",
+     "ends": [
+      {
+       "art": "mangle-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "mangle-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "marble",
+   "name": "Marble",
+   "kind": "Note player",
+   "from": "screen",
+   "what": "Plays notes as marbles fall through rows of pegs.",
+   "art": "marble.svg",
+   "controls": [
+    {
+     "label": "Pegs",
+     "value": "6",
+     "sound": "Number of rows",
+     "drawing": ""
+    },
+    {
+     "label": "Drop",
+     "value": "1/8",
+     "sound": "Time between marbles",
+     "drawing": ""
+    },
+    {
+     "label": "Bounce",
+     "value": "0",
+     "sound": "How far marbles move sideways",
+     "drawing": ""
+    },
+    {
+     "label": "Scale",
+     "value": "major",
+     "sound": "Notes it can play",
+     "drawing": ""
+    }
+   ],
+   "rounds": 1,
+   "picks": []
+  },
+  {
+   "id": "meikyu",
+   "name": "Meikyu",
+   "kind": "Note player",
+   "from": "screen",
+   "what": "Plays notes set by planets moving around a sun.",
+   "art": "meikyu.webp",
+   "controls": [
+    {
+     "label": "Density",
+     "value": "60",
+     "sound": "Number of notes",
+     "drawing": ""
+    },
+    {
+     "label": "Scale",
+     "value": "minor",
+     "sound": "Scale the notes use",
+     "drawing": ""
+    },
+    {
+     "label": "Corruption",
+     "value": "20",
+     "sound": "Amount of random change",
+     "drawing": ""
+    },
+    {
+     "label": "Rhythm",
+     "value": "off",
+     "sound": "Rhythm the notes follow",
+     "drawing": ""
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "musicbox",
+   "name": "Music box",
+   "kind": "Sequencer",
+   "from": "concept",
+   "what": "A sequencer. Each pin on the cylinder plays one note.",
+   "art": "musicbox.svg",
+   "controls": [
+    {
+     "label": "Length",
+     "value": "33",
+     "sound": "Number of steps",
+     "drawing": "The cylinder gets thicker",
+     "ends": [
+      {
+       "art": "musicbox-1-low.svg",
+       "value": "8"
+      },
+      {
+       "art": "musicbox-1-high.svg",
+       "value": "64"
+      }
+     ]
+    },
+    {
+     "label": "Teeth",
+     "value": "18",
+     "sound": "Number of pitches",
+     "drawing": "Number of teeth on the comb",
+     "ends": [
+      {
+       "art": "musicbox-2-low.svg",
+       "value": "8"
+      },
+      {
+       "art": "musicbox-2-high.svg",
+       "value": "30"
+      }
+     ]
+    },
+    {
+     "label": "Pins",
+     "value": "26",
+     "sound": "Number of notes",
+     "drawing": "Number of pins",
+     "ends": [
+      {
+       "art": "musicbox-3-low.svg",
+       "value": "6"
+      },
+      {
+       "art": "musicbox-3-high.svg",
+       "value": "50"
+      }
+     ]
+    },
+    {
+     "label": "Start",
+     "value": "44",
+     "sound": "First step to play",
+     "drawing": "The cylinder turns",
+     "ends": [
+      {
+       "art": "musicbox-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "musicbox-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "nave",
+   "name": "Nave",
+   "kind": "Effect",
+   "from": "screen",
+   "what": "A reverb effect that copies the inside of a stone church.",
+   "art": "nave.svg",
+   "controls": [
+    {
+     "label": "Nave",
+     "value": "2.2s",
+     "sound": "Length of the reverb",
+     "drawing": "The church gets longer"
+    },
+    {
+     "label": "Stone",
+     "value": "50",
+     "sound": "Brightness of the reverb",
+     "drawing": ""
+    },
+    {
+     "label": "Choir",
+     "value": "60",
+     "sound": "How quickly the echoes blend",
+     "drawing": "More lines leave the door"
+    },
+    {
+     "label": "Doors",
+     "value": "20ms",
+     "sound": "Delay before the reverb starts",
+     "drawing": ""
+    }
+   ],
+   "rounds": 1,
+   "picks": [
+    {
+     "round": 1,
+     "result": "selected",
+     "variant": "v2",
+     "reason": "Pick 2 is nice; focus only on the left graphic and clean it up; the right one doesn't add to the interaction.",
+     "at": "2026-11-06T08:11:59"
+    }
+   ]
+  },
+  {
+   "id": "pendula",
+   "name": "Pendula",
+   "kind": "Note player",
+   "from": "screen",
+   "what": "Plays a note each time a swinging weight passes the center.",
+   "art": "pendula.svg",
+   "controls": [
+    {
+     "label": "Length",
+     "value": "1.2s",
+     "sound": "Speed of the swings",
+     "drawing": "The rods get longer"
+    },
+    {
+     "label": "Count",
+     "value": "8",
+     "sound": "Number of weights",
+     "drawing": "Number of weights"
+    },
+    {
+     "label": "Swing",
+     "value": "60",
+     "sound": "How far the weights swing",
+     "drawing": "The circles get wider"
+    },
+    {
+     "label": "Scale",
+     "value": "pent",
+     "sound": "Notes it can play",
+     "drawing": "The marks on the base change"
+    }
+   ],
+   "rounds": 1,
+   "picks": [
+    {
+     "round": 1,
+     "result": "selected",
+     "variant": "v4",
+     "reason": "v4 is great; needs cleanup.",
+     "at": "2026-11-06T08:11:59"
+    }
+   ]
+  },
+  {
+   "id": "periscope",
+   "name": "Periscope",
+   "kind": "Effect",
+   "from": "concept",
+   "what": "Raises or lowers the pitch of a sound.",
+   "art": "periscope.svg",
+   "controls": [
+    {
+     "label": "Shift",
+     "value": "7",
+     "sound": "Change in pitch, in semitones",
+     "drawing": "The mirrors move apart",
+     "ends": [
+      {
+       "art": "periscope-1-low.svg",
+       "value": "-12"
+      },
+      {
+       "art": "periscope-1-high.svg",
+       "value": "12"
+      }
+     ]
+    },
+    {
+     "label": "Fine",
+     "value": "0",
+     "sound": "Small changes in pitch",
+     "drawing": "The wave leaving the tube tilts",
+     "ends": [
+      {
+       "art": "periscope-2-low.svg",
+       "value": "-50"
+      },
+      {
+       "art": "periscope-2-high.svg",
+       "value": "50"
+      }
+     ]
+    },
+    {
+     "label": "Window",
+     "value": "24",
+     "sound": "Smoothness of the result",
+     "drawing": "The tube gets wider",
+     "ends": [
+      {
+       "art": "periscope-3-low.svg",
+       "value": "10"
+      },
+      {
+       "art": "periscope-3-high.svg",
+       "value": "120"
+      }
+     ]
+    },
+    {
+     "label": "Mix",
+     "value": "69",
+     "sound": "Balance of changed and original sound",
+     "drawing": "The changed wave gets taller",
+     "ends": [
+      {
+       "art": "periscope-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "periscope-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "press",
+   "name": "Press",
+   "kind": "Effect",
+   "from": "concept",
+   "what": "Makes loud parts quieter, then raises the whole level.",
+   "art": "press.svg",
+   "controls": [
+    {
+     "label": "Threshold",
+     "value": "-24",
+     "sound": "Level where it starts working",
+     "drawing": "The plates move apart",
+     "ends": [
+      {
+       "art": "press-1-low.svg",
+       "value": "-48"
+      },
+      {
+       "art": "press-1-high.svg",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "label": "Ratio",
+     "value": "3.3",
+     "sound": "How much quieter loud parts get",
+     "drawing": "The posts get thicker",
+     "ends": [
+      {
+       "art": "press-2-low.svg",
+       "value": "1.0"
+      },
+      {
+       "art": "press-2-high.svg",
+       "value": "20.0"
+      }
+     ]
+    },
+    {
+     "label": "Gain",
+     "value": "8",
+     "sound": "Volume added afterwards",
+     "drawing": "The wave leaving the press gets taller",
+     "ends": [
+      {
+       "art": "press-3-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "press-3-high.svg",
+       "value": "24"
+      }
+     ]
+    },
+    {
+     "label": "Release",
+     "value": "68",
+     "sound": "Time to return to normal",
+     "drawing": "The wave takes longer to grow again",
+     "ends": [
+      {
+       "art": "press-4-low.svg",
+       "value": "20"
+      },
+      {
+       "art": "press-4-high.svg",
+       "value": "1200"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "punch",
+   "name": "Punch",
+   "kind": "Sequencer",
+   "from": "concept",
+   "what": "A sequencer that reads holes in a roll of paper. Each hole is one note.",
+   "art": "punch.svg",
+   "controls": [
+    {
+     "label": "Lanes",
+     "value": "9",
+     "sound": "Number of pitches",
+     "drawing": "Number of rows across the paper",
+     "ends": [
+      {
+       "art": "punch-1-low.svg",
+       "value": "4"
+      },
+      {
+       "art": "punch-1-high.svg",
+       "value": "16"
+      }
+     ]
+    },
+    {
+     "label": "Holes",
+     "value": "33",
+     "sound": "Number of notes",
+     "drawing": "Number of holes",
+     "ends": [
+      {
+       "art": "punch-2-low.svg",
+       "value": "10"
+      },
+      {
+       "art": "punch-2-high.svg",
+       "value": "62"
+      }
+     ]
+    },
+    {
+     "label": "Length",
+     "value": "49",
+     "sound": "Length of each note",
+     "drawing": "The holes get longer",
+     "ends": [
+      {
+       "art": "punch-3-low.svg",
+       "value": "13"
+      },
+      {
+       "art": "punch-3-high.svg",
+       "value": "92"
+      }
+     ]
+    },
+    {
+     "label": "Feed",
+     "value": "44",
+     "sound": "Position in the pattern",
+     "drawing": "The paper moves",
+     "ends": [
+      {
+       "art": "punch-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "punch-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "pylon",
+   "name": "Pylon",
+   "kind": "Synth",
+   "from": "screen",
+   "what": "Makes the sound of wind in power lines.",
+   "art": "pylon.svg",
+   "controls": [
+    {
+     "label": "Wind",
+     "value": "4.0",
+     "sound": "Which tones you hear",
+     "drawing": "The waves get shorter or longer"
+    },
+    {
+     "label": "Span",
+     "value": "120",
+     "sound": "Length of the sound",
+     "drawing": "The rows go further back"
+    },
+    {
+     "label": "Gust",
+     "value": "0",
+     "sound": "Randomness of the tones",
+     "drawing": "The rows stop matching"
+    },
+    {
+     "label": "Hum",
+     "value": "0",
+     "sound": "Amount of electrical hum",
+     "drawing": "The bottom wave gets taller"
+    }
+   ],
+   "rounds": 1,
+   "picks": [
+    {
+     "round": 1,
+     "result": "selected",
+     "variant": "v5",
+     "reason": "Liked v5; add it, with subtle iconography for ch1 and ch2 instead of text.",
+     "at": "2026-11-06T08:11:59"
+    }
+   ]
+  },
+  {
+   "id": "rain",
+   "name": "Rain",
+   "kind": "Note player",
+   "from": "screen",
+   "what": "Plays notes as raindrops land on a roof.",
+   "art": "rain.svg",
+   "controls": [
+    {
+     "label": "Rate",
+     "value": "1.0",
+     "sound": "Number of drops",
+     "drawing": ""
+    },
+    {
+     "label": "Roof",
+     "value": "12",
+     "sound": "Range of notes",
+     "drawing": ""
+    },
+    {
+     "label": "Gust",
+     "value": "0",
+     "sound": "Direction of the drops",
+     "drawing": ""
+    },
+    {
+     "label": "Puddle",
+     "value": "0",
+     "sound": "Number of repeated notes",
+     "drawing": ""
+    }
+   ],
+   "rounds": 3,
+   "picks": [
+    {
+     "round": 1,
+     "result": "rejected",
+     "variant": null,
+     "reason": "Five new, unique iterations.",
+     "at": "2026-11-06T08:11:59"
+    },
+    {
+     "round": 2,
+     "result": "rejected",
+     "variant": null,
+     "reason": "Owner's idea: raindrops on a window, the whole screen is the window; you see rain run down the glass and collect into drops that then fall. Five variants of that.",
+     "at": "2026-11-06T12:34:04"
+    }
+   ]
+  },
+  {
+   "id": "rake",
+   "name": "Rake",
+   "kind": "Synth",
+   "from": "concept",
+   "what": "A synth that plays several copies of one note, slightly out of tune.",
+   "art": "rake.svg",
+   "controls": [
+    {
+     "label": "Detune",
+     "value": "22",
+     "sound": "How far out of tune",
+     "drawing": "The ends of the rake spread out",
+     "ends": [
+      {
+       "art": "rake-1-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "rake-1-high.svg",
+       "value": "50"
+      }
+     ]
+    },
+    {
+     "label": "Voices",
+     "value": "7",
+     "sound": "Number of copies",
+     "drawing": "Number of teeth on the rake",
+     "ends": [
+      {
+       "art": "rake-2-low.svg",
+       "value": "2"
+      },
+      {
+       "art": "rake-2-high.svg",
+       "value": "11"
+      }
+     ]
+    },
+    {
+     "label": "Depth",
+     "value": "29",
+     "sound": "",
+     "drawing": "The rake goes deeper into the sand",
+     "ends": [
+      {
+       "art": "rake-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "rake-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Drag",
+     "value": "00",
+     "sound": "",
+     "drawing": "The lines in the sand get rougher",
+     "ends": [
+      {
+       "art": "rake-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "rake-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "reel",
+   "name": "Reel",
+   "kind": "Sampler",
+   "from": "concept",
+   "what": "Plays the part of a sample between two vertical lines.",
+   "art": "reel.svg",
+   "controls": [
+    {
+     "label": "Start",
+     "value": "29",
+     "sound": "Where playback starts",
+     "drawing": "The tape moves to the right reel",
+     "ends": [
+      {
+       "art": "reel-1-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "reel-1-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Length",
+     "value": "50",
+     "sound": "How much plays",
+     "drawing": "The vertical lines move apart",
+     "ends": [
+      {
+       "art": "reel-2-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "reel-2-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Speed",
+     "value": "1.00",
+     "sound": "Playback speed",
+     "drawing": "The arcs above the reels get longer",
+     "ends": [
+      {
+       "art": "reel-3-low.svg",
+       "value": "0.25"
+      },
+      {
+       "art": "reel-3-high.svg",
+       "value": "4.00"
+      }
+     ]
+    },
+    {
+     "label": "Wow",
+     "value": "00",
+     "sound": "Amount of pitch wobble",
+     "drawing": "The top of the tape gets wavy",
+     "ends": [
+      {
+       "art": "reel-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "reel-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "relay",
+   "name": "Relay",
+   "kind": "Effect",
+   "from": "screen",
+   "what": "Repeats a sound, with faults in the repeats.",
+   "art": "relay.svg",
+   "controls": [
+    {
+     "label": "Stages",
+     "value": "100ms",
+     "sound": "Time between repeats",
+     "drawing": "Number of balls",
+     "ends": [
+      {
+       "art": "relay-1-low.svg",
+       "value": "10ms"
+      },
+      {
+       "art": "relay-1-high.svg",
+       "value": "1.0s"
+      }
+     ]
+    },
+    {
+     "label": "Leak",
+     "value": "0",
+     "sound": "Amount of sound lost",
+     "drawing": "Some balls have a dent",
+     "ends": [
+      {
+       "art": "relay-2-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "relay-2-high.svg",
+       "value": "100"
+      }
+     ]
+    },
+    {
+     "label": "Clock",
+     "value": "0.00",
+     "sound": "Randomness of the timing",
+     "drawing": "The balls hang unevenly",
+     "ends": [
+      {
+       "art": "relay-3-low.svg",
+       "value": "0.00"
+      },
+      {
+       "art": "relay-3-high.svg",
+       "value": "1.00"
+      }
+     ]
+    },
+    {
+     "label": "Feedback",
+     "value": "35",
+     "sound": "Number of repeats",
+     "drawing": "The first ball swings higher",
+     "ends": [
+      {
+       "art": "relay-4-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "relay-4-high.svg",
+       "value": "100"
+      }
+     ]
+    }
+   ],
+   "rounds": 2,
+   "picks": [
+    {
+     "round": 1,
+     "result": "rejected",
+     "variant": null,
+     "reason": "More iterations: five new, unique variations.",
+     "at": "2026-11-06T08:11:59"
+    },
+    {
+     "round": 2,
+     "result": "selected",
+     "variant": "v3",
+     "reason": "Owner likes v3; needs cleanup and readability tweaks.",
+     "at": "2026-11-06T12:33:06"
+    }
+   ]
+  },
+  {
+   "id": "ringer",
+   "name": "Ringer",
+   "kind": "Note player",
+   "from": "screen",
+   "what": "Plays a set of bells in a changing order.",
+   "art": "ringer.svg",
+   "controls": [
+    {
+     "label": "Bells",
+     "value": "6",
+     "sound": "Number of bells",
+     "drawing": "Number of bells",
+     "ends": [
+      {
+       "art": "ringer-1-low.svg",
+       "value": "4"
+      },
+      {
+       "art": "ringer-1-high.svg",
+       "value": "12"
+      }
+     ]
+    },
+    {
+     "label": "Method",
+     "value": "bob",
+     "sound": "Order of the changes",
+     "drawing": "The bells change places",
+     "ends": [
+      {
+       "art": "ringer-2-low.svg",
+       "value": "hunt"
+      },
+      {
+       "art": "ringer-2-high.svg",
+       "value": "camb"
+      }
+     ]
+    },
+    {
+     "label": "Pace",
+     "value": "2.0",
+     "sound": "Time between bells",
+     "drawing": "The bells move apart",
+     "ends": [
+      {
+       "art": "ringer-3-low.svg",
+       "value": "0.5"
+      },
+      {
+       "art": "ringer-3-high.svg",
+       "value": "8.0"
+      }
+     ]
+    },
+    {
+     "label": "Stroke",
+     "value": "0",
+     "sound": "Delay on every second row",
+     "drawing": "The row of bells moves back",
+     "ends": [
+      {
+       "art": "ringer-4-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "ringer-4-high.svg",
+       "value": "100"
+      }
+     ]
+    }
+   ],
+   "rounds": 2,
+   "picks": [
+    {
+     "round": 1,
+     "result": "rejected",
+     "variant": null,
+     "reason": "Five new, unique iterations.",
+     "at": "2026-11-06T08:11:59"
+    },
+    {
+     "round": 2,
+     "result": "selected",
+     "variant": "v2",
+     "reason": "Owner: v2 straight on, keeping its current detail.",
+     "at": "2026-11-06T12:37:44"
+    }
+   ]
+  },
+  {
+   "id": "saw",
+   "name": "Saw",
+   "kind": "Synth",
+   "from": "concept",
+   "what": "Makes the sound of a saw blade played with a bow.",
+   "art": "saw.svg",
+   "controls": [
+    {
+     "label": "Bend",
+     "value": "11",
+     "sound": "Pitch",
+     "drawing": "The blade bends more",
+     "ends": [
+      {
+       "art": "saw-1-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "saw-1-high.svg",
+       "value": "24"
+      }
+     ]
+    },
+    {
+     "label": "Bow",
+     "value": "50",
+     "sound": "Where the bow touches",
+     "drawing": "The bow moves along the blade",
+     "ends": [
+      {
+       "art": "saw-2-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "saw-2-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Length",
+     "value": "54",
+     "sound": "Lowest pitch",
+     "drawing": "The blade gets longer",
+     "ends": [
+      {
+       "art": "saw-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "saw-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Teeth",
+     "value": "19",
+     "sound": "",
+     "drawing": "Number of teeth on the saw",
+     "ends": [
+      {
+       "art": "saw-4-low.svg",
+       "value": "8"
+      },
+      {
+       "art": "saw-4-high.svg",
+       "value": "44"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "semaphore",
+   "name": "Semaphore",
+   "kind": "Track control",
+   "from": "concept",
+   "what": "Mutes and unmutes the eight tracks. A raised arm means the track is playing.",
+   "art": "semaphore.svg",
+   "controls": [
+    {
+     "label": "Open",
+     "value": "4",
+     "sound": "Number of tracks playing",
+     "drawing": "Number of raised arms",
+     "ends": [
+      {
+       "art": "semaphore-1-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "semaphore-1-high.svg",
+       "value": "8"
+      }
+     ]
+    },
+    {
+     "label": "Shift",
+     "value": "3",
+     "sound": "Which tracks play",
+     "drawing": "Different arms are raised",
+     "ends": [
+      {
+       "art": "semaphore-2-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "semaphore-2-high.svg",
+       "value": "7"
+      }
+     ]
+    },
+    {
+     "label": "Level",
+     "value": "44",
+     "sound": "Volume of the playing tracks",
+     "drawing": "The raised arms change angle",
+     "ends": [
+      {
+       "art": "semaphore-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "semaphore-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Stagger",
+     "value": "44",
+     "sound": "Delay between tracks",
+     "drawing": "The posts become uneven",
+     "ends": [
+      {
+       "art": "semaphore-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "semaphore-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "shred",
+   "name": "Shred",
+   "kind": "Sampler",
+   "from": "concept",
+   "what": "Cuts a sample into strips and plays them in a different order.",
+   "art": "shred.svg",
+   "controls": [
+    {
+     "label": "Shuffle",
+     "value": "00",
+     "sound": "Order of the strips",
+     "drawing": "The strips change places",
+     "ends": [
+      {
+       "art": "shred-1-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "shred-1-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Slices",
+     "value": "10",
+     "sound": "Number of pieces",
+     "drawing": "Number of strips",
+     "ends": [
+      {
+       "art": "shred-2-low.svg",
+       "value": "4"
+      },
+      {
+       "art": "shred-2-high.svg",
+       "value": "20"
+      }
+     ]
+    },
+    {
+     "label": "Gap",
+     "value": "19",
+     "sound": "Silence between pieces",
+     "drawing": "The strips get thinner",
+     "ends": [
+      {
+       "art": "shred-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "shred-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Feed",
+     "value": "29",
+     "sound": "Where the sample starts",
+     "drawing": "The paper goes further into the shredder",
+     "ends": [
+      {
+       "art": "shred-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "shred-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "sieve",
+   "name": "Sieve",
+   "kind": "Effect",
+   "from": "screen",
+   "what": "Keeps some of the tones in a sound and removes the rest.",
+   "art": "sieve.svg",
+   "controls": [
+    {
+     "label": "Mesh",
+     "value": "2nd",
+     "sound": "Which tones are kept",
+     "drawing": "The wave repeats more or less often"
+    },
+    {
+     "label": "Shake",
+     "value": "0",
+     "sound": "Amount of other sound let through",
+     "drawing": "Small grains appear under the wave"
+    },
+    {
+     "label": "Keep",
+     "value": "83ms",
+     "sound": "Length of the kept tones",
+     "drawing": "The dashed lines move"
+    },
+    {
+     "label": "Mix",
+     "value": "100",
+     "sound": "Balance of changed and original sound",
+     "drawing": "The original wave appears behind"
+    }
+   ],
+   "rounds": 1,
+   "picks": [
+    {
+     "round": 1,
+     "result": "selected",
+     "variant": "v3",
+     "reason": "Liked v3; remove the words and letters from the illustration and add it. v5 is liked too (cleaned, kept as an alternative).",
+     "at": "2026-11-06T08:11:59"
+    }
+   ]
+  },
+  {
+   "id": "silt",
+   "name": "Silt",
+   "kind": "Synth",
+   "from": "screen",
+   "what": "A synth whose high tones rise when stirred, then fade.",
+   "art": "silt.svg",
+   "controls": [
+    {
+     "label": "Settle",
+     "value": "1.0s",
+     "sound": "Time for the high tones to fade",
+     "drawing": "The small grains hang higher in the water",
+     "ends": [
+      {
+       "art": "silt-1-low.svg",
+       "value": "0.1s"
+      },
+      {
+       "art": "silt-1-high.svg",
+       "value": "10s"
+      }
+     ]
+    },
+    {
+     "label": "Layers",
+     "value": "16",
+     "sound": "Number of tones",
+     "drawing": "Number of grains",
+     "ends": [
+      {
+       "art": "silt-2-low.svg",
+       "value": "2"
+      },
+      {
+       "art": "silt-2-high.svg",
+       "value": "64"
+      }
+     ]
+    },
+    {
+     "label": "Stir",
+     "value": "35",
+     "sound": "Amount of high tones",
+     "drawing": "The surface of the water tilts",
+     "ends": [
+      {
+       "art": "silt-3-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "silt-3-high.svg",
+       "value": "100"
+      }
+     ]
+    },
+    {
+     "label": "Grain",
+     "value": "0",
+     "sound": "",
+     "drawing": "The grains get bigger",
+     "ends": [
+      {
+       "art": "silt-4-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "silt-4-high.svg",
+       "value": "100"
+      }
+     ]
+    }
+   ],
+   "rounds": 2,
+   "picks": [
+    {
+     "round": 1,
+     "result": "rejected",
+     "variant": null,
+     "reason": "None land. Five new, unique variations.",
+     "at": "2026-11-06T08:11:59"
+    },
+    {
+     "round": 2,
+     "result": "selected",
+     "variant": "v4",
+     "reason": "Owner likes v4; curious how it might animate.",
+     "at": "2026-11-06T12:28:07"
+    }
+   ]
+  },
+  {
+   "id": "slit",
+   "name": "Slit",
+   "kind": "Drum",
+   "from": "concept",
+   "what": "Makes the sound of a hollow wooden log.",
+   "art": "slit.svg",
+   "controls": [
+    {
+     "label": "Tongue",
+     "value": "50",
+     "sound": "Pitch of the two notes",
+     "drawing": "The cut in the log gets longer",
+     "ends": [
+      {
+       "art": "slit-1-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "slit-1-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Length",
+     "value": "64",
+     "sound": "",
+     "drawing": "The log gets longer",
+     "ends": [
+      {
+       "art": "slit-2-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "slit-2-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Beater",
+     "value": "39",
+     "sound": "Softness of the hit",
+     "drawing": "The head of the beater gets smaller",
+     "ends": [
+      {
+       "art": "slit-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "slit-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Slot",
+     "value": "39",
+     "sound": "",
+     "drawing": "The cut gets wider",
+     "ends": [
+      {
+       "art": "slit-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "slit-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "sluice",
+   "name": "Sluice",
+   "kind": "Effect",
+   "from": "concept",
+   "what": "Silences a sound when it is quieter than a level you set.",
+   "art": "sluice.svg",
+   "controls": [
+    {
+     "label": "Threshold",
+     "value": "-33",
+     "sound": "Level needed to pass",
+     "drawing": "The gate rises",
+     "ends": [
+      {
+       "art": "sluice-1-low.svg",
+       "value": "-60"
+      },
+      {
+       "art": "sluice-1-high.svg",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "label": "Attack",
+     "value": "1.6",
+     "sound": "Time to open",
+     "drawing": "The ramp in front of the gate gets longer",
+     "ends": [
+      {
+       "art": "sluice-2-low.svg",
+       "value": "0.1"
+      },
+      {
+       "art": "sluice-2-high.svg",
+       "value": "50.0"
+      }
+     ]
+    },
+    {
+     "label": "Release",
+     "value": "108",
+     "sound": "Time to close",
+     "drawing": "The ramp behind the gate gets longer",
+     "ends": [
+      {
+       "art": "sluice-3-low.svg",
+       "value": "10"
+      },
+      {
+       "art": "sluice-3-high.svg",
+       "value": "2000"
+      }
+     ]
+    },
+    {
+     "label": "Floor",
+     "value": "-44",
+     "sound": "Volume when closed",
+     "drawing": "The water behind the gate rises",
+     "ends": [
+      {
+       "art": "sluice-4-low.svg",
+       "value": "-80"
+      },
+      {
+       "art": "sluice-4-high.svg",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "span",
+   "name": "Span",
+   "kind": "Synth",
+   "from": "concept",
+   "what": "Makes the sound of a long metal structure with many strings.",
+   "art": "span.svg",
+   "controls": [
+    {
+     "label": "Slack",
+     "value": "59",
+     "sound": "",
+     "drawing": "The main cable hangs lower",
+     "ends": [
+      {
+       "art": "span-1-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "span-1-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Strings",
+     "value": "24",
+     "sound": "Number of strings",
+     "drawing": "Number of vertical cables",
+     "ends": [
+      {
+       "art": "span-2-low.svg",
+       "value": "9"
+      },
+      {
+       "art": "span-2-high.svg",
+       "value": "47"
+      }
+     ]
+    },
+    {
+     "label": "Height",
+     "value": "69",
+     "sound": "",
+     "drawing": "The towers get taller",
+     "ends": [
+      {
+       "art": "span-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "span-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Load",
+     "value": "19",
+     "sound": "",
+     "drawing": "The road sags in the middle",
+     "ends": [
+      {
+       "art": "span-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "span-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "spintop",
+   "name": "Spinning top",
+   "kind": "Note player",
+   "from": "concept",
+   "what": "Repeats notes at a changing speed, once for each turn of the top.",
+   "art": "spintop.svg",
+   "controls": [
+    {
+     "label": "Wobble",
+     "value": "44",
+     "sound": "How uneven the timing is",
+     "drawing": "The top leans further",
+     "ends": [
+      {
+       "art": "spintop-1-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "spintop-1-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Rate",
+     "value": "1/8",
+     "sound": "Number of repeats",
+     "drawing": "More sections on the top",
+     "ends": [
+      {
+       "art": "spintop-2-low.svg",
+       "value": "1/2"
+      },
+      {
+       "art": "spintop-2-high.svg",
+       "value": "1/32"
+      }
+     ]
+    },
+    {
+     "label": "Weight",
+     "value": "44",
+     "sound": "Speed of the changes",
+     "drawing": "The top gets wider",
+     "ends": [
+      {
+       "art": "spintop-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "spintop-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Drift",
+     "value": "44",
+     "sound": "How far notes move from the beat",
+     "drawing": "The rings on the floor get bigger",
+     "ends": [
+      {
+       "art": "spintop-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "spintop-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "spool",
+   "name": "Spool",
+   "kind": "Synth",
+   "from": "screen",
+   "what": "Plays a short loop of tape that wears out as it repeats.",
+   "art": "spool.svg",
+   "controls": [
+    {
+     "label": "Wear",
+     "value": "0",
+     "sound": "How worn the sound gets",
+     "drawing": "The far end of the thread loses its shape",
+     "ends": [
+      {
+       "art": "spool-1-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "spool-1-high.svg",
+       "value": "100"
+      }
+     ]
+    },
+    {
+     "label": "Wow",
+     "value": "0",
+     "sound": "Amount of pitch wobble",
+     "drawing": "The thread bends",
+     "ends": [
+      {
+       "art": "spool-2-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "spool-2-high.svg",
+       "value": "100"
+      }
+     ]
+    },
+    {
+     "label": "Length",
+     "value": "0.32s",
+     "sound": "Length of the loop",
+     "drawing": "The waves in the thread get longer",
+     "ends": [
+      {
+       "art": "spool-3-low.svg",
+       "value": "0.05s"
+      },
+      {
+       "art": "spool-3-high.svg",
+       "value": "2.00s"
+      }
+     ]
+    },
+    {
+     "label": "Bias",
+     "value": "0",
+     "sound": "Brightness and distortion",
+     "drawing": "The thread gets tighter or looser",
+     "ends": [
+      {
+       "art": "spool-4-low.svg",
+       "value": "-100"
+      },
+      {
+       "art": "spool-4-high.svg",
+       "value": "+100"
+      }
+     ]
+    }
+   ],
+   "rounds": 2,
+   "picks": [
+    {
+     "round": 1,
+     "result": "rejected",
+     "variant": null,
+     "reason": "Draw a spool: thread or yarn wound on a spool, somehow. Five new variations of that.",
+     "at": "2026-11-06T08:11:59"
+    },
+    {
+     "round": 2,
+     "result": "selected",
+     "variant": "v1",
+     "reason": "Owner likes v1; it should run off the side, not the top edge, and the spool rolling should be part of its animation.",
+     "at": "2026-11-06T12:26:31"
+    }
+   ]
+  },
+  {
+   "id": "spring",
+   "name": "Spring",
+   "kind": "Effect",
+   "from": "concept",
+   "what": "A reverb effect. The drawing shows the two springs inside a spring reverb.",
+   "art": "spring.svg",
+   "controls": [
+    {
+     "label": "Length",
+     "value": "191",
+     "sound": "Length of the spring",
+     "drawing": "The springs stretch",
+     "ends": [
+      {
+       "art": "spring-1-low.svg",
+       "value": "20"
+      },
+      {
+       "art": "spring-1-high.svg",
+       "value": "400"
+      }
+     ]
+    },
+    {
+     "label": "Tension",
+     "value": "44",
+     "sound": "Tightness of the spring",
+     "drawing": "The coils move apart",
+     "ends": [
+      {
+       "art": "spring-2-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "spring-2-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Drip",
+     "value": "44",
+     "sound": "Amount of splash on sharp sounds",
+     "drawing": "The springs bend",
+     "ends": [
+      {
+       "art": "spring-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "spring-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Mix",
+     "value": "44",
+     "sound": "Amount of reverb",
+     "drawing": "The coils get wider",
+     "ends": [
+      {
+       "art": "spring-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "spring-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "stairs",
+   "name": "Stairs",
+   "kind": "Effect",
+   "from": "concept",
+   "what": "Repeats a sound. Each repeat is quieter than the last.",
+   "art": "stairs.svg",
+   "controls": [
+    {
+     "label": "Time",
+     "value": "157",
+     "sound": "Time between repeats",
+     "drawing": "The steps get wider",
+     "ends": [
+      {
+       "art": "stairs-1-low.svg",
+       "value": "30"
+      },
+      {
+       "art": "stairs-1-high.svg",
+       "value": "1200"
+      }
+     ]
+    },
+    {
+     "label": "Repeats",
+     "value": "5",
+     "sound": "Number of repeats",
+     "drawing": "The ball lands on more steps",
+     "ends": [
+      {
+       "art": "stairs-2-low.svg",
+       "value": "1"
+      },
+      {
+       "art": "stairs-2-high.svg",
+       "value": "8"
+      }
+     ]
+    },
+    {
+     "label": "Decay",
+     "value": "59",
+     "sound": "How slowly the repeats fade",
+     "drawing": "The bounces stay higher",
+     "ends": [
+      {
+       "art": "stairs-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "stairs-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Slope",
+     "value": "44",
+     "sound": "",
+     "drawing": "The stairs get steeper",
+     "ends": [
+      {
+       "art": "stairs-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "stairs-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "theseus",
+   "name": "Theseus",
+   "kind": "Drum",
+   "from": "screen",
+   "what": "Makes drum sounds. The drawing is a tower of round drums.",
+   "art": "theseus.svg",
+   "controls": [
+    {
+     "label": "Decay",
+     "value": "27",
+     "sound": "Length of each hit",
+     "drawing": ""
+    },
+    {
+     "label": "Punch",
+     "value": "43",
+     "sound": "Strength of each hit",
+     "drawing": ""
+    },
+    {
+     "label": "Cutoff",
+     "value": "49",
+     "sound": "Brightness of each hit",
+     "drawing": ""
+    },
+    {
+     "label": "FM",
+     "value": "24",
+     "sound": "Amount of metallic tone",
+     "drawing": ""
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "throat",
+   "name": "Throat",
+   "kind": "Synth",
+   "from": "concept",
+   "what": "Makes vowel sounds, using the shape of a throat and mouth.",
+   "art": "throat.svg",
+   "controls": [
+    {
+     "label": "Tongue",
+     "value": "50",
+     "sound": "Which vowel you hear",
+     "drawing": "The tongue rises",
+     "ends": [
+      {
+       "art": "throat-1-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "throat-1-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Place",
+     "value": "44",
+     "sound": "Which vowel you hear",
+     "drawing": "The tongue moves forward",
+     "ends": [
+      {
+       "art": "throat-2-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "throat-2-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Lips",
+     "value": "39",
+     "sound": "Brightness of the vowel",
+     "drawing": "The lips open",
+     "ends": [
+      {
+       "art": "throat-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "throat-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Breath",
+     "value": "00",
+     "sound": "Amount of breath noise",
+     "drawing": "The lines of air get wavy",
+     "ends": [
+      {
+       "art": "throat-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "throat-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "tide",
+   "name": "Tide",
+   "kind": "Synth",
+   "from": "screen",
+   "what": "Makes ringing tones from waves of noise.",
+   "art": "tide.svg",
+   "controls": [
+    {
+     "label": "Swell",
+     "value": "2.0s",
+     "sound": "Time between waves",
+     "drawing": "The ripples move apart",
+     "ends": [
+      {
+       "art": "tide-1-low.svg",
+       "value": "0.25s"
+      },
+      {
+       "art": "tide-1-high.svg",
+       "value": "8.0s"
+      }
+     ]
+    },
+    {
+     "label": "Depth",
+     "value": "0.5s",
+     "sound": "Length of the ringing",
+     "drawing": "Number of bubbles",
+     "ends": [
+      {
+       "art": "tide-2-low.svg",
+       "value": "50ms"
+      },
+      {
+       "art": "tide-2-high.svg",
+       "value": "5.0s"
+      }
+     ]
+    },
+    {
+     "label": "Salt",
+     "value": "0",
+     "sound": "Difference in pitch between tones",
+     "drawing": "The bubbles become different sizes",
+     "ends": [
+      {
+       "art": "tide-3-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "tide-3-high.svg",
+       "value": "100"
+      }
+     ]
+    },
+    {
+     "label": "Drift",
+     "value": "0",
+     "sound": "Randomness of the tones",
+     "drawing": "The bubbles move out of place",
+     "ends": [
+      {
+       "art": "tide-4-low.svg",
+       "value": "0"
+      },
+      {
+       "art": "tide-4-high.svg",
+       "value": "100"
+      }
+     ]
+    }
+   ],
+   "rounds": 2,
+   "picks": [
+    {
+     "round": 1,
+     "result": "rejected",
+     "variant": null,
+     "reason": "None of the five land. Five new, unique directions.",
+     "at": "2026-11-06T08:11:59"
+    },
+    {
+     "round": 2,
+     "result": "selected",
+     "variant": "v4",
+     "reason": "Owner likes v4; needs cleanup, and the waves should move.",
+     "at": "2026-11-06T12:24:19"
+    }
+   ]
+  },
+  {
+   "id": "tilt",
+   "name": "Tilt",
+   "kind": "Effect",
+   "from": "screen",
+   "what": "Makes a sound brighter or darker, and blurs part of it.",
+   "art": "tilt.svg",
+   "controls": [
+    {
+     "label": "Focus",
+     "value": "1k",
+     "sound": "Frequency that stays clear",
+     "drawing": "The clear part of the line moves"
+    },
+    {
+     "label": "Tilt",
+     "value": "0",
+     "sound": "Brighter or darker",
+     "drawing": "The line turns"
+    },
+    {
+     "label": "Blur",
+     "value": "40",
+     "sound": "Amount of blur",
+     "drawing": "The ends of the line get smoother"
+    },
+    {
+     "label": "Mix",
+     "value": "100",
+     "sound": "Balance of changed and original sound",
+     "drawing": "The line moves away from the original"
+    }
+   ],
+   "rounds": 1,
+   "picks": [
+    {
+     "round": 1,
+     "result": "selected",
+     "variant": "v1",
+     "reason": "Pick 1 is good; needs cleanup.",
+     "at": "2026-11-06T08:11:59"
+    }
+   ]
+  },
+  {
+   "id": "tines",
+   "name": "Tines",
+   "kind": "Synth",
+   "from": "concept",
+   "what": "Makes the sound of a thumb piano.",
+   "art": "tines.svg",
+   "controls": [
+    {
+     "label": "Length",
+     "value": "59",
+     "sound": "Pitch",
+     "drawing": "The metal strips get longer",
+     "ends": [
+      {
+       "art": "tines-1-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "tines-1-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Tines",
+     "value": "11",
+     "sound": "Number of notes",
+     "drawing": "Number of metal strips",
+     "ends": [
+      {
+       "art": "tines-2-low.svg",
+       "value": "5"
+      },
+      {
+       "art": "tines-2-high.svg",
+       "value": "17"
+      }
+     ]
+    },
+    {
+     "label": "Spread",
+     "value": "29",
+     "sound": "",
+     "drawing": "The ends of the strips change from a valley to an arch",
+     "ends": [
+      {
+       "art": "tines-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "tines-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Body",
+     "value": "50",
+     "sound": "Resonance of the box",
+     "drawing": "The hole gets bigger",
+     "ends": [
+      {
+       "art": "tines-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "tines-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "toro",
+   "name": "Toro",
+   "kind": "Synth",
+   "from": "screen",
+   "what": "A synth with two oscillators, a wavefolder and a filter.",
+   "art": "toro.svg",
+   "controls": [
+    {
+     "label": "Spread",
+     "value": "1.03",
+     "sound": "Difference in pitch between oscillators",
+     "drawing": ""
+    },
+    {
+     "label": "Fold",
+     "value": "18",
+     "sound": "Amount of wave folding",
+     "drawing": ""
+    },
+    {
+     "label": "Cutoff",
+     "value": "55",
+     "sound": "Where the filter cuts the sound",
+     "drawing": ""
+    },
+    {
+     "label": "Res",
+     "value": "24",
+     "sound": "Boost at the filter cutoff",
+     "drawing": ""
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "train",
+   "name": "Train",
+   "kind": "Sequencer",
+   "from": "concept",
+   "what": "A step sequencer. Each train car is one step, and it plays when it reaches the middle of the bridge.",
+   "art": "train.svg",
+   "controls": [
+    {
+     "label": "Cars",
+     "value": "7",
+     "sound": "Number of steps",
+     "drawing": "Number of train cars",
+     "ends": [
+      {
+       "art": "train-1-low.svg",
+       "value": "3"
+      },
+      {
+       "art": "train-1-high.svg",
+       "value": "12"
+      }
+     ]
+    },
+    {
+     "label": "Load",
+     "value": "58",
+     "sound": "Volume of each step",
+     "drawing": "The loads in the cars get taller",
+     "ends": [
+      {
+       "art": "train-2-low.svg",
+       "value": "1"
+      },
+      {
+       "art": "train-2-high.svg",
+       "value": "127"
+      }
+     ]
+    },
+    {
+     "label": "Beats",
+     "value": "7",
+     "sound": "Number of accents",
+     "drawing": "Number of bridge supports",
+     "ends": [
+      {
+       "art": "train-3-low.svg",
+       "value": "3"
+      },
+      {
+       "art": "train-3-high.svg",
+       "value": "12"
+      }
+     ]
+    },
+    {
+     "label": "Shift",
+     "value": "44",
+     "sound": "Where the accents fall",
+     "drawing": "The train moves along the bridge",
+     "ends": [
+      {
+       "art": "train-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "train-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "umbrella",
+   "name": "Umbrella",
+   "kind": "Effect",
+   "from": "concept",
+   "what": "Lowers the volume for a moment each time a trigger plays.",
+   "art": "umbrella.svg",
+   "controls": [
+    {
+     "label": "Depth",
+     "value": "44",
+     "sound": "How far the volume drops",
+     "drawing": "The umbrella opens wider",
+     "ends": [
+      {
+       "art": "umbrella-1-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "umbrella-1-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Threshold",
+     "value": "-26",
+     "sound": "Level that starts the drop",
+     "drawing": "The umbrella moves up",
+     "ends": [
+      {
+       "art": "umbrella-2-low.svg",
+       "value": "-48"
+      },
+      {
+       "art": "umbrella-2-high.svg",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "label": "Attack",
+     "value": "2.3",
+     "sound": "Time for the volume to drop",
+     "drawing": "The umbrella gets taller",
+     "ends": [
+      {
+       "art": "umbrella-3-low.svg",
+       "value": "0.1"
+      },
+      {
+       "art": "umbrella-3-high.svg",
+       "value": "100.0"
+      }
+     ]
+    },
+    {
+     "label": "Release",
+     "value": "139",
+     "sound": "Time for the volume to return",
+     "drawing": "The dry area gets longer",
+     "ends": [
+      {
+       "art": "umbrella-4-low.svg",
+       "value": "20"
+      },
+      {
+       "art": "umbrella-4-high.svg",
+       "value": "1500"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "vane",
+   "name": "Vane",
+   "kind": "Effect",
+   "from": "concept",
+   "what": "Moves a sound between the left and right speakers.",
+   "art": "vane.svg",
+   "controls": [
+    {
+     "label": "Rate",
+     "value": "0.54",
+     "sound": "Speed of the movement",
+     "drawing": "More waves in the wind",
+     "ends": [
+      {
+       "art": "vane-1-low.svg",
+       "value": "0.05"
+      },
+      {
+       "art": "vane-1-high.svg",
+       "value": "10.00"
+      }
+     ]
+    },
+    {
+     "label": "Width",
+     "value": "64",
+     "sound": "How far it moves",
+     "drawing": "The arrow gets longer",
+     "ends": [
+      {
+       "art": "vane-2-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "vane-2-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Centre",
+     "value": "0",
+     "sound": "Middle position",
+     "drawing": "The weather vane moves along the roof",
+     "ends": [
+      {
+       "art": "vane-3-low.svg",
+       "value": "-100"
+      },
+      {
+       "art": "vane-3-high.svg",
+       "value": "100"
+      }
+     ]
+    },
+    {
+     "label": "Shape",
+     "value": "00",
+     "sound": "Smooth or sudden movement",
+     "drawing": "The wind lines change from round to square",
+     "ends": [
+      {
+       "art": "vane-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "vane-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "vapor",
+   "name": "Vapor",
+   "kind": "Synth",
+   "from": "screen",
+   "what": "Makes breathy vowel sounds.",
+   "art": "vapor.svg",
+   "controls": [
+    {
+     "label": "Vowel",
+     "value": "a",
+     "sound": "Which vowel you hear",
+     "drawing": ""
+    },
+    {
+     "label": "Breath",
+     "value": "25",
+     "sound": "Amount of breath noise",
+     "drawing": ""
+    },
+    {
+     "label": "Throat",
+     "value": "1.00",
+     "sound": "Size of the throat",
+     "drawing": ""
+    },
+    {
+     "label": "Glide",
+     "value": "60ms",
+     "sound": "Time to move between vowels",
+     "drawing": ""
+    }
+   ],
+   "rounds": 2,
+   "picks": [
+    {
+     "round": 1,
+     "result": "rejected",
+     "variant": null,
+     "reason": "More iterations visually: five new, unique variants. The owner liked v5's look but couldn't tell what it was.",
+     "at": "2026-11-06T12:27:05"
+    }
+   ]
+  },
+  {
+   "id": "wires",
+   "name": "Wires",
+   "kind": "Drum",
+   "from": "concept",
+   "what": "Makes the sound of a snare drum.",
+   "art": "wires.svg",
+   "controls": [
+    {
+     "label": "Wires",
+     "value": "13",
+     "sound": "Amount of rattle",
+     "drawing": "Number of wires",
+     "ends": [
+      {
+       "art": "wires-1-low.svg",
+       "value": "3"
+      },
+      {
+       "art": "wires-1-high.svg",
+       "value": "20"
+      }
+     ]
+    },
+    {
+     "label": "Shell",
+     "value": "39",
+     "sound": "Depth of the sound",
+     "drawing": "The drum gets deeper",
+     "ends": [
+      {
+       "art": "wires-2-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "wires-2-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Throw",
+     "value": "19",
+     "sound": "Whether the wires touch the drum",
+     "drawing": "The lever moves down",
+     "ends": [
+      {
+       "art": "wires-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "wires-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Loose",
+     "value": "00",
+     "sound": "Length of the rattle",
+     "drawing": "The wires get wavy",
+     "ends": [
+      {
+       "art": "wires-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "wires-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  },
+  {
+   "id": "zipper",
+   "name": "Zipper",
+   "kind": "Synth",
+   "from": "concept",
+   "what": "A synth that makes one pulse for each tooth on a zipper.",
+   "art": "zipper.svg",
+   "controls": [
+    {
+     "label": "Open",
+     "value": "54",
+     "sound": "",
+     "drawing": "The zipper opens further",
+     "ends": [
+      {
+       "art": "zipper-1-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "zipper-1-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Teeth",
+     "value": "18",
+     "sound": "Number of pulses",
+     "drawing": "Number of teeth",
+     "ends": [
+      {
+       "art": "zipper-2-low.svg",
+       "value": "9"
+      },
+      {
+       "art": "zipper-2-high.svg",
+       "value": "30"
+      }
+     ]
+    },
+    {
+     "label": "Spread",
+     "value": "50",
+     "sound": "",
+     "drawing": "The two sides move further apart",
+     "ends": [
+      {
+       "art": "zipper-3-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "zipper-3-high.svg",
+       "value": "99"
+      }
+     ]
+    },
+    {
+     "label": "Bite",
+     "value": "39",
+     "sound": "Sharpness of each pulse",
+     "drawing": "The teeth get longer",
+     "ends": [
+      {
+       "art": "zipper-4-low.svg",
+       "value": "00"
+      },
+      {
+       "art": "zipper-4-high.svg",
+       "value": "99"
+      }
+     ]
+    }
+   ],
+   "rounds": 0,
+   "picks": []
+  }
+ ]
+}

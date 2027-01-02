@@ -36,6 +36,8 @@ import '../css/operator.css';
 import '../css/minty.css';
 // The Smith product page: its full-width sections and green accent.
 import '../css/smith.css';
+// The Operator Design pages: always dark, laid out like a printed manual.
+import '../css/operator-design.css';
 
 // The progressive enhancers query the DOM, so they use ready() rather than
 // assuming DOMContentLoaded is still ahead of them. They used to be imported
