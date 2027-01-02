@@ -280,7 +280,7 @@ export function metaFor(route, content) {
     const p = find(content.products, b);
     return page(p?.title, p?.note);
   }
-  if (a === 'enjoying') return page(b ? `Enjoying, page ${b}` : 'Enjoying');
+  if (a === 'enjoying') return page(b ? `Favorites, page ${b}` : 'Favorites');
   if (KIND_LABELS[a]) {
     if (!b) return page(KIND_LABELS[a]);
     const e = find(content[a], b);

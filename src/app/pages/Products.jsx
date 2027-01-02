@@ -43,10 +43,9 @@ export function ProductsIndex() {
       <div className="container--narrow section">
         <header className="page-header page-header--left">
           <span className="kicker">Products</span>
-          <h1>Things I’m into</h1>
+          <h1>Products I use</h1>
           <p className="lead">
-            A small list of products I keep coming back to. Each links out to where you
-            can find it.
+            Products I own and use, each with a link to where it’s sold.
           </p>
           <FeedLink href="/products/feed.xml" label="products" />
         </header>

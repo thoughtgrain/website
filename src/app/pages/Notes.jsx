@@ -14,8 +14,7 @@ export default function Notes() {
           <span className="kicker">Notes</span>
           <h1>Notes</h1>
           <p className="lead">
-            Short thoughts and unfinished fragments. Published as they happen, mostly
-            unedited. If an essay is a paragraph, a note is a sentence.
+            Short posts about what I’m working on, newest first.
           </p>
           <FeedLink href="/notes/feed.xml" label="notes" />
         </header>

@@ -16,14 +16,14 @@ const META = {
   essays: {
     kicker: 'Essays',
     heading: 'Essays',
-    dek: 'Long-form writing. Published slowly, revised often. The ones I’d still send to a friend.',
+    dek: 'Long articles about design, accessibility and building software.',
     empty: 'No essays yet.',
     kindLabel: 'essays',
   },
   studies: {
     kicker: 'Studies',
     heading: 'Studies',
-    dek: 'Short, investigated pieces. Each one answers a specific question, usually with a small data set and a stronger opinion than the data deserves.',
+    dek: 'Short research articles. Each one answers one question, usually with a small data set.',
     empty: 'No studies yet.',
     kindLabel: 'studies',
   },
