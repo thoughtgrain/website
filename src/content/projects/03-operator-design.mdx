@@ -1,7 +1,7 @@
 ---
 slug: operator-design
 title: "Operator design"
-summary: "A visual language generator for the OP-XY: an MCP server that AI agents use to draw screens in one consistent style. This case study covers each change I made to the workflow, what was going wrong before it, and what the records show afterwards."
+summary: "I wanted AI agents to help design OP-XY screens that look like they belong on the OP-XY. This case study covers what I wanted to build and why, what I learned from Teenage Engineering’s own screens, and the reason for each choice I made."
 kind: "Project"
 category: "Design"
 layout: "operator"
@@ -19,198 +19,157 @@ sdk: "https://github.com/etcetc000/open-xy"
 demo: "operator-design-demo"
 ---
 
-<Dropcap text="The OP-XY is a portable synthesizer with a screen 480 pixels wide and 220 pixels tall. The screen shows eight shades of grey. A machine built with the open-xy SDK can draw its own graphics on it. This page explains the process and the MCP server I built to design those graphics with an AI agent." />
+<Dropcap text="I wanted to build a guide that an AI agent could use to design screens for the OP-XY, and have those screens look like they belong there. The OP-XY is a portable synthesizer made by Teenage Engineering, and its own screens have a clear style. A project called open-xy lets anyone add new machines to it, with their own drawings. This page explains what I was trying to do, and why I made each choice." />
 
-## What a machine screen shows
+## What I wanted to build and why
 
-On the OP-XY, a machine is a synth, an effect, or a player that sends notes to another track. When you select a machine, the screen shows that machine's page. The built-in pages by Teenage Engineering draw the thing you are editing: the drum page draws the drum, and the filter page draws the filter curve. When you turn a knob, part of the drawing moves, and the distance it moves roughly matches how much the sound changed.
+On the OP-XY, a machine is a synth, an effect, or a player that sends notes to another track. When you select one, the screen shows its page. On the built-in synth pages, the sound is drawn as an object, and the knobs change that object.
 
-A machine ported from a Eurorack module can have no drawing. In that case, its page shows four parameter names and four values in the header, and the rest of the screen is empty. It works, but it looks like a spreadsheet next to the built-in pages.
+[open-xy](https://github.com/etcetc000/open-xy) is a separate project that lets people build their own machines. Each one can draw its own page, or show only four names and four values. A page with only names and values works, but it looks like a spreadsheet next to the built-in ones. A page with its own drawing can look like anything, including something that belongs to a different instrument.
 
-I use the same brief for every screen. Find the one object the sound acts on. Draw it in the device's greys. Make every knob move something visible, in proportion to the change in sound.
+open-xy also keeps adding new things a screen can do. That gave me the question behind this project: **as open-xy allows more, how can a new screen use it and still feel like the OP-XY?**
 
-<ScreenCells machine="kiln" cells="rest,playing" caption="Kiln models a struck ceramic bowl. The glaze control shortens the ring, and the crack control detunes it. Left: at rest. Right: while a note is playing. The drawing uses eight greys on black." />
+I had four goals:
 
-An agent draws most of the candidates, and there are thirty screens. Without specific instructions, it draws the same few subjects. In the first pass over all thirty machines, 27 of the 150 ideas involved an orbit, a planet or a star chart. Some of that was my fault, because I had put "star atlas" on the list of drawing styles and was then surprised by stars.
+1. **Learn from the screens that are already there.** Find the patterns in Teenage Engineering's own pages, and write them down as rules with reasons.
+2. **Give those rules to an AI agent in a form it has to follow.** I wanted it to generate new drawings, and to be guided and checked while it did.
+3. **Use new open-xy features only where they fit the OP-XY's style.** A feature being available isn't a reason to use it.
+4. **Give every machine its own drawing.** The screens should match in style, not in subject.
 
-A style guide was not going to fix that, so I wrote rules that a program can check. Then I changed the rules each time the records showed they were wrong. This page covers what I changed, why, and what happened next.
+This is a passion project. Teenage Engineering isn't involved and hasn't endorsed it.
 
-## Display limits and drawing rules
+## What I learned from Teenage Engineering's screens
 
-The device sets fixed limits on contrast, text size, shapes and redraw rate.
+I went through the built-in synth pages one at a time and wrote down what they have in common. Then I checked my own rules against them.
 
-<GreyRamp caption="The OP-XY's grey ramp, with each grey's contrast against the black screen. Text needs 4.5:1, so the darkest grey I use for text is #7d7d7d. Parts that carry meaning need 3:1. Darker greys are used only for backgrounds, meshes and fills." />
+| What their screens do | The rule I use |
+| --- | --- |
+| Each synth gets one object, chosen for what the sound does. One bends a beam of light through a prism and lenses. Another walks a slinky down some stairs. | One subject per screen. It has to come from this machine's sound or name. |
+| The controls are parts of the object, such as the angle of the beam. | Each control changes one part of the drawing, and no two controls change the same thing. |
+| A few greys, and strong contrast only where you need to look. | Eight greys. Exactly one part is the brightest. |
+| Important lines are about 2 pixels thick. | Three line weights, with the thickest for the subject. |
+| Most of the screen is black. | At least 40% of the area below the header stays black. |
+| Names and values are in the header. | No text or numbers in the drawing. |
+| The filter page uses diagonal lines for the part of the sound it removes. | Use diagonal lines for anything that's off or out of range, not a lighter grey. |
 
-- Text is at least 8 pixels tall. The font is one I cannot legally install on my laptop, so I cannot measure it there.
-- A drawing is made of bound shapes with at most 64 points each. Only a few of them can change outline.
-- The device can redraw about twenty nodes per frame before the frame rate drops.
-- Nothing moves at rest. When no note is playing, the screen is a still picture.
+I use the patterns, not the pictures. The prism and the slinky are theirs, so every machine here needs its own object.
 
-I wrote these limits down before I built any tools. Each number links to the line in [open-xy](https://github.com/etcetc000/open-xy)'s documentation that it came from, pinned to a commit. It takes longer, but months later I can tell which rules come from the device and which ones I made up.
+One of their screens breaks several of these rules. Dissolve, a noise synth, fills the whole screen with small squares. It works because noise has no mechanism to draw, so the screen shows its texture. That's why most of my rules are defaults. You can break one if you say why.
 
-I documented three more things the same way:
+<ScreenCells machine="kiln" cells="rest,playing" caption="Kiln, one of my screens, models a struck ceramic bowl. It has one object, one brightest part, and no text below the header. Left: at rest. Right: while a note is playing." />
 
-- **The process.** It has nine phases, and each phase has a check that must pass before the next one starts.
-- **Patterns.** These are layouts that have worked on this screen, such as a section drawing, a diagram beside a trace, or a stack in depth.
-- **Drawing rules.** Use one drawing language and three line weights. Make exactly one element the brightest. Put no text in the picture.
+## Using new open-xy features without losing the style
 
-The server reads these documents, runs the checks they describe, and controls changes to them.
+open-xy keeps adding new things a screen can do. They're there for new synths, effects and note players, and the guide covers how to use them.
 
-## The workflow changes, in order
+One rule applies to all of them: **open-xy decides what the device can do, and the OP-XY's own look decides what belongs on a screen.** So screens are still grey, the header stays where it is, and extra detail goes into one subject instead of adding more. The question is always the same. Does this help one drawing explain the sound, or does it only put more on the screen?
 
-1. **31 October: measure what each knob changes.** I couldn't see what some of them did. A tool now measures how much of the screen each control changes, and the first screen was redrawn with larger movements.
-2. **2 November: five variants, with directions given out first.** Three ideas kept coming back as one idea and two weak ones. With five, I picked from 12 of the first 27 passes I reviewed.
-3. **6 November: directions from the machine's own idea.** The drawings could have belonged to any machine, because the directions came from a list of layouts. After the change, I picked from 12 of the next 14.
-4. **7 November: drawings instead of descriptions.** An agent could stop after writing five ideas. Now a pass can't close until all five are drawn.
-5. **17 November: choose at full size, with working knobs.** I had been choosing from pictures the chat app had resized. This one is too new to measure.
+## Why I made it an MCP server
 
-The next sections describe each change, starting with the screen that showed me I needed them.
+An MCP server gives an AI agent a set of tools it can call. I could have written a style guide and asked the agent to read it. I started that way, and it wasn't enough, because an agent can read a rule, follow it loosely, and report that it's done.
 
-## The first screen: ten rounds
+With a server, some rules can't be skipped. The agent asks for a set of directions, submits its drawings, and gets them back if they don't pass. It can't choose the final drawing or change the rules.
 
-Toro was the first machine, a synth with a wavefolder. Its screen took ten rounds in one day, before there was a server.
+It also means the guide works in more than one app. The same rules and checks run in Claude Code, Claude Desktop, Codex, LM Studio and Ollama. [The server and all its documents are on GitHub](https://github.com/thoughtgrain/operator-design).
 
-The rounds went through a star chart of Taurus, a patent drawing of a mechanical bull, a rock painting, five abstract ideas, five visual styles, and then several rounds of bulls. I spent a long time on bulls. The one that shipped is a field of stacked blocks, and it came from round three.
+I keep two kinds of rules apart. Some come from the device, such as the 480 by 220 pixel screen, and those link to the line in open-xy's documentation they came from. The others are my own choices, and they're marked that way. When open-xy changes, I know which ones to check again.
 
-I learned two things. A good idea can come early and then be forgotten, so the server now saves every round. And hand-drawn animals kept failing on this screen, so the guidelines say to avoid them.
+<GreyRamp caption="The OP-XY's greys, with each one's contrast against black. Text needs 4.5:1, so the darkest grey I use for text is #7d7d7d. Parts that carry meaning need 3:1. The darker greys are only for backgrounds and fills." />
 
-## Why each pass has five variants
+## Why each round has five drawings
 
-The first version of the process asked for two or three ideas. What came back was usually the first idea, plus two weak ones that made the first look good.
+My first version asked for two or three ideas. I usually got one real idea and one or two weak ones that made it look good.
 
-Every design pass now produces exactly five variants, and each one must be a different idea rather than a small change to another. Five include directions I would not have tried. Five also fit side by side at the device's actual size, so I can compare them directly.
+Now every round has exactly five, and each one has to be a different idea. Five is enough to include something I wouldn't have thought of, and few enough to compare side by side at the real size.
 
-A written rule was not enough, because an agent can follow it loosely and still report that it's done. So on 2 November I moved it into an MCP server. The server is [the repo itself](https://github.com/thoughtgrain/operator-design), exposed as tools that an agent can call.
+The server gives out five directions before anything is drawn. Then it compares every pair. If two drawings are too similar, the weaker one is redone with a new direction. The agent can't drop it and submit four.
 
-`design_pass_start` assigns five directions before anything is drawn. In Claude Code, five designer agents work on them in parallel. Each agent writes only to its own folder and cannot see the other drawings until all five exist.
+They also have to be drawings. At first an agent could write five good descriptions and stop, but a sentence about a bell on a cable doesn't show whether the drawing is clear.
 
-`design_pass_submit` checks the results:
+## Why ideas start from the machine
 
-- Every variant must be a drawn frame that passes the linter, with no words in the picture.
-- Each pair of subjects must differ in at least two of three things: direction, drawing language and wording. Word overlap must be under 0.6.
-- Each pair of rest frames must differ on at least 4% of the pixels in the body of the screen.
+This change improved the results the most, and it came from a mistake.
 
-If two variants are too similar, the pass is marked `needs_revision`, and the weaker one is redone with a new direction. The number of variants cannot drop to four.
+I had collected layouts that worked on this screen, such as a cutaway, a stack or an orbit. The server handed those layouts out as directions. All five drawings were different and passed every check, but they could have belonged to any machine. In the first round for thirty machines, 27 of the 150 ideas had an orbit, a planet or a star chart. Some of that was my fault, because "star atlas" was on my list of drawing styles.
 
-## Directions based on the machine
-
-This change improved the results the most.
-
-At first, the server took its directions from a list of layouts that had worked before: a section drawing, a stack in depth, an orbit, a woven field. It paired each one with a drawing style. Every pass had five different drawings, and all the checks passed.
-
-On 6 November I reviewed the first passes for the thirty machines. I rejected more than I picked, and I wrote down why each time. The reasons kept saying the same thing:
+When I reviewed them, I kept writing the same kind of note:
 
 - Drill: "Be true to the name: an old crank-style hand drill."
 - Gears: "More literal, focused on the gears themselves."
 - Spool: "Draw a spool."
 - Beacon: "Try a lighthouse."
 
-The five were different from each other, and none of them was about the machine. The server had told the agents which layout to use, so they drew layouts. Checking that the five were different could not catch that.
+<ScreenPass machine="drill" pass="01-subject" caption="Drill's first round, with directions taken from my list of layouts. All five passed the checks. I rejected all five." />
 
-<ScreenPass machine="drill" pass="01-subject" caption="Drill's first pass, with directions taken from the list of layouts. All five passed every check. I rejected all five." />
+I'd been copying how good screens are arranged, and missing why they work. Teenage Engineering starts from what the sound does and finds an object for it. So now each direction is a question about the machine. What is the object in its name? What are the moving parts? What does the sound act on, seen close up? What mark does it leave behind?
 
-So I changed where directions come from. Each of the five is now a question about the machine itself:
+The layouts are still in the guide, but only for inspiration.
 
-- The object in its name, drawn literally and well
-- The mechanism: the moving parts, or the thing in your hand
-- The material the sound acts on, seen close up
-- One scene where this happens
-- A cutaway of the object at work
-- The machine's rule, as a physical thing
-- The mark the process leaves behind
+<ScreenPass machine="drill" pass="02-subject" caption="Drill's second round, later the same day. I picked the third one, a carpenter's brace lying on its side." />
 
-The layouts are still in the guidelines. They're listed as inspiration, and the server no longer assigns them.
-
-<ScreenPass machine="drill" pass="02-subject" caption="Drill's second pass, later the same day. I picked v3, a carpenter's brace lying on its side." />
-
-| Measure | From layouts | From the machine |
+| | Starting from layouts | Starting from the machine |
 | --- | --- | --- |
-| Passes I reviewed | 27 | 14 |
-| Passes with a pick | 12 (44%) | 12 (86%) |
+| Rounds I reviewed | 27 | 14 |
+| Rounds with a pick | 12 (44%) | 12 (86%) |
 | Ideas with orbits or star charts | 27 of 150 | 0 of 85 |
 
-This was not a controlled test. The second passes also started from my reasons for rejecting the first, and the same person judged both. Part of the gain belongs to those reasons. That is an argument for writing them down.
+This wasn't a controlled test. Most of the second group also had my notes from the first, and I judged both. Some of the improvement comes from those notes, which is a good reason to write them down.
 
-The change could also go too far. Ants, a player based on ant trails, came back as five drawings of ants, and I rejected it as too literal. Later passes now start with the directions that earlier ones haven't tried.
+It can also go too far. Ants came back as five drawings of ants, and I rejected it for being too literal.
 
-## Drawings instead of descriptions
+## Why each control is measured
 
-A subject pass used to ask for five written candidates. An agent could follow the tools exactly, write five good sentences, and stop.
+On the OP-XY, turning a knob should show you something. open-xy's own guide asks for the same thing: a control should be seen as much as it's heard. If a quiet control moves half the drawing, the screen is misleading. If a strong one moves a small mark, you can't tell what you did.
 
-A written description hides problems. A sentence about a bell hanging on a cable does not show whether the drawing is clear. Since 7 November, every variant must be a finished 480 by 220 frame, and `design_pass_submit` sends back anything else.
+My first screen, for a synth called Toro, had a ticked box next to "each control visibly different". Somebody had checked by looking. I couldn't see what some of the controls did, so I sent it back.
+
+Now I score each control from one to five for how much it changes the sound. A tool draws it at 0, 50 and 100 and measures how much of the screen changed. If it's too little, the drawing has to change. The score can't be lowered to pass.
+
+<ScreenSweep machine="kiln" control="glaze" caption="Kiln's Glaze control at 0, 50 and 100. The glaze line rises up the inside of the bowl. Glaze changes the sound more than Kiln's other controls, so it has to change the drawing the most." />
 
 ## Why a person picks
 
-A person selects the variant. The server records which one, who selected it, and why, and it refuses a selection that has no reason.
+Checks can tell me that a drawing follows the rules. They can't tell me that it's good.
 
-A reviewing agent does rank the five in its notes, which gave me a way to check whether the agent could choose for me. Across the 24 first and second passes that ended in a pick, its top choice matched mine 9 times.
+Toro taught me that too. Its second version passed every check I had, and it still looked like clip art. That's when I added the rules about drawing: one way of drawing for the whole screen, three line weights, no icons. I also added a step where you put the new screen beside a good one and look at both.
 
-Its reasoning was usually good. For Kiln, a struck ceramic bowl, it put a cutaway of the kiln first and called v1 "the most expected picture". That was fair. I picked v1, and the reason on file is that how it interacts is the most interesting piece. The agent judged a still picture. I was thinking about how the mallet would move.
+So a person always makes the choice, and the server won't accept a choice without a reason. A reviewing agent ranks the five in its notes. Across 24 rounds that ended in a pick, its favorite was mine 9 times.
 
-<ScreenPass machine="kiln" pass="02-subject" caption="Kiln's second pass. The reviewing agent ranked v3 first. I selected v1 because of how it would move." />
+Kiln shows the difference. The agent called the first drawing "the most expected picture" and ranked another one higher. I picked the first one, because I could imagine how the mallet would move.
 
-`design_pass_reject` matters as much as selecting. It closes a pass where none of the five worked, and the reason becomes the brief for the next one. Kiln's first pass ended that way.
+<ScreenPass machine="kiln" pass="02-subject" caption="Kiln's second round. The reviewing agent ranked the third drawing first. I picked the first one because of how it would move." />
 
-<ScreenPass machine="kiln" pass="01-subject" caption="Kiln's rejected first pass. All five variants are different directions, and all five passed the linter. None of them is clearly a bowl." />
+Rejecting a round matters as much. My reason becomes the starting point for the next one.
 
-## Choosing at full size, with working knobs
+## Why I choose at full size, with working knobs
 
-Until 17 November, I chose from whatever the chat app showed me. It scaled the pictures however it liked. The process said to judge at the device's real size, but I could not do that in the chat app.
+At first I chose from pictures in a chat app, which changed their size. But a screen is small, and a laptop makes everything look sharper than it will on the OP-XY.
 
-The bench is a local page that fixes this. It shows the five variants side by side at actual size, or one at a time in the same spot, where small differences are easier to see. It can also draw them at the panel's real resolution. A laptop screen makes everything look sharper than an OP-XY will.
+I also had to imagine the movement, and movement is what decided Kiln. So I built a page that shows all five at their real size. Turn one knob, on the page or on a MIDI controller, and all five drawings respond.
 
-Each variant also arrives with its knob positions already drawn. Turn one knob, on screen or on a MIDI controller, and all five redraw. That came directly from picks like Kiln's, where the motion decided it and I'd had to imagine the motion.
+Only one round has used it so far, so I can't say yet whether it changes what I pick.
 
-Only one pass has been through the bench so far, so I can't say yet whether it changes what I pick.
+## Why the rules are hard to change
 
-## Matching visual change to sound change
+If a guide is easy to edit, an agent will edit it to fit the drawing it just made. But the guide does need to learn. When a screen shows that a rule is wrong or missing, an agent can propose a change.
 
-The open-xy guidelines say that a control should be seen as much as it is heard. If a quiet control moves a large part of the drawing, the screen overstates its effect. If a loud control moves only a small mark, the screen understates it.
+One agent writes it. A second checks it against what the device can do. A third asks whether it looks like the OP-XY made it. Then I approve it or I don't, and nothing changes until I do.
 
-Each control uses one visual channel: rotation, position, uniform scale, shape, shade or count. I score each control from one to five for how much it changes the sound, and that score sets how far the drawing must move. Each channel has a minimum:
+It's slow. One proposal took 19 versions. It also showed me that the reviewers had only been given the first 14,000 characters of each change, so they could approve something they hadn't fully read. I fixed that.
 
-- Position: 24 pixels
-- Rotation: 30 degrees
-- Scale: 1.6 times
-- Count: 12 items
-- Shape: 16 pixels of change
+## How it compares with my goals
 
-A change in shade never meets the minimum on its own, because a small change in grey is hard to see on this screen.
+1. **Learning from their screens: done, and still growing.** The patterns are written down with reasons, and anyone can read them.
+2. **Guiding an agent: working.** In the later rounds, I found a drawing I wanted 12 times out of 14. I still make every choice.
+3. **Using new features in the OP-XY's style: in the guide.** It covers them for new synths, effects and note players.
+4. **A different drawing for every machine: working.** Orbits and star charts went from 27 in 150 to none in 85.
 
-I added the measurement because of Toro's first screen. Its review had a ticked box next to "each control visibly different". The check was done by looking. I sent the screen back.
+## See the screens
 
-Now a tool renders each control at 0, 50 and 100, and measures how much of the screen changed. If a control is under its minimum, it goes back one phase and is redrawn with more movement. The score is never lowered to pass the test.
+[The Operator Design page](../../operator-design/) has every machine and every drawing, including the ones I rejected. It also has an API, so an agent can read the same guide without installing anything.
 
-<ScreenSweep machine="kiln" control="glaze" caption="Kiln's glaze control at 0, 50 and 100. The glaze line rises about 40 pixels up the inside of the bowl, and the hatched area grows with it. Glaze has the largest effect on the sound of Kiln's four controls." />
-
-<ScreenSheet machine="kiln" kind="contact" caption="The contact sheet, tiled by the server at 1:1. A person uses it to check that the moving parts do not overlap at their extreme settings. The server cannot check this. Kiln's parts do not overlap." />
-
-## Server tools and setup
-
-The server is written in Python and uses only the standard library, so there are no packages to install. One setup command registers it with Claude Code, Claude Desktop, Codex, LM Studio or Ollama, and merges it into any existing config. The tools are in four groups.
-
-**Reference.** These tools return the guidelines by document and section, search them, and list the categories, the patterns for each category, the device limits, and the library of audited screens. The agent reads the same documents I do, and quotes them when it asks me a question.
-
-**Checks.** These tools wrap scripts I used to run by hand. They lint a definition against the SDK's rules, lint frames against the device's drawing rules, measure visual change, and tile a contact sheet. One new tool renders a frame to a PNG and returns it as an image, so a vision model can check the drawing itself instead of the SVG source.
-
-**Design passes.** These are the start, submit, select and reject tools described above.
-
-**Guideline updates.** When a screen shows that the guidelines need a change, such as a pattern that worked or a problem that keeps coming back, the change goes through a review process. One agent drafts the proposal. A second checks it against the constraints. A third checks that it matches the device's visual style. A script then checks the format, and a person approves it from a terminal. The documents do not change before that approval. The script also rejects any proposal that tries to change the number five.
-
-That sounds slow, and it is. One proposal, a strip that shows where a close-up sits in the whole sample, took 19 revisions. It also turned up a fault in the process. Each reviewer was given the proposed change cut off at 14,000 characters, so a reviewer could approve a change without having seen all of it. Reviewers now get the full text, or a note that says it was cut.
-
-A compact profile has sixteen tools with short descriptions, so it fits in the context window of a small local model. Screens are grey by default. A person can turn on colour in a config file. An agent cannot. Red is always refused, because the device uses it to show recording.
-
-## Demonstration
-
-[The demonstration](../operator-design-demo/) shows Kiln's session step by step, using the files the server wrote, so you do not have to take my word for any of this. It includes the briefs, the five drawings, the pair comparisons, the reviewer's ranking, my decision, and every knob from 0 to 100. It has the same steps for every other machine. Below them is the full set of <ScreensSummary />. Each one is shown at the device's actual size and links to the step that produced it.
+[The demonstration](../operator-design-demo/) follows one machine through each step, using the files the server saved: the directions, the five drawings, the ranking, my decision, and every knob from 0 to 100. Below that is the full set of <ScreensSummary />.
 
 <SeeItWork machine="kiln" href="../operator-design-demo/" />
 
-<ScreenMotion machine="kiln" name="motion" caption="Kiln's motion. When a note plays, the mallet swings down to the rim and back, and the rim vibrates in the bowl's mode shapes. Nothing moves at rest." />
-
-## Pending work
-
-I will add the first audited screens to the library.
-
-The repo can hold more modules, such as sequencing workflows, preset design and sound-design notes. It currently has one module, one process and one server.
+<ScreenMotion machine="kiln" name="motion" caption="Kiln's motion. When a note plays, the mallet swings down to the rim and back, and the rim vibrates. Nothing moves at rest." />
