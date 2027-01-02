@@ -310,13 +310,13 @@ export function FeedFormats() {
   <title>Building with AI still takes work</title>
   <link href="https://example.com/essays/building-with-ai-still-takes-work/" />
   <id>https://example.com/essays/building-with-ai-still-takes-work/</id>
-  <updated>2026-01-01T00:00:00.000Z</updated>
+  <updated>2026-10-11T00:00:00.000Z</updated>
 </entry>`,
     json: `{
   "id": "https://example.com/essays/building-with-ai-still-takes-work/",
   "url": "https://example.com/essays/building-with-ai-still-takes-work/",
   "title": "Building with AI still takes work",
-  "date_published": "2026-01-01T00:00:00.000Z"
+  "date_published": "2026-10-11T00:00:00.000Z"
 }`,
   };
 
