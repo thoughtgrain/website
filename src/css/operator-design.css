@@ -53,6 +53,8 @@
 .od-right { text-align: right; }
 .od-read { font-family: var(--font-serif); font-size: clamp(1.25rem, 1.55vw, 1.4rem); line-height: 1.5; text-wrap: pretty; }
 .od-read > p + p { margin-top: 1em; }
+/* The site's menu bar stays at the top, so a link to a section has to stop below it. */
+.od [id] { scroll-margin-top: 104px; }
 
 /* --- The grid ----------------------------------------------------------- */
 .od-row {
