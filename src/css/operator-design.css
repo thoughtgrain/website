@@ -163,6 +163,12 @@
 .od .od-find { padding-top: 32px; }
 .od .od-results tbody :is(th, td) { padding-block: 16px; }
 .od-results tbody td { white-space: nowrap; font-size: clamp(1.25rem, 1.9vw, 1.6875rem); font-weight: 300; }
+.od-url { font-weight: 400; overflow-wrap: anywhere; }
+.od .od-files { margin-top: 22px; }
+.od-files th:first-child { width: 42%; }
+.od .od-code { margin: 22px 0; padding: 18px 0; overflow-x: auto; border: 0; border-block: 1px solid var(--od-rule); border-radius: 0; background: none; color: var(--od-ink); font: 400 0.9375rem/1.6 var(--font-mono); white-space: pre; }
+.od .od-code code { padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+.od-row--last { padding-bottom: clamp(56px, 7vw, 104px); }
 .od-close-up { border-top: 1px solid var(--od-rule); }
 
 /* On /styles/, where the parts sit inside a narrower light page. */

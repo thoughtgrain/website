@@ -10,6 +10,7 @@
  * (/projects/operator-design-demo/) are separate, and linked from here.
  */
 
+import { Fragment } from 'react';
 import library from '../operator-library';
 import Link from '../Link';
 import { assetUrl } from '../opxy.js';
@@ -31,6 +32,24 @@ function Page({ children }) {
 }
 
 const Missing = () => <main id="main"><div className="container section"><h1>Operator Design</h1><p>The machines are missing from this build.</p></div></main>;
+
+/** Published from the operator-design repo by its own workflow. */
+const API = 'https://thoughtgrain.github.io/operator-design/v1/';
+const API_FILES = [
+  ['index.json', 'The list of files, the totals and when they were built'],
+  ['machines.json', 'Every machine, with its category, controls and picture'],
+  ['machines/drill.json', 'Everything about one machine. Change “drill” to any id in the list'],
+  ['passes.json', 'Every round of five drawings, with what I decided and why'],
+  ['search.json', 'A search index for the machines, rounds and rules'],
+  ['guidelines.json', 'The written rules for drawing a screen'],
+  ['patterns.json', 'Types of drawing, and when to use each one'],
+];
+const API_EXAMPLE = `const api = '${API}';
+const response = await fetch(api + 'machines.json');
+const { machines } = await response.json();
+
+const drums = machines.filter((m) => m.category === 'drum');
+const picture = api + drums[0].image;`;
 
 /** What each drawing shows, for the rounds the main page walks through. */
 const NAMES = {
@@ -66,6 +85,7 @@ export function OperatorDesign() {
           <a href="#machines">All {counts.machines} machines</a>
           <a href="#drawings">All {counts.drawings} drawings</a>
           <a href="#results">Results</a>
+          <a href="#api">API</a>
           <Link to="/projects/operator-design/">Case study</Link>
         </Row>
         <Row>
@@ -173,6 +193,33 @@ export function OperatorDesign() {
           <p className="od-read">An AI reviewer also ranks each set of five. Its first choice matched mine 9 times out of 24, so I still pick every drawing myself. <Link to="/projects/operator-design/">Read the case study</Link></p>
         </div>
       </Row>
+
+      <section aria-labelledby="api">
+        <Intro id="api" title="API">
+          <p>All of this is also available as data, so you can use it in your own website or tool, or point an AI agent at it. It’s free to read, and you don’t need an account or a key.</p>
+          <p>It’s a set of files, not a running server. They’re rebuilt each time I change the project. The API doesn’t draw new screens. For that, run the <a href="https://github.com/thoughtgrain/operator-design/tree/main/mcp">MCP server</a> on your own computer with an AI agent.</p>
+        </Intro>
+        <Row>
+          <h3 className="od-c5">Files</h3>
+          <div className="od-c6 od-end">
+            <p>Every address starts with <strong className="od-url">{API}</strong></p>
+            <table className="od-files">
+              <thead><tr><th scope="col">File</th><th scope="col">What’s in it</th></tr></thead>
+              <tbody>
+                {API_FILES.map(([file, text]) => <tr key={file}><th scope="row"><a href={API + file}>{file.split('/').map((part, i) => <Fragment key={part}>{i > 0 && <>/<wbr /></>}{part}</Fragment>)}</a></th><td>{text}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+        </Row>
+        <Row className="od-row--last">
+          <h3 className="od-c5">Example</h3>
+          <div className="od-c6 od-end">
+            <p>This JavaScript gets every drum machine, then the address of the first one’s picture. Paths inside the files are relative to the address above, so add it to the front.</p>
+            <pre className="od-code" tabIndex="0" aria-label="JavaScript example"><code>{API_EXAMPLE}</code></pre>
+            <p><a href="https://github.com/thoughtgrain/operator-design/tree/main/api">Read the full API documentation</a></p>
+          </div>
+        </Row>
+      </section>
     </Page>
   );
 }
