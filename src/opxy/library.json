@@ -1679,17 +1679,17 @@
     },
     {
      "label": "Pages",
-     "value": "39",
+     "value": "10",
      "sound": "Number of pieces",
      "drawing": "Number of pages",
      "ends": [
       {
        "art": "flipbook-2-low.svg",
-       "value": "39"
+       "value": "4"
       },
       {
        "art": "flipbook-2-high.svg",
-       "value": "39"
+       "value": "15"
       }
      ]
     },
