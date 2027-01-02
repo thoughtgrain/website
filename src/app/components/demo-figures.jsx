@@ -12,6 +12,7 @@
 import { content, contentFileCount, dataFileCount } from '../content.js';
 import { island } from '../islands/island';
 import { routesFor } from '../lib/content-model.js';
+import { BendAroundTitle, DotsDraw, ManyLines, OneLine, PullLine } from './lines';
 import { BuildStepper, EXPLORER_ROUTES, FeedFormats, LoaderCompare, PathResolver, RouteExplorer } from './demos';
 
 export const demoComponents = {
@@ -24,4 +25,9 @@ export const demoComponents = {
   }),
   LoaderCompare: island('demos/LoaderCompare', LoaderCompare),
   FeedFormats: island('demos/FeedFormats', FeedFormats),
+  OneLine: island('lines/OneLine', OneLine),
+  ManyLines: island('lines/ManyLines', ManyLines),
+  BendAroundTitle: island('lines/BendAroundTitle', BendAroundTitle),
+  DotsDraw: island('lines/DotsDraw', DotsDraw),
+  PullLine: island('lines/PullLine', PullLine),
 };

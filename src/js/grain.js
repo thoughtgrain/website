@@ -28,7 +28,9 @@ const RATE = 120, STIFF = 1100, RING = 6.5, HOLD = 16; // steps a second, spring
 const REACH = 38, SPREAD = 105, SPEED = 1900; // px pulled, px wide, px/s a ripple travels along the line
 const PAST = 128; // steps of history each line keeps, so ripples can arrive late further away
 
-const random = (text) => {
+// The four exported here are also used by the figures in the post that explains this file
+// (components/lines.jsx), so the figures can't drift from the home page.
+export const random = (text) => {
   let h = 2166136261;
   for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
   return () => {
@@ -38,19 +40,18 @@ const random = (text) => {
   };
 };
 const clamp = (v) => Math.max(0, Math.min(1, v));
-const smooth = (t) => { const c = clamp(t); return c * c * (3 - 2 * c); };
+export const smooth = (t) => { const c = clamp(t); return c * c * (3 - 2 * c); };
 // Quick to get going, long to come to rest.
-const glide = (t) => { const c = clamp(t); return smooth(1 - (1 - c) ** 1.7); };
+export const glide = (t) => { const c = clamp(t); return smooth(1 - (1 - c) ** 1.7); };
+// How far a line `d` from the middle of a gap of half-height `r` has to move to clear it.
+// sqrt(d² + r²) keeps the lines in order, so no two ever cross.
+export const push = (d, r) => (d < 0 ? -1 : 1) * (Math.sqrt(d * d + r * r) - Math.abs(d));
 
 export function grain(canvas, opts) {
   const g = canvas.getContext('2d');
   let W, H, lines, dots, knot, zones, lead, start = 0, frame = 0, done = false, still = false, measured = '';
   let step = 0, clock = 0, ringing = false, drawn = 0, finest = 3;
   const hand = { x: 0, y: 0, on: false };
-
-  // How far a line `d` from the middle of a gap of half-height `r` has to move to clear it.
-  // sqrt(d² + r²) keeps the lines in order, so no two ever cross.
-  const push = (d, r) => (d < 0 ? -1 : 1) * (Math.sqrt(d * d + r * r) - Math.abs(d));
 
   // The grain at rest. A line picks its side of the knot once, at the middle, so it can't switch.
   const plotY = (line, x) => {

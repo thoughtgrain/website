@@ -254,8 +254,7 @@ export function Colophon() {
           <section className="build-series">
             <h2 className="build-series__heading">How this site was built</h2>
             <p className="build-series__intro">
-              A short series on the rules, the bones, the template engine, the content,
-              and the deploy.
+              Posts that explain how this site is built and published.
             </p>
             <ol className="build-series__list">
               {series.map((p) => (

@@ -1,0 +1,146 @@
+---
+slug: how-the-home-page-lines-work
+kind: "Build series"
+series: "Building this site"
+seriesPart: 7
+title: "How the home page lines work"
+summary: "The home page draws wood grain behind its title, and the lines move when you touch them. This post explains how, in five steps, for anyone new to code."
+date: "01 January 2027"
+read: "7 min"
+tag1: "Build series"
+tag2: "Animation"
+tag3: "For beginners"
+toc:
+  - id: "what-the-animation-does"
+    label: "What the animation does"
+  - id: "step-1-draw-one-curved-line"
+    label: "Step 1: Draw one curved line"
+  - id: "step-2-draw-many-lines"
+    label: "Step 2: Draw many lines"
+  - id: "step-3-make-space-for-the-title"
+    label: "Step 3: Make space for the title"
+  - id: "step-4-let-dots-draw-the-lines"
+    label: "Step 4: Let dots draw the lines"
+  - id: "step-5-make-the-lines-move"
+    label: "Step 5: Make the lines move"
+  - id: "accessibility"
+    label: "Accessibility"
+  - id: "how-the-design-changed"
+    label: "How the design changed"
+  - id: "make-your-own"
+    label: "Make your own"
+---
+
+Open the [home page](/) and watch the title. Small dots appear behind it. They move across the page, and each one draws part of a line. After about four seconds, the lines look like the grain in a piece of wood. If you move your mouse or finger across them, they move like guitar strings.
+
+You don't need to know how to code to read this post. We'll build the animation in five steps, and each step has a small figure you can change.
+
+## What the animation does
+
+The site is called Thought Grain, so I wanted wood grain on the home page. In a plank of wood, the lines run along the plank and bend around each knot. On the home page, the title takes the place of the knot.
+
+The lines aren't a picture or a video. The page draws them with code each time you visit, on something called a canvas. A **canvas** is a blank rectangle on a web page that code can draw on.
+
+## Step 1: Draw one curved line
+
+A computer can't draw a curve "by hand". It needs a rule that says how high the line should be at each point across the page.
+
+A wave is a good rule, because it goes up and down smoothly. In code, the function that makes a wave is called **sine**. You give it a number, and it gives you back a height:
+
+```js
+const y = 26 * Math.sin(x * 0.011);
+```
+
+Here `x` is how far across the page we are, and `y` is the height of the line there. The `26` sets how tall the wave is. The `0.011` sets how wide it is.
+
+One wave looks too regular to be wood. So we add a second, smaller wave to it, and then a third. Try each number here:
+
+<OneLine />
+
+With three waves, the line no longer repeats in a way you'd notice.
+
+## Step 2: Draw many lines
+
+Now we draw the same kind of line again and again, each one a little further down the page.
+
+If every gap is the same size, the result looks like printed stripes. Real wood has uneven gaps. A tree grows faster at some times than others, so some of its rings are wide and some are narrow.
+
+<ManyLines />
+
+The code makes the gaps wider and narrower in turn, and then changes each one by a small random amount.
+
+That random amount comes from the page's title. The code turns the letters of the title into numbers, and uses those numbers every time it needs to choose something. The same title always gives the same pattern, and a different title gives a different one. That's why every page on this site has its own lines.
+
+## Step 3: Make space for the title
+
+If the lines ran straight through the title, it would be hard to read. So each line near the title moves up or down to leave a space.
+
+Move the slider to change the size of the space:
+
+<BendAroundTitle />
+
+Each line asks two questions. Am I above or below the middle of the title? And how close am I? A line above moves up, and a line below moves down. A close line moves a lot, and a distant one hardly moves.
+
+This is the whole rule, and it's the same code the home page uses:
+
+```js
+const push = (d, r) => (d < 0 ? -1 : 1) * (Math.sqrt(d * d + r * r) - Math.abs(d));
+```
+
+`d` is how far the line is from the middle of the title, and `r` is the size of the space. You don't have to follow the maths. The useful part is that two lines can never cross, however big the space gets.
+
+## Step 4: Let dots draw the lines
+
+Everything so far is a still picture. Now we animate it.
+
+An animation is a set of still pictures shown quickly, one after another. The browser can show about 60 each second. Before each one, our code works out where everything should be and draws it all again.
+
+Each line is shared between a few dots. A dot starts in a random place near its line, moves onto the line, and then travels along it. The code draws the line only as far as the dot has reached. Press Play, or move the slider to look at one moment:
+
+<DotsDraw />
+
+The dots don't all move at one speed. Each one starts slowly, speeds up, and slows down before it stops. This is called **easing**, and it makes the movement look more natural.
+
+## Step 5: Make the lines move
+
+When the drawing finishes, you can pull the lines. The code treats each line as if it were on a spring.
+
+A spring follows two rules:
+
+1. The further you pull it, the harder it pulls back.
+2. Friction slows it down a little all the time.
+
+The code works out both rules 120 times a second. When you let go, the line goes back towards its resting place, passes it, and comes back again. Each time, it moves a shorter distance, until it stops.
+
+<PullLine />
+
+On the home page, the movement also spreads along the line. The part you touched moves first, and the parts on each side follow a moment later.
+
+When every line has stopped, the code stops running too. It doesn't use your battery while nothing is moving.
+
+## Accessibility
+
+Movement can distract people, and it can make some people feel ill. So the animation follows a few rules:
+
+- **It's short.** The drawing takes 3.9 seconds and plays once per visit. Web accessibility guidelines say that movement lasting more than five seconds needs a way to pause it.
+- **You can pause it.** A "Pause lines" button on the home page stops the lines from moving when you touch them.
+- **It follows your settings.** If you've told your device to reduce motion, you see the finished lines straight away, and they stay still.
+- **The text stays readable.** The lines are fainter where they pass behind words.
+- **Screen readers ignore it.** The lines are decoration, so there's nothing to read out.
+
+If the code doesn't load at all, you still get the whole page. Only the lines are missing.
+
+## How the design changed
+
+I made this with an AI agent, Claude. I described what I wanted, looked at each version, and said what was wrong with it. These are the changes I asked for.
+
+- **The first version looked like two animations.** The dots moved into place, and then the lines just appeared. I asked for the dots to draw the lines, and that's the version you see now.
+- **The lines took too long to get thin.** They start thick, and I asked for that change to happen sooner.
+- **Tapping the page seemed to change the lines on my phone.** They looked slightly thicker or thinner after a tap. The likely cause was that the canvas and the screen had different numbers of pixels, so the phone was resizing the picture. The code now uses one canvas pixel for each screen pixel.
+- **Only some pages had lines.** It looked strange to have them on the home page and articles but nowhere else. Now every page has the finished pattern, and only the home page has the animation.
+
+## Make your own
+
+If you'd like to try this, start with step 1. Put a `<canvas>` on a page and draw a single wave. Then change one number at a time and see what happens. It's a good way to learn what each part does.
+
+The finished code is in two files: [`grain.js`](https://github.com/thoughtgrain/website/blob/main/src/js/grain.js) draws the lines, and [`grain-page.js`](https://github.com/thoughtgrain/website/blob/main/src/js/grain-page.js) decides which pages get them. Both have comments that explain each part.
