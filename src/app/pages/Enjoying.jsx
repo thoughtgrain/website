@@ -23,27 +23,27 @@ const META = {
   reading: {
     kicker: 'Reading',
     heading: 'Reading list',
-    dek: 'What’s on the shelf, what’s up next, and what I’ve recently finished. Updated when I remember, probably monthly.',
+    dek: 'The book I’m reading now, the ones I plan to read next, and the ones I finished recently. Updated about once a month.',
   },
   music: {
     kicker: 'Music',
-    heading: 'Albums that mattered',
-    dek: 'Not a scrobble feed, a short list of records that earned a permanent hold on my attention. Roughly chronological; lightly annotated.',
+    heading: 'Favorite albums',
+    dek: 'Albums I listen to most, roughly in order of release, with a short note on each.',
   },
   movies: {
     kicker: 'Movies',
-    heading: 'A viewing diary',
-    dek: 'Most recent first. Five-star scale, honestly used. Re-watches marked in the note.',
+    heading: 'Films I’ve watched',
+    dek: 'Most recent first, rated out of five stars. The note says if I’ve seen the film before.',
   },
   podcasts: {
     kicker: 'Podcasts',
-    heading: 'In rotation',
-    dek: 'What’s in the feed. Mostly craft and long-form interviews. I quit podcasts for years, this is the short list I came back to.',
+    heading: 'Podcasts I listen to',
+    dek: 'Mostly long interviews and shows about design and making things.',
   },
   bookshelf: {
     kicker: 'Bookshelf',
-    heading: 'Books that earned a permanent spot',
-    dek: 'Separate from the current reading list. The shelf I carry between moves, books I reach for year after year, and the recent ones I already know I will.',
+    heading: 'Favorite books',
+    dek: 'Books I reread, and recent ones I expect to reread. The reading list has the books I’m reading now.',
   },
 };
 
@@ -449,10 +449,10 @@ export function Enjoying({ route }) {
     <main id="main">
       <div className="container--narrow section">
         <header className="page-header page-header--left">
-          <span className="kicker">Enjoying</span>
-          <h1>Enjoying</h1>
+          <span className="kicker">Favorites</span>
+          <h1>Favorites</h1>
           <p className="lead">
-            Books, records, films, podcasts. The things I keep coming back to, lightly annotated.
+            Books, albums, films and podcasts I like, with a short note on each.
           </p>
         </header>
 
