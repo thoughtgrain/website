@@ -2,31 +2,22 @@
  * NoteList.jsx: the month-grouped notes list.
  *
  * Shared by /notes/ and the homepage, which is why it isn't inside either. A
- * note is either a short text fragment or an image with an optional caption;
- * when it has both, the caption falls back to the text lede, so an image note
- * can still carry a sentence of context.
+ * note with an `image:` shows it under its first sentence. The image is
+ * decorative here, because the sentence is already the link's text. The note's
+ * own page has the full description and the caption.
  */
 
 import Link from '../Link';
-import Html from './Html';
+import { NoteImage } from './NoteImage';
 
 export function NoteItem({ note }) {
-  const alt = note.imageAlt || note.caption || note.title || '';
-  const caption = note.caption || note.lede || '';
-
   return (
-    <li className={`note-item${note.image ? ' note-item--image' : ''}`}>
+    <li className="note-item">
       <span className="note-item__date">{note.date}</span>
       <div>
         <Link to={`/notes/${note.slug}/`} className="note-item__link">
-          {note.image ? (
-            <figure className="note-item__figure">
-              <img src={note.image} alt={alt} width={note.imageWidth} height={note.imageHeight} loading="lazy" decoding="async" />
-              {caption && <Html as="figcaption" className="note-item__caption" html={caption} />}
-            </figure>
-          ) : (
-            <p className="note-item__body">{note.lede}</p>
-          )}
+          <p className="note-item__body">{note.lede}</p>
+          {note.image && <NoteImage note={note} className="note-item__image" />}
         </Link>
         {note.context && <div className="note-item__context">{note.context}</div>}
       </div>

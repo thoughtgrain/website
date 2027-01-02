@@ -8,6 +8,7 @@
 
 import { content } from '../content.js';
 import Link from '../Link';
+import { NoteImage } from '../components/NoteImage';
 import { mdxComponents } from '../components/mdx';
 
 const RELATED_COUNT = 3;
@@ -27,7 +28,7 @@ export default function Note({ route }) {
       <article id={note.slug} className="container--narrow section note-reader">
         <Link className="btn btn--link reader__back" to="/notes/">
           <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12,19 5,12 12,5" /></svg>
-          <span className="reader__back-label">All notes</span>
+          <span className="reader__back-label">Notes</span>
         </Link>
 
         <header className="note-reader__head">
@@ -40,13 +41,13 @@ export default function Note({ route }) {
         </header>
 
         <div className="note-reader__body prose">
+          {note.lede && <p className="note-reader__lede">{note.lede}</p>}
           {note.image && (
             <figure className="note-reader__figure">
-              <img src={note.image} alt={note.imageAlt} width={note.imageWidth} height={note.imageHeight} loading="lazy" decoding="async" />
+              <NoteImage note={note} alt={note.imageAlt} />
               {note.caption && <figcaption className="note-reader__caption">{note.caption}</figcaption>}
             </figure>
           )}
-          {note.lede && <p className="note-reader__lede">{note.lede}</p>}
           <note.Body components={mdxComponents} />
           <hr className="note-reader__rule" />
           <p className="note-reader__sign">

@@ -184,7 +184,8 @@ export function collectTags(items) {
 export function routesFor(content) {
   const routes = ['/'];
 
-  routes.push('/notes/');
+  // No note can use the slug "archive": that's the list of all of them.
+  routes.push('/notes/', '/notes/archive/');
   content.notes.forEach((n) => routes.push(`/notes/${n.slug}/`));
 
   ['essays', 'studies'].forEach((dir) => {
@@ -268,6 +269,7 @@ export function metaFor(route, content) {
 
   if (a === 'notes') {
     if (!b) return page('Notes');
+    if (b === 'archive') return page('All notes', 'Every note by title, newest first.');
     const n = find(content.notes, b);
     return page(n?.title, n?.lede);
   }

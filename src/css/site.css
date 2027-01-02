@@ -420,31 +420,16 @@ body::after {
   padding-top: 4px;
 }
 .note-item__body { margin: 0; font-size: 15.5px; line-height: 1.6; max-width: 56ch; color: var(--fg); transition: color var(--dur-fast) var(--ease-out); }
-.note-item__figure {
-  margin: 0;
-  width: 100%;
-  max-width: 480px;
-  display: flex; flex-direction: column; gap: 10px;
-}
-.note-item__figure img {
+.note-item__image {
   display: block;
   width: 100%;
-  max-width: 100%;
+  max-width: 420px;
   height: auto;
-  aspect-ratio: auto;
+  margin: 14px 0 4px;
+  border: 1px solid var(--border);
   border-radius: var(--r-3);
   background: var(--bg-sunken);
 }
-.note-item__caption {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: var(--fg-muted);
-  max-width: 56ch;
-}
-.note-item__link:hover .note-item__caption,
-.note-item__link:focus-visible .note-item__caption { color: var(--accent); }
 .note-item__link { display: block; color: inherit; border-radius: 4px; text-decoration: none; }
 .note-item__link:hover, .note-item__link:focus-visible { text-decoration: none; }
 .note-item__link:hover .note-item__body,
@@ -1835,9 +1820,22 @@ card-level link: underline the title on hover/focus */
    is now a no-op (kept so the build doesn't strip the class attribute). */
 .marginalia--rotated { transform: none; }
 
-/* Notes index "older notes in the archive" closing line */
+/* The archive: a date and a title per row */
+.note-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: var(--s-5);
+  align-items: baseline;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+}
+.note-row:first-child { border-top: 0; padding-top: 0; }
+.note-row a { color: var(--fg); font-size: 17px; line-height: 1.5; text-decoration: none; }
+.note-row a:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+/* The button to the archive, below the newest notes */
 .notes-archive-line {
-  color: var(--fg-subtle);
+  max-width: none;
   text-align: center;
   margin-top: 40px;
 }
