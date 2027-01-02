@@ -67,7 +67,7 @@ const ROUTES = [
 ];
 
 /**
- * @param {string} route e.g. "/notes/your-first-note/"
+ * @param {string} route e.g. "/notes/a-screen-designer-that-cannot-pick/"
  * @returns {Function} A React component.
  */
 export function pageFor(route) {

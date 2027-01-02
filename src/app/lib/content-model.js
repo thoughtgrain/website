@@ -13,6 +13,8 @@
  * and this module only ever touches metadata.
  */
 
+import { toIsoDate } from './dates.js';
+
 /** Reading entries carry a machine `status`; this is its display form. */
 const READING_STATUS_LABEL = { now: 'Now reading', next: 'Queued', done: 'Finished' };
 
@@ -133,6 +135,11 @@ export function buildContent(moduleMap, jsonMap = {}) {
   Object.values(seriesGroups).forEach((g) => g.sort((a, b) => (a.seriesPart || 0) - (b.seriesPart || 0)));
 
   // --- notes ---------------------------------------------------------------
+  // Newest first, by date. Every other collection is in filename order, but notes
+  // are a feed: sorting them by name would mean renumbering every file to add
+  // one at the top. On the same day, the higher-numbered file is the newer one.
+  notes.reverse().sort((a, b) => toIsoDate(b.date, b.month).localeCompare(toIsoDate(a.date, a.month)));
+
   const notesGroups = [];
   const byMonth = {};
   notes.forEach((n) => {

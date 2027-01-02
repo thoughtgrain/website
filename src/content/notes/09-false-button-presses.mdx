@@ -1,0 +1,12 @@
+---
+slug: false-button-presses
+date: "Dec 24"
+month: "December 2026"
+title: "Magpie changed pages by itself"
+context: "Magpie, bug fix"
+lede: "Magpie kept changing pages when nobody had pressed a button. Hitting a pad shakes the panel, and the device then reports button presses that didn't happen."
+---
+
+I wrote a test that copies the shaking. The old version changed pages for no reason 1,946 times. The new version hasn't done it once in 2.9 million events.
+
+When Magpie ignores a press now, it says so on the screen. I'd rather be told.

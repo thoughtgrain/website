@@ -107,7 +107,7 @@ const baseOf = (route) => {
  * A handful of routes that show different depths, rather than all of them in
  * a radio group.
  */
-export const EXPLORER_ROUTES = ['/', '/about/', '/notes/', '/essays/your-first-essay/', '/projects/cat/code/'];
+export const EXPLORER_ROUTES = ['/', '/about/', '/notes/', '/essays/building-with-ai-still-takes-work/', '/projects/cat/code/'];
 
 /**
  * RouteExplorer: pick a route, see the HTML the build writes for it.
@@ -151,7 +151,7 @@ export function RouteExplorer({ routes = [] }) {
  * if that algorithm changes this figure changes too.
  */
 export function PathResolver() {
-  const froms = ['/', '/notes/', '/essays/your-first-essay/', '/projects/cat/code/'];
+  const froms = ['/', '/notes/', '/essays/building-with-ai-still-takes-work/', '/projects/cat/code/'];
   const tos = ['/', '/notes/', '/essays/', '/feed.xml'];
   const [from, setFrom] = useState('/projects/cat/code/');
   const [to, setTo] = useState('/notes/');
@@ -210,7 +210,7 @@ const phasesFor = (routeCount, fileCount, dataFileCount) => [
   {
     label: 'Write entries',
     body: 'One HTML shell per route, at the path it will be served from. Each carries its own data-route and data-base. Still empty inside.',
-    tree: ['index.html', 'about/index.html', 'notes/your-first-note/index.html', `…${Math.max(routeCount - 3, 0)} more`],
+    tree: ['index.html', 'about/index.html', 'notes/one-color-for-magpie/index.html', `…${Math.max(routeCount - 3, 0)} more`],
   },
   {
     label: 'Bundle',
@@ -285,12 +285,12 @@ export function LoaderCompare() {
       <pre className="demo__code"><code>{isBrowser
         ? `import.meta.glob('../content/**/*.mdx', { eager: true })
 
-// → { '../content/notes/01-your-first-note.mdx': { frontmatter, default } }`
+// → { '../content/notes/10-one-color-for-magpie.mdx': { frontmatter, default } }`
         : `readdirSync(CONTENT, { withFileTypes: true })
   // …then, per file:
   out['../content/' + dir + '/' + file] = { frontmatter, default: null }
 
-// → { '../content/notes/01-your-first-note.mdx': { frontmatter, default } }`}</code></pre>
+// → { '../content/notes/10-one-color-for-magpie.mdx': { frontmatter, default } }`}</code></pre>
       <p className="demo__step-body">
         {isBrowser
           ? 'Vite’s glob, compiled MDX modules, used to render every page.'
@@ -307,16 +307,16 @@ export function FeedFormats() {
 
   const samples = {
     atom: `<entry>
-  <title>Your first essay</title>
-  <link href="https://example.com/essays/your-first-essay/" />
-  <id>https://example.com/essays/your-first-essay/</id>
-  <updated>2026-01-01T00:00:00.000Z</updated>
+  <title>Building with AI still takes work</title>
+  <link href="https://example.com/essays/building-with-ai-still-takes-work/" />
+  <id>https://example.com/essays/building-with-ai-still-takes-work/</id>
+  <updated>2026-10-11T00:00:00.000Z</updated>
 </entry>`,
     json: `{
-  "id": "https://example.com/essays/your-first-essay/",
-  "url": "https://example.com/essays/your-first-essay/",
-  "title": "Your first essay",
-  "date_published": "2026-01-01T00:00:00.000Z"
+  "id": "https://example.com/essays/building-with-ai-still-takes-work/",
+  "url": "https://example.com/essays/building-with-ai-still-takes-work/",
+  "title": "Building with AI still takes work",
+  "date_published": "2026-10-11T00:00:00.000Z"
 }`,
   };
 

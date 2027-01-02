@@ -1,0 +1,80 @@
+---
+slug: building-with-ai-still-takes-work
+kind: Essay
+title: "Building with AI still takes work"
+summary: "AI doesn't turn one sentence into finished software. I spend less time on setup now, and more time reading code, writing prompts and testing how things feel to use."
+date: "11 October 2026"
+read: "4 min"
+tag1: "Building with AI"
+tag2: "Process"
+tag3: "Accessibility"
+toc:
+  - id: "one-prompt-isnt-enough"
+    label: "One prompt isn't enough"
+  - id: "what-i-spend-my-time-on"
+    label: "What I spend my time on"
+  - id: "find-the-cause-before-you-fix-the-bug"
+    label: "Find the cause before you fix the bug"
+  - id: "more-ideas-get-built"
+    label: "More ideas get built"
+  - id: "start-with-one-idea"
+    label: "Start with one idea"
+---
+
+## One prompt isn't enough
+
+You may have heard that AI can turn an idea into finished software from one sentence. You type what you want, you wait a moment, and it's done.
+
+I've been building with AI tools for a while now, and my days don't look like that. I ask for something, I look at what comes back, I squint at it, and I try again. I do that many times a day.
+
+Building software still takes a lot of work, but it's different work. That difference matters, because it lets more of us build things.
+
+## What I spend my time on
+
+I spend most of my time on three things: reading code, writing prompts, and improving how the result works for people.
+
+**Reading code.** The first draft arrives fast. Then I read it, line by line. I read it the way I'd read a pull request from a new teammate who is very confident and sometimes wrong. Most of it is fine. Some of it does something I never asked for, and I only catch that because I read every line.
+
+**Writing prompts.** I write a prompt, run it, and notice that the model ignored one of my rules. So I state the rule more clearly. Now the model follows it everywhere, including places where it doesn't belong. So I explain *why* the rule exists, and then it handles cases I never mentioned. I keep having to relearn that last step. A rule tells the model what to do. A reason helps it decide what to do in the cases you forgot.
+
+**Improving how it works for people.** The interfaces that AI makes usually work, but that doesn't make them good. The focus ring is missing. The contrast is a little too low. The buttons are in an order that makes sense in the code but not to a person. A screen reader announces an error message before the field it belongs to. I only find these problems when I use the thing myself. I tab through it, turn on VoiceOver, and try to use it the way someone else would.
+
+## Find the cause before you fix the bug
+
+AI is very good at making an error message go away. That isn't always the same as fixing the bug.
+
+Here's a small example. I had a form that sometimes wouldn't submit. I asked for a fix, and the AI put a `try/catch` around the code that submits the form. A `try/catch` catches an error, so the error stopped appearing in the console. The form still didn't submit.
+
+The real cause was two updates happening at the same time and interfering with each other. The error message was the only clue I had, and the "fix" had hidden it.
+
+So now I ask *why is this happening* before I ask *fix this*. I ask the model to do three things:
+
+1. Add logging, so we can see what the code is doing.
+2. Help me make the bug happen again.
+3. Explain what it thinks the cause is.
+
+Then I compare its explanation with what I see. Once I know the cause, the fix is often one line, and I understand it well enough to trust it.
+
+I do the same with tests. I describe the bug, write a test for it, and check that the test fails before I change anything. If I skip that step, I don't know whether the fix worked.
+
+## More ideas get built
+
+This is the part that makes the work worth it for me.
+
+Most of us keep a list of ideas somewhere. Mine is in a notes app. It has a tool I wished my team had, a visualization of something I'm curious about, and a tiny app for a friend.
+
+Each idea used to take hours before I could even tell whether it was any good. I'd spend a weekend learning a new framework, or an afternoon fighting with the build setup. By then I'd lost interest, so the ideas stayed on the list.
+
+With AI, the setup takes much less time. I still have to work, but I get to spend that time on better questions. What should this do? Who is it for? How should it feel to use?
+
+That's the fun part, and it's the part I wanted to do in the first place. It helps other people too:
+
+- A designer can hand someone a working prototype instead of a picture of one.
+- An accessibility specialist can build a checker for their own component library.
+- Someone with half an idea can find out in a few evenings whether it works.
+
+## Start with one idea
+
+If there's an idea in your notes app, pick one and try it. Expect real work, and expect the first version to be wrong. Each time you build it, test it and fix it, you'll learn something about the problem that you didn't know when you started.
+
+The AI won't decide what to build, or whether the result is good. You still do that, and now you can try more ideas while you do it.
