@@ -124,7 +124,8 @@ const machines = (Array.isArray(list) ? list : list.machines).filter((m) => m.or
     entry.art = `${m.id}.webp`;
   }
   entry.controls = words.controls.map((c, i) => {
-    const shown = header.find((h) => h.name && c.label.toLowerCase().startsWith(h.name.toLowerCase().slice(0, 4))) || header[i] || {};
+    const shown = header.find((h) => h.name.toLowerCase() === c.label.toLowerCase())
+      || header.find((h) => h.name && c.label.toLowerCase().startsWith(h.name.toLowerCase().slice(0, 4))) || header[i] || {};
     const files = concept ? [`c${i + 1}-000.svg`, `c${i + 1}-100.svg`] : [`${c.label.toLowerCase()}-0.svg`, `${c.label.toLowerCase()}-100.svg`];
     const ends = files.map((f) => findSvg(frames, f));
     const control = { ...c, value: c.value || shown.value || '' };
