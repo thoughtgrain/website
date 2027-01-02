@@ -2427,3 +2427,21 @@ card-level link: underline the title on hover/focus */
   font-family: var(--font-body); font-size: 14px; line-height: 1.5;
   color: var(--fg-muted);
 }
+
+/* ============ FIGURES: HOW THE HOME PAGE LINES WORK ============ */
+.lines-demo__picture { display: block; width: 100%; height: auto; margin: 4px 0 0; overflow: hidden; }
+.lines-demo__line, .lines-demo__strong, .lines-demo__faint, .lines-demo__axis { fill: none; stroke: currentColor; stroke-linecap: round; }
+.lines-demo__line { stroke-width: 1.2; }
+.lines-demo__strong { stroke-width: 2.4; }
+.lines-demo__faint { stroke: var(--accent); stroke-width: 1.4; opacity: 0.75; }
+.lines-demo__axis { stroke: var(--border-strong); stroke-width: 1; }
+.lines-demo__dot { fill: var(--accent); }
+.lines-demo__title { fill: currentColor; font-family: var(--font-display); font-size: 46px; }
+.lines-demo__small { fill: var(--fg-muted); font-family: var(--font-mono); font-size: 13px; }
+.lines-demo__controls { display: flex; flex-wrap: wrap; align-items: end; gap: 4px 20px; margin-bottom: 12px; }
+.lines-demo__controls .demo__choice { margin: 0; }
+.lines-demo__slider { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-bottom: 10px; flex: 1 1 300px; }
+.lines-demo__slider .demo__legend { margin: 0; }
+.lines-demo__slider input { flex: 1 1 160px; min-width: 0; height: 32px; accent-color: var(--accent); }
+.lines-demo__slider output { min-width: 11ch; }
+@media (max-width: 560px) { .lines-demo__small { font-size: 22px; } .lines-demo__line { stroke-width: 1.8; } .lines-demo__strong { stroke-width: 3.4; } }

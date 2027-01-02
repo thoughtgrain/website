@@ -25,6 +25,7 @@ import { IslandTree } from './island';
 // Extensionless on purpose: CodePen compiles .jsx to .js before Vite runs.
 const GROUPS = {
   demos: () => import('../components/demos'),
+  lines: () => import('../components/lines'),
   minty: () => import('../components/minty/live'),
 };
 
