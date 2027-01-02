@@ -14,7 +14,7 @@
       "label": "Writing",
       "items": [
         { "label": "Notes",   "href": "notes/",   "note": "Fragments",      "enabled": true  },
-        { "label": "Essays",  "href": "essays/",  "note": "The long ones",  "enabled": false },
+        { "label": "Essays",  "href": "essays/",  "note": "The long ones",  "enabled": true },
         { "label": "Studies", "href": "studies/", "note": "Small evidence", "enabled": false }
       ]
     },
@@ -23,7 +23,7 @@
       "label": "Making",
       "items": [
         { "label": "Apps",          "href": "apps/",                      "note": "Software you can install", "enabled": false },
-        { "label": "All projects",  "href": "projects/",                  "note": "Everything I’ve made", "enabled": false },
+        { "label": "All projects",  "href": "projects/",                  "note": "Everything I’ve made", "enabled": true },
         { "label": "Code",          "href": "projects/cat/code/",         "note": "Software & libraries", "enabled": false },
         { "label": "Design",        "href": "projects/cat/design/",       "note": "Type, identity, posters", "enabled": false },
         { "label": "Accessibility", "href": "projects/cat/accessibility/","note": "A11y work & tools",     "enabled": false },
