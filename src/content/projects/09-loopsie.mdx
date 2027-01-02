@@ -1,7 +1,7 @@
 ---
 slug: loopsie
 title: "Loopsie"
-summary: "A four-track looper firmware for the original Polyend Tracker. This page covers how the looper fits a panel made for something else, what the first two flashes got wrong, and how I estimate processor load without the hardware."
+summary: "A four-track looper firmware for the original Polyend Tracker. This page covers how the looper uses the Tracker's buttons, what went wrong the first times I installed it, and how I estimate processor load without the hardware."
 kind: "Project"
 category: "Code"
 plate: "cocoa"
@@ -23,9 +23,9 @@ I wrote the plan on 18 December. It ran on a real Tracker by the 24th.
 
 <Screenshot src="loopsie/lanes" alt="Loopsie's Loops page. Four rows, one per loop. Loop 1 is a drum break drawn as a white waveform. Loops 2 to 4 are orange and labelled as effects of loop 1: delay, gate and filter." caption="The Loops page. Here, loops 2, 3 and 4 play loop 1 through their own effects." />
 
-## Fitting a looper to the Tracker's panel
+## Pad and button layout
 
-The Tracker has a grid of pads, twelve across and four down. Loopsie has four loops. So each row of pads is one loop, on every page. I wrote in the plan that this was the one mapping I would never break, because your hand learns that the third row is the third loop.
+The Tracker has a grid of pads, twelve across and four down. Loopsie has four loops. So each row of pads is one loop, on every page. I wrote in the plan that this was the one rule I would never change, because you soon learn that the third row is always the third loop.
 
 The other controls follow three rules from the same plan:
 
@@ -33,7 +33,7 @@ The other controls follow three rules from the same plan:
 - **Recording works without looking.** Record, play, mute and undo are the first four pads in each row.
 - **Every key answers.** A press that does nothing should say that it does nothing.
 
-Later I needed a way to choose part of something: part of a loop, a run of steps, two scenes to move between. Each could have had its own shortcut. I used one rule for all of them. One pad is a place, and two pads held in the same row are everything between them.
+Later I needed a way to choose part of something: part of a loop, a run of steps, two scenes to move between. Each could have had its own shortcut. I used one rule for all of them. Hold one pad to choose one step. Hold two pads in the same row to choose those two and everything between them.
 
 <Screenshot src="loopsie/span" alt="The Loops page while two pads are held. An orange bracket marks the third to fifth eighths of loop 1, and the top of the screen reads Loop 1: eighths 3 to 5." caption="Two pads held in row 1. Loop 1 plays only the part between them." />
 
@@ -41,27 +41,27 @@ A rule like that is only useful if you can remember it. Hold Shift for a moment,
 
 <Screenshot src="loopsie/pads" alt="Loopsie's pad guide: the grid of twelve by four pads, each labelled with what it does on the Note page and, in orange, what it does with Shift held." caption="The pad guide. White is what a pad does. Orange is what it does with Shift." />
 
-## Putting it on a real Tracker
+## Installing it on a Tracker
 
-Before the first flash, I had engine tests and a simulator that runs the whole looper on a computer. All of it passed.
+Before I installed it for the first time, I had engine tests and a simulator that runs the whole looper on a computer. All of it passed.
 
-Getting the file onto the Tracker took two tries. The Tracker only lists update files whose names start with `PolyendTracker`. My first name didn't. My second did, and it was 33 characters long. The update code can only hold 31, so it couldn't find the file and installed the stock firmware from the card instead. That was polite of it.
+Getting the file onto the Tracker took two tries. The Tracker only lists update files whose names start with `PolyendTracker`. My first name didn't. My second did, and it was 33 characters long. The update code can only hold 31, so it couldn't find the file and installed the stock firmware from the card instead. At least it left me with a working Tracker.
 
 Then Loopsie booted, drew its screen, and was silent on every output. The hardware holds the output stage off at start-up, and I had never switched it on. The simulator couldn't have caught that, because it saves the audio before that switch.
 
 The next build hissed. I had pointed the audio chip at its built-in processor without turning the processor on.
 
-The build after that played. None of these were bugs in the looper. They were all in the gap between the simulator and the machine, and that is now the first list I check.
+The build after that played. None of these were bugs in the looper. They were all differences between the simulator and the real hardware. I now check those first.
 
-## Estimating the load before flashing
+## Estimating processor load
 
 The original Tracker has a 180 MHz processor. Loopsie has to fill a block of sound every 2.9 milliseconds. If it takes longer, you hear a click.
 
-I didn't want to find the limit by flashing, listening and guessing. So `make cost` runs the real firmware code in an emulator of the processor and estimates how much of each block it uses. It's a range and not a measurement, because I don't know exactly how fast the Tracker's memory is.
+I didn't want to find the limit by installing each version and listening for clicks. So `make cost` runs the real firmware code in an emulator of the processor and estimates how much of each block it uses. The result is a range, not a measurement, because I don't know exactly how fast the Tracker's memory is.
 
 The first run found four expensive mistakes. One was a number conversion that the processor has no instruction for, so it ran a slow library routine for every sample. With all four fixed, the estimate for four plain loops went from 39% of a block to 18%.
 
-The firmware also watches itself while it runs. When a block gets close to its limit, it cuts back in the order you're least likely to notice: fewer grains first, then fewer resonators, and then whole effects. They come back when there's room.
+The firmware also measures its own load while it runs. When a block gets close to the limit, it turns features down in the order you're least likely to notice: fewer grains first, then fewer resonators, and then whole effects. It turns them back on when the load drops.
 
 Both of these need a real measurement to check them against. There's a log you can switch on that writes the load to the card once a second, with a Mark key to press when you hear a click.
 
