@@ -1,7 +1,7 @@
 ---
 slug: operator-design
 title: "Operator design"
-summary: "An MCP server for designing OP-XY screens. It assigns five design directions per pass, measures how much the results differ, and records which one a person selects."
+summary: "A visual language generator for the OP-XY: an MCP server that AI agents use to draw screens in one consistent style. This case study covers each change I made to the workflow, what was going wrong before it, and what the records show afterwards."
 kind: "Project"
 category: "Design"
 layout: "operator"
@@ -25,13 +25,15 @@ demo: "operator-design-demo"
 
 On the OP-XY, a machine is a synth, an effect, or a player that sends notes to another track. When you select a machine, the screen shows that machine's page. The built-in pages by Teenage Engineering draw the thing you are editing: the drum page draws the drum, and the filter page draws the filter curve. When you turn a knob, part of the drawing moves, and the distance it moves roughly matches how much the sound changed.
 
-A machine ported from a Eurorack module can have no drawing. In that case, its page shows four parameter names and four values in the header, and the rest of the screen is empty. It works. It also looks like a spreadsheet cell in a room full of instruments.
+A machine ported from a Eurorack module can have no drawing. In that case, its page shows four parameter names and four values in the header, and the rest of the screen is empty. It works, but it looks like a spreadsheet next to the built-in pages.
 
 I use the same brief for every screen. Find the one object the sound acts on. Draw it in the device's greys. Make every knob move something visible, in proportion to the change in sound.
 
 <ScreenCells machine="kiln" cells="rest,playing" caption="Kiln models a struck ceramic bowl. The glaze control shortens the ring, and the crack control detunes it. Left: at rest. Right: while a note is playing. The drawing uses eight greys on black." />
 
-An agent draws most of the candidates, and there are thirty screens. In the first few rounds, the agent drew an orrery for a reverb. Five times in a row. A style guide was not going to be enough, so I wrote rules that a program can check.
+An agent draws most of the candidates, and there are thirty screens. Without specific instructions, it draws the same few subjects. In the first pass over all thirty machines, 27 of the 150 ideas involved an orbit, a planet or a star chart. Some of that was my fault, because I had put "star atlas" on the list of drawing styles and was then surprised by stars.
+
+A style guide was not going to fix that, so I wrote rules that a program can check. Then I changed the rules each time the records showed they were wrong. This page covers what I changed, why, and what happened next.
 
 ## Display limits and drawing rules
 
@@ -44,7 +46,7 @@ The device sets fixed limits on contrast, text size, shapes and redraw rate.
 - The device can redraw about twenty nodes per frame before the frame rate drops.
 - Nothing moves at rest. When no note is playing, the screen is a still picture.
 
-I wrote these limits down before I built any tools. Each number links to the line in [open-xy](https://github.com/etcetc000/open-xy)'s documentation that it came from, pinned to a commit. That sounds fussy. It is also how I can tell, months later, which rules come from the device and which ones I made up.
+I wrote these limits down before I built any tools. Each number links to the line in [open-xy](https://github.com/etcetc000/open-xy)'s documentation that it came from, pinned to a commit. It takes longer, but months later I can tell which rules come from the device and which ones I made up.
 
 I documented three more things the same way:
 
@@ -54,47 +56,118 @@ I documented three more things the same way:
 
 The server reads these documents, runs the checks they describe, and controls changes to them.
 
+## The workflow changes, in order
+
+1. **31 October: measure what each knob changes.** I couldn't see what some of them did. A tool now measures how much of the screen each control changes, and the first screen was redrawn with larger movements.
+2. **2 November: five variants, with directions given out first.** Three ideas kept coming back as one idea and two weak ones. With five, I picked from 12 of the first 27 passes I reviewed.
+3. **6 November: directions from the machine's own idea.** The drawings could have belonged to any machine, because the directions came from a list of layouts. After the change, I picked from 12 of the next 14.
+4. **7 November: drawings instead of descriptions.** An agent could stop after writing five ideas. Now a pass can't close until all five are drawn.
+5. **17 November: choose at full size, with working knobs.** I had been choosing from pictures the chat app had resized. This one is too new to measure.
+
+The next sections describe each change, starting with the screen that showed me I needed them.
+
+## The first screen: ten rounds
+
+Toro was the first machine, a synth with a wavefolder. Its screen took ten rounds in one day, before there was a server.
+
+The rounds went through a star chart of Taurus, a patent drawing of a mechanical bull, a rock painting, five abstract ideas, five visual styles, and then several rounds of bulls. I spent a long time on bulls. The one that shipped is a field of stacked blocks, and it came from round three.
+
+I learned two things. A good idea can come early and then be forgotten, so the server now saves every round. And hand-drawn animals kept failing on this screen, so the guidelines say to avoid them.
+
 ## Why each pass has five variants
 
-Try this: ask for three ideas and look at what comes back. Nine times out of ten, I got the first idea plus two weak ones that made the first look good. I did this to myself for weeks before I noticed.
+The first version of the process asked for two or three ideas. What came back was usually the first idea, plus two weak ones that made the first look good.
 
-Every design pass now produces exactly five variants, and each one must be a different idea rather than a small change to another. Five variants include directions I would not have tried. Five also fit side by side at the device's actual size, so I can compare them directly.
+Every design pass now produces exactly five variants, and each one must be a different idea rather than a small change to another. Five include directions I would not have tried. Five also fit side by side at the device's actual size, so I can compare them directly.
 
-When this was only a written rule, it was followed for about a week.
+A written rule was not enough, because an agent can follow it loosely and still report that it's done. So on 2 November I moved it into an MCP server. The server is [the repo itself](https://github.com/thoughtgrain/operator-design), exposed as tools that an agent can call.
 
-## How the server checks a design pass
-
-The MCP server is [the repo itself](https://github.com/thoughtgrain/operator-design), exposed as tools that an agent can call. I built the design-pass tools first, because that was the step where the written rules were not being followed.
-
-`design_pass_start` assigns five directions before anything is drawn. For a subject pass, it takes five angles on the machine's idea (the mechanism, the material, a scene, a cutaway, or the machine's rule drawn as a physical object) and pairs each one with a different way of drawing. It returns five briefs. In Claude Code, five designer agents work on them in parallel. Each agent writes only to its own folder and cannot see the other drawings until all five exist.
+`design_pass_start` assigns five directions before anything is drawn. In Claude Code, five designer agents work on them in parallel. Each agent writes only to its own folder and cannot see the other drawings until all five exist.
 
 `design_pass_submit` checks the results:
 
-- Every variant must be a drawn frame that passes the linter, with no words in the picture. Written proposals are rejected.
-- Each pair of subjects must differ in at least two of three things: angle, drawing language and wording. Word overlap must be under 0.6.
+- Every variant must be a drawn frame that passes the linter, with no words in the picture.
+- Each pair of subjects must differ in at least two of three things: direction, drawing language and wording. Word overlap must be under 0.6.
 - Each pair of rest frames must differ on at least 4% of the pixels in the body of the screen.
 
-If two variants are too similar, the pass is marked `needs_revision`. The weaker variant must then be redone with a new direction. The number of variants cannot drop to four.
+If two variants are too similar, the pass is marked `needs_revision`, and the weaker one is redone with a new direction. The number of variants cannot drop to four.
 
-<ScreenPass machine="kiln" pass="02-subject" caption="Kiln's second subject pass. The five assigned directions were the mechanism, the material, a scene, an exploded view and a cutaway. The server compared ten pairs. I selected v1 because of how it would move, not how it looked at rest." />
+## Directions based on the machine
 
-If that sounds like a lot of paperwork, I thought so too, until I read a pass record back. Each record is one file, stored next to the pictures. It lists every direction, every drawing, the overlap score for every pair, and the final state of the pass.
+This change improved the results the most.
 
-## How a variant is selected
+At first, the server took its directions from a list of layouts that had worked before: a section drawing, a stack in depth, an orbit, a woven field. It paired each one with a drawing style. Every pass had five different drawings, and all the checks passed.
 
-A person selects the variant. The server does not. I want to be clear about that, because it would have been easy to let it.
+On 6 November I reviewed the first passes for the thirty machines. I rejected more than I picked, and I wrote down why each time. The reasons kept saying the same thing:
 
-`design_pass_select` records which variant was selected, who selected it, and why. It refuses a call that has no reason. `design_pass_reject` records that the person rejected all five, and closes the pass. The next pass can then use that reason as its brief. A reviewer can rank the five in the notes, and the notes state that a ranking is not a selection.
+- Drill: "Be true to the name: an old crank-style hand drill."
+- Gears: "More literal, focused on the gears themselves."
+- Spool: "Draw a spool."
+- Beacon: "Try a lighthouse."
 
-Kiln's first subject pass is my favourite example, because I turned the whole thing down. The five variants were a field of glaze tiles, a section with a star chart above it, a modal schematic, an oscilloscope trace, and an orrery of the bowl's modes. I can tell you exactly what I said, because it is in the file: none of the five land, five new unique directions. The second pass, shown above, started from that reason.
+The five were different from each other, and none of them was about the machine. The server had told the agents which layout to use, so they drew layouts. Checking that the five were different could not catch that.
 
-<ScreenPass machine="kiln" pass="01-subject" caption="The rejected pass. All five variants are different directions, and all five passed the linter. None of them is a bowl you would recognise from across the room." />
+<ScreenPass machine="drill" pass="01-subject" caption="Drill's first pass, with directions taken from the list of layouts. All five passed every check. I rejected all five." />
+
+So I changed where directions come from. Each of the five is now a question about the machine itself:
+
+- The object in its name, drawn literally and well
+- The mechanism: the moving parts, or the thing in your hand
+- The material the sound acts on, seen close up
+- One scene where this happens
+- A cutaway of the object at work
+- The machine's rule, as a physical thing
+- The mark the process leaves behind
+
+The layouts are still in the guidelines. They're listed as inspiration, and the server no longer assigns them.
+
+<ScreenPass machine="drill" pass="02-subject" caption="Drill's second pass, later the same day. I picked v3, a carpenter's brace lying on its side." />
+
+| Measure | From layouts | From the machine |
+| --- | --- | --- |
+| Passes I reviewed | 27 | 14 |
+| Passes with a pick | 12 (44%) | 12 (86%) |
+| Ideas with orbits or star charts | 27 of 150 | 0 of 85 |
+
+This was not a controlled test. The second passes also started from my reasons for rejecting the first, and the same person judged both. Part of the gain belongs to those reasons. That is an argument for writing them down.
+
+The change could also go too far. Ants, a player based on ant trails, came back as five drawings of ants, and I rejected it as too literal. Later passes now start with the directions that earlier ones haven't tried.
+
+## Drawings instead of descriptions
+
+A subject pass used to ask for five written candidates. An agent could follow the tools exactly, write five good sentences, and stop.
+
+A written description hides problems. A sentence about a bell hanging on a cable does not show whether the drawing is clear. Since 7 November, every variant must be a finished 480 by 220 frame, and `design_pass_submit` sends back anything else.
+
+## Why a person picks
+
+A person selects the variant. The server records which one, who selected it, and why, and it refuses a selection that has no reason.
+
+A reviewing agent does rank the five in its notes, which gave me a way to check whether the agent could choose for me. Across the 24 first and second passes that ended in a pick, its top choice matched mine 9 times.
+
+Its reasoning was usually good. For Kiln, a struck ceramic bowl, it put a cutaway of the kiln first and called v1 "the most expected picture". That was fair. I picked v1, and the reason on file is that how it interacts is the most interesting piece. The agent judged a still picture. I was thinking about how the mallet would move.
+
+<ScreenPass machine="kiln" pass="02-subject" caption="Kiln's second pass. The reviewing agent ranked v3 first. I selected v1 because of how it would move." />
+
+`design_pass_reject` matters as much as selecting. It closes a pass where none of the five worked, and the reason becomes the brief for the next one. Kiln's first pass ended that way.
+
+<ScreenPass machine="kiln" pass="01-subject" caption="Kiln's rejected first pass. All five variants are different directions, and all five passed the linter. None of them is clearly a bowl." />
+
+## Choosing at full size, with working knobs
+
+Until 17 November, I chose from whatever the chat app showed me. It scaled the pictures however it liked. The process said to judge at the device's real size, but I could not do that in the chat app.
+
+The bench is a local page that fixes this. It shows the five variants side by side at actual size, or one at a time in the same spot, where small differences are easier to see. It can also draw them at the panel's real resolution. A laptop screen makes everything look sharper than an OP-XY will.
+
+Each variant also arrives with its knob positions already drawn. Turn one knob, on screen or on a MIDI controller, and all five redraw. That came directly from picks like Kiln's, where the motion decided it and I'd had to imagine the motion.
+
+Only one pass has been through the bench so far, so I can't say yet whether it changes what I pick.
 
 ## Matching visual change to sound change
 
 The open-xy guidelines say that a control should be seen as much as it is heard. If a quiet control moves a large part of the drawing, the screen overstates its effect. If a loud control moves only a small mark, the screen understates it.
 
-Each control uses one visual channel: rotation, position, uniform scale, shape, shade or count. I score each control from one to five for how much it changes the sound, and that score sets how far the drawing must move. The minimums are numbers, not vibes:
+Each control uses one visual channel: rotation, position, uniform scale, shape, shade or count. I score each control from one to five for how much it changes the sound, and that score sets how far the drawing must move. Each channel has a minimum:
 
 - Position: 24 pixels
 - Rotation: 30 degrees
@@ -104,7 +177,9 @@ Each control uses one visual channel: rotation, position, uniform scale, shape, 
 
 A change in shade never meets the minimum on its own, because a small change in grey is hard to see on this screen.
 
-One server tool renders each control at 0, 50 and 100, and measures how much of the screen changed. If a control is under its minimum, it goes back one phase and is redrawn with more movement. The score is never lowered to pass the test.
+I added the measurement because of Toro's first screen. Its review had a ticked box next to "each control visibly different". The check was done by looking. I sent the screen back.
+
+Now a tool renders each control at 0, 50 and 100, and measures how much of the screen changed. If a control is under its minimum, it goes back one phase and is redrawn with more movement. The score is never lowered to pass the test.
 
 <ScreenSweep machine="kiln" control="glaze" caption="Kiln's glaze control at 0, 50 and 100. The glaze line rises about 40 pixels up the inside of the bowl, and the hatched area grows with it. Glaze has the largest effect on the sound of Kiln's four controls." />
 
@@ -120,9 +195,11 @@ The server is written in Python and uses only the standard library, so there are
 
 **Design passes.** These are the start, submit, select and reject tools described above.
 
-**Guideline updates.** When a screen shows that the guidelines need a change, such as a pattern that worked or a problem that cost me a week, the change goes through a review process. One agent drafts the proposal. A second checks it against the constraints. A third checks that it matches the device's visual style. A script then checks the format, and a person approves it from a terminal. The documents do not change before that approval. The script also rejects any proposal that tries to change the number five.
+**Guideline updates.** When a screen shows that the guidelines need a change, such as a pattern that worked or a problem that keeps coming back, the change goes through a review process. One agent drafts the proposal. A second checks it against the constraints. A third checks that it matches the device's visual style. A script then checks the format, and a person approves it from a terminal. The documents do not change before that approval. The script also rejects any proposal that tries to change the number five.
 
-A compact profile has sixteen tools with short descriptions, so it fits in the context window of a small local model. Screens are grey by default. A person can turn on colour in a config file. An agent cannot, however nicely it asks. Red is always refused, because the device uses it to show recording.
+That sounds slow, and it is. One proposal, a strip that shows where a close-up sits in the whole sample, took 19 revisions. It also turned up a fault in the process. Each reviewer was given the proposed change cut off at 14,000 characters, so a reviewer could approve a change without having seen all of it. Reviewers now get the full text, or a note that says it was cut.
+
+A compact profile has sixteen tools with short descriptions, so it fits in the context window of a small local model. Screens are grey by default. A person can turn on colour in a config file. An agent cannot. Red is always refused, because the device uses it to show recording.
 
 ## Demonstration
 
@@ -134,6 +211,6 @@ A compact profile has sixteen tools with short descriptions, so it fits in the c
 
 ## Pending work
 
-Some checks need a physical OP-XY and are marked as pending: how the actual font measures, how the device draws the thinnest lines, and how the motion looks in use. The next step is to photograph an OP-XY beside each contact sheet. After that, I will add the first audited screens to the library.
+I will add the first audited screens to the library.
 
 The repo can hold more modules, such as sequencing workflows, preset design and sound-design notes. It currently has one module, one process and one server.
