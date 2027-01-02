@@ -1,7 +1,7 @@
 /**
  * dates.js: the site's free-form date strings as ISO timestamps.
  *
- * Shared by the feeds and the notes list, so the two can't disagree about
+ * Shared by the feeds and the essay and notes lists, so they can't disagree about
  * which entry is newest.
  */
 

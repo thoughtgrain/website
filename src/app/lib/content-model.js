@@ -69,7 +69,8 @@ function toEntry(mod) {
  * derived collections.
  *
  * Keys are sorted first: content files are numbered (01-, 02-, …) and that
- * filename order IS their display order.
+ * filename order IS their display order. Articles and notes are the exceptions:
+ * they're sorted by date below.
  *
  * @param {object} moduleMap path → compiled MDX module
  * @param {object} jsonMap   name → parsed JSON config
@@ -119,6 +120,9 @@ export function buildContent(moduleMap, jsonMap = {}) {
     a.url = `/${dir}/${a.slug}/`;
     a.tagList = [a.tag1, a.tag2, a.tag3].filter(Boolean);
   });
+  // Before the split below, so essays, studies and "Read next" share one order.
+  // A series has its own order, by part.
+  newestFirst(articles);
 
   const buildSeries = articles
     .filter((a) => a.kind === 'Build series')
@@ -135,10 +139,9 @@ export function buildContent(moduleMap, jsonMap = {}) {
   Object.values(seriesGroups).forEach((g) => g.sort((a, b) => (a.seriesPart || 0) - (b.seriesPart || 0)));
 
   // --- notes ---------------------------------------------------------------
-  // Newest first, by date. Every other collection is in filename order, but notes
-  // are a feed: sorting them by name would mean renumbering every file to add
-  // one at the top. On the same day, the higher-numbered file is the newer one.
-  notes.reverse().sort((a, b) => toIsoDate(b.date, b.month).localeCompare(toIsoDate(a.date, a.month)));
+  // Notes are a feed: sorting them by name would mean renumbering every file to
+  // add one at the top.
+  newestFirst(notes);
 
   const notesGroups = [];
   const byMonth = {};
@@ -153,6 +156,16 @@ export function buildContent(moduleMap, jsonMap = {}) {
     essays, studies, buildSeries, seriesGroups, notesGroups,
     data: jsonMap,
   };
+}
+
+/**
+ * Sort a dated collection in place, newest first.
+ *
+ * Reversed first because the sort keeps ties in order: on the same day, the
+ * higher-numbered file is the newer one.
+ */
+function newestFirst(items) {
+  items.reverse().sort((a, b) => toIsoDate(b.date, b.month).localeCompare(toIsoDate(a.date, a.month)));
 }
 
 /** Every distinct tag across a set of items, sorted. */
