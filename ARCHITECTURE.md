@@ -378,7 +378,7 @@ Reserved placeholders. Kept so the concat order stays stable.
 Every page with an `<h1>` gets it. `grain-page.js` finds the title and the small line above it, then fetches `grain.js`, the drawing itself, separately, so it never holds up the scripts a page needs.
 
 - Every page: the finished pattern. Nothing moves or listens for the pointer.
-- `data-grain="play"` on `<main>` (the home page): loose dots draw the lines in just under four seconds, once per visit. After that the lines can be plucked. The visit is remembered in `sessionStorage`.
+- `data-grain="play"` on `<main>` (the home page): loose dots draw the lines in just under four seconds, once per visit. After that the lines can be plucked. The visit is remembered in `sessionStorage`. A "Pause lines" button at the top right stops them answering the pointer, and `localStorage` remembers that choice for later visits.
 
 The pattern is generated from the page's `<h1>`, so the same title always gives the same grain. The Operator, Minty and Smith pages set their own `color` on `.grain`, so it matches their accents.
 

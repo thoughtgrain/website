@@ -19,12 +19,14 @@
  */
 
 const END = 3900; // ms for the opening, inside WCAG 2.2.2's five seconds
-const STEP = 14; // pixels between points along a line
+// Pixels between points along a line. Finished lines use the finer step whether they're moving or at
+// rest, so nothing shifts as they settle. The opening draws more, so it uses the coarser one.
+const STEP = 7, ROUGH = 14;
 const CELL = 7, EDGE = 30; // spacing of the kept values, and how many sit off the left side
 const JOIN = 170; // pixels a dot takes to curve onto its line
 
 // The strings. Simulated at a fixed rate, so they ring the same on any screen.
-const RATE = 120, STIFF = 1100, RING = 6.5, HOLD = 16; // steps a second, spring, damping free and held
+const RATE = 120, STIFF = 1100, RING = 6.5, HOLD = 16, STOP = 60; // steps a second, spring, damping free, held and paused
 const REACH = 38, SPREAD = 105, SPEED = 1900; // px pulled, px wide, px/s a ripple travels along the line
 const PAST = 128; // steps of history each line keeps, so ripples can arrive late further away
 
@@ -167,7 +169,7 @@ export function grain(canvas, opts) {
   function trace(line, x0, to, most, more) {
     let px = null, py = 0, run = null;
     g.lineWidth = line.wide;
-    const stride = line.awake ? STEP / 2 : STEP;
+    const stride = done ? STEP : ROUGH;
     for (let x = x0; ; x = Math.min(to, x + stride)) {
       const m = more ? more(x) : null;
       const y = yAt(line, x) + (m ? m.up : 0);
@@ -244,7 +246,7 @@ export function grain(canvas, opts) {
         want = push(calmY(line, hand.x) - hand.y, REACH);
         if (Math.abs(want) < 0.4) want = 0;
       }
-      line.v += ((want - line.s) * STIFF - line.v * (hand.on ? HOLD : RING)) / RATE;
+      line.v += ((want - line.s) * STIFF - line.v * (hand.on ? HOLD : still ? STOP : RING)) / RATE;
       line.s += line.v / RATE;
       const moving = Math.abs(line.v) > 1.5 || Math.abs(want - line.s) > 0.08;
       if (!moving) { line.s = want; line.v = 0; }
@@ -315,6 +317,10 @@ export function grain(canvas, opts) {
     play() { begin(false); next(); },
     /** Straight to the finished pattern. `asleep` leaves the lines still when they're touched. */
     settle(asleep) { cancelAnimationFrame(frame); frame = 0; still = asleep; begin(true); draw(END); },
+    /** Lines that are moving come to rest without ringing, and an opening jumps to its end. */
+    pause() { still = true; hand.on = false; done = true; next(); },
+    /** The lines answer the pointer again. */
+    resume() { still = false; },
     /** Again in the current colours. */
     redraw() { if (done) draw(END); },
   };
