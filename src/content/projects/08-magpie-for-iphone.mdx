@@ -1,0 +1,71 @@
+---
+slug: magpie-for-iphone
+title: "Magpie for iPhone"
+summary: "An iPhone and iPad version of Magpie, played on the touchscreen. It opens and saves the same projects as the MPC Sample version, so a song can move between the two. The app builds, but nobody has played it on a phone yet."
+kind: "Project"
+category: "Design"
+plate: "moss"
+glyph: "m"
+label: "iPhone and iPad app"
+status: "In progress"
+year: "2026"
+tag1: "Audio"
+tag2: "iOS"
+tag3: "Accessibility"
+app: true
+---
+
+<Dropcap text="Magpie for iPhone is an app version of Magpie, my firmware for the Akai MPC Sample. It has the same synths, drums, effects, presets and songs. You can start a song on the phone, copy the folder to the MPC's card, and carry on there." />
+
+It is early. The app builds, and the sound engine passes its tests. Nobody has played it on a phone yet, so I don't know how long the delay is between a tap and a sound.
+
+<Screenshot src="magpie-ios/sound" alt="A design for the app's Sound screen in dark green on pale green, like an LCD. It shows an 808 kit, a decaying wave with plus and minus buttons beside it, six settings in two rows of three, and eight drum pads." caption="The design for the Sound screen, from a prototype. Six settings, three across, under a picture of what they do." />
+
+## A new sound engine
+
+The obvious plan was to take the firmware's C++ and wrap it in an app. I wrote the engine again instead, in plain C++ with no dependencies, with one rule: it has to read and write the firmware's files exactly.
+
+If a song changes a little each time it moves between the two, nobody will trust the second device with a song they care about.
+
+## File compatibility
+
+A Magpie project is a text file with about forty kinds of line, and newer firmware adds more. The usual approach is to read the file into the app's own model and write the model back out. That loses any line the app doesn't recognise, and it reformats every number.
+
+So the app keeps every line as it was read. When you change something, it rewrites only the line that changed.
+
+The tests check this against the firmware's own files:
+
+- All three demo songs open and save back byte for byte.
+- After a tempo change, exactly one line is different.
+- All 742 presets read, and come back the same.
+- All 38 synths and effects that are text files compile and make a sound.
+
+One more test fails if the app's copy of the firmware's settings table falls behind. I added that one because I know who would forget to update it.
+
+## Differences from the hardware
+
+Both versions show six settings, three across, under a picture of the sound. The tabs, the names and the order are the same on both, so what you learn on one works on the other.
+
+The controls are different, because you hold and touch a phone differently:
+
+- **The MPC has knobs. The phone has plus and minus.** You can also drag a number.
+- **The pads are in a tray at the bottom of the phone,** where your thumbs already are.
+- **Trying a drum kit works differently.** On the MPC, a knob passes through every kit as you turn it. On the phone, you tap one.
+
+The first design had eight tracks, because a phone has the room. The MPC has four. Moving a song across meant choosing which four to send, and the app had to ask. On 31 December I cut the app to four tracks, so the app no longer has to ask. Songs already made with eight keep the others in the mixer.
+
+## One colour
+
+The screen is one dark green on one pale green, or the other way round in dark mode. What would be a grey is a pattern of dots.
+
+I chose it so that nothing could depend on colour, because there isn't any. Text is 9.9:1 against the background. Secondary text is at least 7:1, and the edges of controls are at least 4:1.
+
+For VoiceOver, every setting is one adjustable control, so a swipe up or down changes it. The pictures are hidden from VoiceOver, because everything they show is also a setting. The pads accept touch directly, so they can be played with VoiceOver on.
+
+## Remaining work
+
+- Playing it on a real phone, and measuring the delay between a tap and a sound.
+- Comparing each synth with a recording of the MPC. I wrote them to the same settings and tuned them by ear, and that isn't the same as checking.
+- Recording what you play into steps. The button is there and turned off.
+
+The [Magpie page](../magpie/) describes the MPC Sample version.
