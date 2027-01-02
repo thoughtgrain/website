@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="800" viewBox="0 20 480 200">
+<title>rain · subject pass 01 · v1 · P12 orrery · survey plan</title>
+<g id="preview_canvas">
+<rect x="0" y="0" width="480" height="220" fill="#100e0c" stroke="none"/>
+</g>
+<g id="preview_header">
+</g>
+<path d="M 252.743 124.82 L 317.415 151.607 L 317.797 150.683 L 253.126 123.896 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 244.896 132.126 L 271.683 196.797 L 272.607 196.415 L 245.82 131.743 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 234.18 131.743 L 207.393 196.415 L 208.317 196.797 L 235.104 132.126 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 226.874 123.896 L 162.203 150.683 L 162.585 151.607 L 227.257 124.82 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 227.257 113.18 L 162.585 86.393 L 162.203 87.317 L 226.874 114.104 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 235.104 105.874 L 208.317 41.203 L 207.393 41.585 L 234.18 106.257 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 245.82 106.257 L 272.607 41.585 L 271.683 41.203 L 244.896 105.874 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 253.126 114.104 L 317.797 87.317 L 317.415 86.393 L 252.743 113.18 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<circle cx="240" cy="119" r="84" fill="none" stroke="#a4a19c" stroke-width="1.7"/>
+<circle cx="240" cy="119" r="74" fill="none" stroke="#8e8b87" stroke-width="1.7"/>
+<circle cx="240" cy="119" r="64" fill="none" stroke="#8e8b87" stroke-width="1.7"/>
+<circle cx="240" cy="119" r="54" fill="none" stroke="#8e8b87" stroke-width="1.7"/>
+<circle cx="240" cy="119" r="44" fill="none" stroke="#8e8b87" stroke-width="1.7"/>
+<circle cx="240" cy="119" r="34" fill="none" stroke="#8e8b87" stroke-width="1.7"/>
+<circle cx="240" cy="119" r="24" fill="none" stroke="#8e8b87" stroke-width="1.7"/>
+<circle cx="240" cy="119" r="14" fill="none" stroke="#a4a19c" stroke-width="1.7"/>
+<circle cx="240" cy="119" r="93" fill="none" stroke="#a4a19c" stroke-width="2.6"/>
+<circle cx="240" cy="119" r="89" fill="none" stroke="#777572" stroke-width="1.7"/>
+<circle cx="240" cy="119" r="7" fill="#100e0c" stroke="#bbb7b2" stroke-width="2.6"/>
+<circle cx="276.966" cy="79.636" r="3.5" fill="#100e0c" stroke="none" stroke-width="0"/>
+<circle cx="276.966" cy="79.636" r="3" fill="none" stroke="#a4a19c" stroke-width="2.6"/>
+<circle cx="257.495" cy="135.429" r="3.5" fill="#100e0c" stroke="none" stroke-width="0"/>
+<circle cx="257.495" cy="135.429" r="3" fill="none" stroke="#bbb7b2" stroke-width="2.6"/>
+<circle cx="192.831" cy="176.018" r="3.5" fill="#100e0c" stroke="none" stroke-width="0"/>
+<circle cx="192.831" cy="176.018" r="3" fill="none" stroke="#bbb7b2" stroke-width="2.6"/>
+<circle cx="201.443" cy="97.803" r="4.5" fill="#ece8e1" stroke="none" stroke-width="0"/>
+<path d="M 412.5 80 L 412.5 54 L 411.5 54 L 411.5 80 Z" fill="#a4a19c" stroke="none" stroke-width="0"/>
+<path d="M 412 50 L 416 60 L 412 58 L 408 60 Z" fill="#a4a19c" stroke="none" stroke-width="0"/>
+<text transform="matrix(1 0 0 1 409 92)" fill="#a4a19c" stroke="none" stroke-width="0" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" font-size="10px">n</text>
+<path d="M 323.5 117.5 L 323.5 122 L 324.5 122 L 324.5 117.5 Z" fill="#a4a19c" stroke="none" stroke-width="0"/>
+<path d="M 303.5 117.5 L 303.5 122 L 304.5 122 L 304.5 117.5 Z" fill="#a4a19c" stroke="none" stroke-width="0"/>
+<path d="M 283.5 117.5 L 283.5 122 L 284.5 122 L 284.5 117.5 Z" fill="#a4a19c" stroke="none" stroke-width="0"/>
+<path d="M 253.5 117.5 L 253.5 122 L 254.5 122 L 254.5 117.5 Z" fill="#a4a19c" stroke="none" stroke-width="0"/>
+<text transform="matrix(1 0 0 1 339 123)" fill="#a4a19c" stroke="none" stroke-width="0" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" font-size="10px">eave</text>
+<path d="M 245.386 114.317 L 300.386 47.317 L 299.614 46.683 L 244.614 113.683 Z" fill="#8e8b87" stroke="none" stroke-width="0"/>
+<text transform="matrix(1 0 0 1 303 45)" fill="#a4a19c" stroke="none" stroke-width="0" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" font-size="10px">ridge +12</text>
+<path d="M 34 200.5 L 104 200.5 L 104 199.5 L 34 199.5 Z" fill="#a4a19c" stroke="none" stroke-width="0"/>
+<path d="M 33.5 196 L 33.5 200.5 L 34.5 200.5 L 34.5 196 Z" fill="#a4a19c" stroke="none" stroke-width="0"/>
+<path d="M 68.5 196 L 68.5 200.5 L 69.5 200.5 L 69.5 196 Z" fill="#a4a19c" stroke="none" stroke-width="0"/>
+<path d="M 103.5 196 L 103.5 200.5 L 104.5 200.5 L 104.5 196 Z" fill="#a4a19c" stroke="none" stroke-width="0"/>
+<text transform="matrix(1 0 0 1 32 192)" fill="#a4a19c" stroke="none" stroke-width="0" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" font-size="10px">0</text>
+<text transform="matrix(1 0 0 1 65 192)" fill="#a4a19c" stroke="none" stroke-width="0" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" font-size="10px">6</text>
+<text transform="matrix(1 0 0 1 98 192)" fill="#a4a19c" stroke="none" stroke-width="0" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" font-size="10px">12 st</text>
+<text transform="matrix(1 0 0 1 34 40)" fill="#a4a19c" stroke="none" stroke-width="0" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" font-size="10px">plan · roof</text>
+<text transform="matrix(1 0 0 1 340 201)" fill="#a4a19c" stroke="none" stroke-width="0" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" font-size="10px">gutter</text>
+<path d="M 305.8 185.458 L 337.8 199.458 L 338.2 198.542 L 306.2 184.542 Z" fill="#8e8b87" stroke="none" stroke-width="0"/>
+</svg>

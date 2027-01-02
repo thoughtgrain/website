@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="800" viewBox="0 20 480 200">
+<g id="preview_canvas">
+<rect x="0" y="0" width="480" height="220" fill="#100e0c" stroke="none"/>
+</g>
+<g id="preview_header">
+</g>
+<path id="lathe_palette_0" d="M 700 300 L 704 300 L 704 304 Z" fill="#ece8e1" stroke="#ece8e1" stroke-width="3.4"/>
+<path id="lathe_palette_1" d="M 710 300 L 714 300 L 714 304 Z" fill="#bbb7b2" stroke="#bbb7b2" stroke-width="3.4"/>
+<path id="lathe_palette_2" d="M 720 300 L 724 300 L 724 304 Z" fill="#a4a19c" stroke="#a4a19c" stroke-width="3.4"/>
+<path id="lathe_palette_3" d="M 730 300 L 734 300 L 734 304 Z" fill="#777572" stroke="#777572" stroke-width="3.4"/>
+<path d="M 20 178 L 460 178 L 460 186 L 20 186 Z" fill="#100e0c" stroke="#8e8b87" stroke-width="2.6"/>
+<path d="M 30 186 L 450 186 L 446 206 L 34 206 Z" fill="#100e0c" stroke="#777572" stroke-width="2.6"/>
+<path d="M 22 56 L 114 56 L 114 178 L 22 178 Z" fill="#100e0c" stroke="#8e8b87" stroke-width="2.6"/>
+<path d="M 92 98 L 91.68 102.07 L 90.73 106.03 L 89.17 109.8 L 87.03 113.28 L 84.38 116.38 L 81.28 119.03 L 77.8 121.17 L 74.03 122.73 L 70.07 123.68 L 66 124 L 61.93 123.68 L 57.97 122.73 L 54.2 121.17 L 50.72 119.03 L 47.62 116.38 L 44.97 113.28 L 42.83 109.8 L 41.27 106.03 L 40.32 102.07 L 40 98 L 40.32 93.93 L 41.27 89.97 L 42.83 86.2 L 44.97 82.72 L 47.62 79.62 L 50.72 76.97 L 54.2 74.83 L 57.97 73.27 L 61.93 72.32 L 66 72 L 70.07 72.32 L 74.03 73.27 L 77.8 74.83 L 81.28 76.97 L 84.38 79.62 L 87.03 82.72 L 89.17 86.2 L 90.73 89.97 L 91.68 93.93 Z" fill="none" stroke="#777572" stroke-width="1.7"/>
+<path d="M 74 98 L 73.61 100.47 L 72.47 102.7 L 70.7 104.47 L 68.47 105.61 L 66 106 L 63.53 105.61 L 61.3 104.47 L 59.53 102.7 L 58.39 100.47 L 58 98 L 58.39 95.53 L 59.53 93.3 L 61.3 91.53 L 63.53 90.39 L 66 90 L 68.47 90.39 L 70.7 91.53 L 72.47 93.3 L 73.61 95.53 Z" fill="none" stroke="#777572" stroke-width="1.7"/>
+<path d="M 114 94 L 120 94 L 120 138 L 114 138 Z" fill="#100e0c" stroke="#8e8b87" stroke-width="2.6"/>
+<path d="M 120 70 L 130 70 L 130 162 L 120 162 Z" fill="#100e0c" stroke="#a4a19c" stroke-width="2.6"/>
+<path d="M 130 80 L 144 80 L 144 70 L 130 68 Z" fill="#100e0c" stroke="#a4a19c" stroke-width="2.6"/>
+<path d="M 130 152 L 144 152 L 144 162 L 130 164 Z" fill="#100e0c" stroke="#a4a19c" stroke-width="2.6"/>
+<path d="M 136 82 L 236 82 L 236 150 L 136 150 Z" fill="#100e0c" stroke="#8e8b87" stroke-width="2.6"/>
+<path id="lathe_node_0" d="M 234.8 82 L 236 88.42 L 240.48 87.53 L 244.97 86.98 L 249.45 90.39 L 253.93 99.97 L 258.41 102.37 L 262.9 102 L 267.38 98.74 L 271.86 94.78 L 276.34 94.17 L 280.83 91.63 L 285.31 86.91 L 289.79 85.57 L 294.28 86.25 L 298.76 93.07 L 303.24 100.21 L 307.72 100.77 L 312.21 99.7 L 316.69 100.12 L 321.17 101.08 L 325.66 99.28 L 330.14 90.06 L 334.62 85.81 L 339.1 85.73 L 343.59 88.03 L 348.07 92.56 L 352.55 93.75 L 357.03 95.24 L 361.52 100.13 L 366 102.32 L 366 129.68 L 361.52 131.87 L 357.03 136.76 L 352.55 138.25 L 348.07 139.44 L 343.59 143.97 L 339.1 146.27 L 334.62 146.19 L 330.14 141.94 L 325.66 132.72 L 321.17 130.92 L 316.69 131.88 L 312.21 132.3 L 307.72 131.23 L 303.24 131.79 L 298.76 138.93 L 294.28 145.75 L 289.79 146.43 L 285.31 145.09 L 280.83 140.37 L 276.34 137.83 L 271.86 137.22 L 267.38 133.26 L 262.9 130 L 258.41 129.63 L 253.93 132.03 L 249.45 141.61 L 244.97 145.02 L 240.48 144.47 L 236 143.58 L 234.8 150 Z" fill="#100e0c" stroke="#ece8e1" stroke-width="3.4"/>
+<path d="M 366 113 L 384 107 L 384 125 L 366 119 Z" fill="#100e0c" stroke="#a4a19c" stroke-width="2.6"/>
+<path d="M 384 103 L 418 103 L 418 129 L 384 129 Z" fill="#100e0c" stroke="#8e8b87" stroke-width="2.6"/>
+<path d="M 418 86 L 458 86 L 458 178 L 412 178 L 412 138 L 418 138 Z" fill="#100e0c" stroke="#8e8b87" stroke-width="2.6"/>
+<path d="M 458 110 L 468 110 L 468 122 L 458 122 Z" fill="#100e0c" stroke="#777572" stroke-width="2.6"/>
+<path d="M 202 168 L 294 168 L 294 178 L 202 178 Z" fill="#100e0c" stroke="#8e8b87" stroke-width="2.6"/>
+<path d="M 238 165.58 L 280 165.58 L 280 168 L 238 168 Z" fill="#100e0c" stroke="#8e8b87" stroke-width="2.6"/>
+<path id="lathe_node_1" d="M 236.6 144.18 L 239 144.18 L 266 153.58 L 266 163.58 L 242 163.58 Z" fill="#100e0c" stroke="#bbb7b2" stroke-width="2.6"/>
+<path d="M 231.94 154.08 L 233.26 154.23 L 234.13 153.05 L 233.82 151.36 L 232.43 149.69 L 230.08 148.44 L 227.04 147.98 L 223.73 148.53 L 220.63 150.11 L 218.18 152.52 L 216.68 155.37 L 216.23 158.2 L 216.72 160.55 L 217.86 162.07 L 219.36 162.49 L 220.43 161.51 L 220.32 159.86 L 219.12 158.15 L 216.93 156.8 L 213.99 156.17 L 210.69 156.53 L 207.52 157.94 L 204.92 160.22 L 203.24 163.02 L 202.6 165.89 L 202.93 168.35 L 203.98 170.05 L 205.45 170.7 L 206.68 169.95 L 206.78 168.51 L 205.78 168.44 L 205.72 169.37 L 205.38 169.57 L 204.67 169.26 L 203.9 168.01 L 203.62 165.93 L 204.18 163.4 L 205.7 160.87 L 208.06 158.79 L 210.96 157.51 L 213.94 157.18 L 216.56 157.74 L 218.42 158.9 L 219.34 160.2 L 219.4 161.1 L 219.1 161.38 L 218.46 161.2 L 217.65 160.12 L 217.25 158.18 L 217.64 155.69 L 218.99 153.12 L 221.22 150.94 L 224.05 149.49 L 227.05 148.99 L 229.76 149.4 L 231.79 150.48 L 232.88 151.79 L 233.07 152.81 L 232.8 153.17 L 232.06 153.09 Z" fill="#a4a19c" stroke="none" stroke-width="0"/>
+<path d="M 104 116.5 L 116 116.5 L 116 115.5 L 104 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 119 116.5 L 122 116.5 L 122 115.5 L 119 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 125 116.5 L 137 116.5 L 137 115.5 L 125 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 140 116.5 L 143 116.5 L 143 115.5 L 140 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 146 116.5 L 158 116.5 L 158 115.5 L 146 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 161 116.5 L 164 116.5 L 164 115.5 L 161 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 167 116.5 L 179 116.5 L 179 115.5 L 167 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 182 116.5 L 185 116.5 L 185 115.5 L 182 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 188 116.5 L 200 116.5 L 200 115.5 L 188 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 203 116.5 L 206 116.5 L 206 115.5 L 203 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 209 116.5 L 221 116.5 L 221 115.5 L 209 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 224 116.5 L 227 116.5 L 227 115.5 L 224 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 230 116.5 L 242 116.5 L 242 115.5 L 230 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 245 116.5 L 248 116.5 L 248 115.5 L 245 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 251 116.5 L 263 116.5 L 263 115.5 L 251 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 266 116.5 L 269 116.5 L 269 115.5 L 266 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 272 116.5 L 284 116.5 L 284 115.5 L 272 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 287 116.5 L 290 116.5 L 290 115.5 L 287 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 293 116.5 L 305 116.5 L 305 115.5 L 293 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 308 116.5 L 311 116.5 L 311 115.5 L 308 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 314 116.5 L 326 116.5 L 326 115.5 L 314 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 329 116.5 L 332 116.5 L 332 115.5 L 329 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 335 116.5 L 347 116.5 L 347 115.5 L 335 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 350 116.5 L 353 116.5 L 353 115.5 L 350 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 356 116.5 L 368 116.5 L 368 115.5 L 356 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 371 116.5 L 374 116.5 L 374 115.5 L 371 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 377 116.5 L 389 116.5 L 389 115.5 L 377 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 392 116.5 L 395 116.5 L 395 115.5 L 392 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 398 116.5 L 410 116.5 L 410 115.5 L 398 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 413 116.5 L 416 116.5 L 416 115.5 L 413 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 419 116.5 L 431 116.5 L 431 115.5 L 419 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 434 116.5 L 437 116.5 L 437 115.5 L 434 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 440 116.5 L 452 116.5 L 452 115.5 L 440 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 455 116.5 L 458 116.5 L 458 115.5 L 455 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+<path d="M 461 116.5 L 470 116.5 L 470 115.5 L 461 115.5 Z" fill="#777572" stroke="none" stroke-width="0"/>
+</svg>
