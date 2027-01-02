@@ -19,3 +19,4 @@ import '../js/scroll-focus.js';
 import '../js/tag-filter.js';
 import '../js/opxy-filter.js';
 import '../js/opxy-walk.js';
+import '../js/od-search.js';

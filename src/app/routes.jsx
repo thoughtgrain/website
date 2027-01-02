@@ -20,6 +20,7 @@ import Article from './pages/Article';
 import Projects, { Apps } from './pages/Projects';
 import Project from './pages/Project';
 import { Machine } from './pages/Demo';
+import { OperatorDesign, OperatorMachine } from './pages/OperatorDesign';
 import Styles from './pages/Styles';
 import { Now, About, Learning, Gear, Colophon } from './pages/Flat';
 import { KindIndex, KindReader, Enjoying } from './pages/Enjoying';
@@ -39,6 +40,9 @@ const ROUTES = [
   [/^\/build\/[^/]+\/$/, Article],
 
   [/^\/apps\/$/, Apps],
+
+  [/^\/operator-design\/$/, OperatorDesign],
+  [/^\/operator-design\/[^/]+\/$/, OperatorMachine],
 
   [/^\/projects\/$/, Projects],
   [/^\/projects\/cat\/[^/]+\/$/, Projects],

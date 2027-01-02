@@ -1,0 +1,521 @@
+{
+ "_comment": "Written by scripts/operator-library.mjs. Routes and page titles for /operator-design/.",
+ "machines": [
+  {
+   "id": "abacus",
+   "name": "Abacus",
+   "kind": "Note player",
+   "what": "Plays a chord from one key. Each row of beads is one note."
+  },
+  {
+   "id": "ants",
+   "name": "Ants",
+   "kind": "Note player",
+   "what": "Plays notes as ants walk over a grid. Paths they use often become repeated phrases."
+  },
+  {
+   "id": "anvil",
+   "name": "Anvil",
+   "kind": "Drum",
+   "what": "Makes the sound of a hammer hitting iron. Where it hits decides which tones you hear."
+  },
+  {
+   "id": "ariadne",
+   "name": "Ariadne",
+   "kind": "Track control",
+   "what": "Changes the sound of another track. The drawing shows a grid of blocks, one column for each step."
+  },
+  {
+   "id": "balance",
+   "name": "Balance",
+   "kind": "Track control",
+   "what": "Fades between two tracks and swaps notes between them."
+  },
+  {
+   "id": "beacon",
+   "name": "Beacon",
+   "kind": "Synth",
+   "what": "A synth that turns a stream of clicks into a clear pitch."
+  },
+  {
+   "id": "bell",
+   "name": "Bell",
+   "kind": "Effect",
+   "what": "Makes loud parts quieter."
+  },
+  {
+   "id": "bellows",
+   "name": "Bellows",
+   "kind": "Synth",
+   "what": "Makes the sound of a reed instrument, such as an accordion."
+  },
+  {
+   "id": "canyon",
+   "name": "Canyon",
+   "kind": "Effect",
+   "what": "Repeats a sound as echoes between two rock walls."
+  },
+  {
+   "id": "carom",
+   "name": "Carom",
+   "kind": "Note player",
+   "what": "Plays one note of a chord each time a billiard ball hits the side of the table."
+  },
+  {
+   "id": "carousel",
+   "name": "Carousel",
+   "kind": "Sampler",
+   "what": "Cuts a sample into slices and plays the one at the front."
+  },
+  {
+   "id": "chimes",
+   "name": "Chimes",
+   "kind": "Drum",
+   "what": "Makes the sound of hanging metal tubes. Longer tubes are lower."
+  },
+  {
+   "id": "coil",
+   "name": "Coil",
+   "kind": "Synth",
+   "what": "A synth that bends the pitch of one tone with another, very quickly."
+  },
+  {
+   "id": "conductor",
+   "name": "Conductor",
+   "kind": "Sequencer",
+   "what": "Writes a chord pattern. The drawing shows the chords in order, with arcs for each change."
+  },
+  {
+   "id": "crane",
+   "name": "Crane",
+   "kind": "Track control",
+   "what": "Copies notes from a pattern and plays them later, at a higher or lower pitch."
+  },
+  {
+   "id": "crease",
+   "name": "Crease",
+   "kind": "Effect",
+   "what": "Distorts a wave by folding its peaks back on themselves."
+  },
+  {
+   "id": "domino",
+   "name": "Domino",
+   "kind": "Note player",
+   "what": "Plays the notes of a chord one after another."
+  },
+  {
+   "id": "drill",
+   "name": "Drill",
+   "kind": "Synth",
+   "what": "A synth that makes its sound by changing the phase of a sine wave in steps."
+  },
+  {
+   "id": "ebb",
+   "name": "Ebb",
+   "kind": "Note player",
+   "what": "Plays notes that rise and fall like a tide."
+  },
+  {
+   "id": "eddy",
+   "name": "Eddy",
+   "kind": "Effect",
+   "what": "Makes the sound of a rotating speaker."
+  },
+  {
+   "id": "escape",
+   "name": "Escape",
+   "kind": "Sequencer",
+   "what": "A step sequencer. Each tooth on the clock wheel is one step."
+  },
+  {
+   "id": "fan",
+   "name": "Fan",
+   "kind": "Synth",
+   "what": "A synth that cuts noise into pulses. Each fan blade cuts the sound once."
+  },
+  {
+   "id": "ferris",
+   "name": "Ferris",
+   "kind": "Note player",
+   "what": "Plays the notes of a chord in a circle. The height of each car sets its pitch."
+  },
+  {
+   "id": "ferry",
+   "name": "Ferry",
+   "kind": "Note player",
+   "what": "Plays the notes of a chord as a ferry visits each port."
+  },
+  {
+   "id": "flipbook",
+   "name": "Flipbook",
+   "kind": "Sampler",
+   "what": "Cuts a sample into short pages and plays through them."
+  },
+  {
+   "id": "flock",
+   "name": "Flock",
+   "kind": "Note player",
+   "what": "Plays notes that follow a flock of birds."
+  },
+  {
+   "id": "flue",
+   "name": "Flue",
+   "kind": "Synth",
+   "what": "Makes the sound of an organ pipe."
+  },
+  {
+   "id": "funnel",
+   "name": "Funnel",
+   "kind": "Effect",
+   "what": "Keeps one band of frequencies and removes the rest."
+  },
+  {
+   "id": "fuse",
+   "name": "Fuse",
+   "kind": "Note player",
+   "what": "Plays a held note, then repeats it in short bursts."
+  },
+  {
+   "id": "gears",
+   "name": "Gears",
+   "kind": "Note player",
+   "what": "Plays one note each time two gear teeth meet."
+  },
+  {
+   "id": "goblet",
+   "name": "Goblet",
+   "kind": "Synth",
+   "what": "Makes the sound of a wet finger on the rim of a glass."
+  },
+  {
+   "id": "gong",
+   "name": "Gong",
+   "kind": "Drum",
+   "what": "Makes the sound of a large metal gong."
+  },
+  {
+   "id": "grater",
+   "name": "Grater",
+   "kind": "Effect",
+   "what": "Turns a smooth signal into steps, so it sounds rough and digital."
+  },
+  {
+   "id": "harp",
+   "name": "Harp",
+   "kind": "Synth",
+   "what": "Plucks one string, and the strings related to it ring too."
+  },
+  {
+   "id": "hinge",
+   "name": "Hinge",
+   "kind": "Effect",
+   "what": "Catches a short piece of sound and plays it back and forth."
+  },
+  {
+   "id": "hourglass",
+   "name": "Hourglass",
+   "kind": "Effect",
+   "what": "Holds a short piece of sound so it keeps playing."
+  },
+  {
+   "id": "jug",
+   "name": "Jug",
+   "kind": "Synth",
+   "what": "Makes the sound of blowing across the top of a jug."
+  },
+  {
+   "id": "juggle",
+   "name": "Juggle",
+   "kind": "Note player",
+   "what": "Plays a chord as several patterns at once. Each arc is one note."
+  },
+  {
+   "id": "kettle",
+   "name": "Kettle",
+   "kind": "Drum",
+   "what": "Makes the sound of a kettledrum. The pedal changes the pitch."
+  },
+  {
+   "id": "kiln",
+   "name": "Kiln",
+   "kind": "Synth",
+   "what": "Makes the sound of hitting a ceramic bowl."
+  },
+  {
+   "id": "ladder",
+   "name": "Ladder",
+   "kind": "Effect",
+   "what": "Removes high frequencies above a point you set."
+  },
+  {
+   "id": "lathe",
+   "name": "Lathe",
+   "kind": "Effect",
+   "what": "Makes a sound like a worn vinyl record."
+  },
+  {
+   "id": "lattice",
+   "name": "Lattice",
+   "kind": "Synth",
+   "what": "Makes the sound of hitting a metal plate."
+  },
+  {
+   "id": "lichen",
+   "name": "Lichen",
+   "kind": "Note player",
+   "what": "Plays notes as a pattern of cells grows and dies."
+  },
+  {
+   "id": "loom",
+   "name": "Loom",
+   "kind": "Sequencer",
+   "what": "Turns a pattern into notes on a keyboard. The bright key is the note playing now."
+  },
+  {
+   "id": "loupe",
+   "name": "Loupe",
+   "kind": "Sampler",
+   "what": "Plays a small part of a sample again and again."
+  },
+  {
+   "id": "louver",
+   "name": "Louver",
+   "kind": "Effect",
+   "what": "Makes the volume of different frequencies rise and fall in turn."
+  },
+  {
+   "id": "mangle",
+   "name": "Mangle",
+   "kind": "Effect",
+   "what": "Distorts a sound by flattening its loudest parts."
+  },
+  {
+   "id": "marble",
+   "name": "Marble",
+   "kind": "Note player",
+   "what": "Plays notes as marbles fall through rows of pegs."
+  },
+  {
+   "id": "meikyu",
+   "name": "Meikyu",
+   "kind": "Note player",
+   "what": "Plays notes set by planets moving around a sun."
+  },
+  {
+   "id": "musicbox",
+   "name": "Music box",
+   "kind": "Sequencer",
+   "what": "A sequencer. Each pin on the cylinder plays one note."
+  },
+  {
+   "id": "nave",
+   "name": "Nave",
+   "kind": "Effect",
+   "what": "A reverb effect that copies the inside of a stone church."
+  },
+  {
+   "id": "pendula",
+   "name": "Pendula",
+   "kind": "Note player",
+   "what": "Plays a note each time a swinging weight passes the center."
+  },
+  {
+   "id": "periscope",
+   "name": "Periscope",
+   "kind": "Effect",
+   "what": "Raises or lowers the pitch of a sound."
+  },
+  {
+   "id": "press",
+   "name": "Press",
+   "kind": "Effect",
+   "what": "Makes loud parts quieter, then raises the whole level."
+  },
+  {
+   "id": "punch",
+   "name": "Punch",
+   "kind": "Sequencer",
+   "what": "A sequencer that reads holes in a roll of paper. Each hole is one note."
+  },
+  {
+   "id": "pylon",
+   "name": "Pylon",
+   "kind": "Synth",
+   "what": "Makes the sound of wind in power lines."
+  },
+  {
+   "id": "rain",
+   "name": "Rain",
+   "kind": "Note player",
+   "what": "Plays notes as raindrops land on a roof."
+  },
+  {
+   "id": "rake",
+   "name": "Rake",
+   "kind": "Synth",
+   "what": "A synth that plays several copies of one note, slightly out of tune."
+  },
+  {
+   "id": "reel",
+   "name": "Reel",
+   "kind": "Sampler",
+   "what": "Plays the part of a sample between two vertical lines."
+  },
+  {
+   "id": "relay",
+   "name": "Relay",
+   "kind": "Effect",
+   "what": "Repeats a sound, with faults in the repeats."
+  },
+  {
+   "id": "ringer",
+   "name": "Ringer",
+   "kind": "Note player",
+   "what": "Plays a set of bells in a changing order."
+  },
+  {
+   "id": "saw",
+   "name": "Saw",
+   "kind": "Synth",
+   "what": "Makes the sound of a saw blade played with a bow."
+  },
+  {
+   "id": "semaphore",
+   "name": "Semaphore",
+   "kind": "Track control",
+   "what": "Mutes and unmutes the eight tracks. A raised arm means the track is playing."
+  },
+  {
+   "id": "shred",
+   "name": "Shred",
+   "kind": "Sampler",
+   "what": "Cuts a sample into strips and plays them in a different order."
+  },
+  {
+   "id": "sieve",
+   "name": "Sieve",
+   "kind": "Effect",
+   "what": "Keeps some of the tones in a sound and removes the rest."
+  },
+  {
+   "id": "silt",
+   "name": "Silt",
+   "kind": "Synth",
+   "what": "A synth whose high tones rise when stirred, then fade."
+  },
+  {
+   "id": "slit",
+   "name": "Slit",
+   "kind": "Drum",
+   "what": "Makes the sound of a hollow wooden log."
+  },
+  {
+   "id": "sluice",
+   "name": "Sluice",
+   "kind": "Effect",
+   "what": "Silences a sound when it is quieter than a level you set."
+  },
+  {
+   "id": "span",
+   "name": "Span",
+   "kind": "Synth",
+   "what": "Makes the sound of a long metal structure with many strings."
+  },
+  {
+   "id": "spintop",
+   "name": "Spinning top",
+   "kind": "Note player",
+   "what": "Repeats notes at a changing speed, once for each turn of the top."
+  },
+  {
+   "id": "spool",
+   "name": "Spool",
+   "kind": "Synth",
+   "what": "Plays a short loop of tape that wears out as it repeats."
+  },
+  {
+   "id": "spring",
+   "name": "Spring",
+   "kind": "Effect",
+   "what": "A reverb effect. The drawing shows the two springs inside a spring reverb."
+  },
+  {
+   "id": "stairs",
+   "name": "Stairs",
+   "kind": "Effect",
+   "what": "Repeats a sound. Each repeat is quieter than the last."
+  },
+  {
+   "id": "theseus",
+   "name": "Theseus",
+   "kind": "Drum",
+   "what": "Makes drum sounds. The drawing is a tower of round drums."
+  },
+  {
+   "id": "throat",
+   "name": "Throat",
+   "kind": "Synth",
+   "what": "Makes vowel sounds, using the shape of a throat and mouth."
+  },
+  {
+   "id": "tide",
+   "name": "Tide",
+   "kind": "Synth",
+   "what": "Makes ringing tones from waves of noise."
+  },
+  {
+   "id": "tilt",
+   "name": "Tilt",
+   "kind": "Effect",
+   "what": "Makes a sound brighter or darker, and blurs part of it."
+  },
+  {
+   "id": "tines",
+   "name": "Tines",
+   "kind": "Synth",
+   "what": "Makes the sound of a thumb piano."
+  },
+  {
+   "id": "toro",
+   "name": "Toro",
+   "kind": "Synth",
+   "what": "A synth with two oscillators, a wavefolder and a filter."
+  },
+  {
+   "id": "train",
+   "name": "Train",
+   "kind": "Sequencer",
+   "what": "A step sequencer. Each train car is one step, and it plays when it reaches the middle of the bridge."
+  },
+  {
+   "id": "umbrella",
+   "name": "Umbrella",
+   "kind": "Effect",
+   "what": "Lowers the volume for a moment each time a trigger plays."
+  },
+  {
+   "id": "vane",
+   "name": "Vane",
+   "kind": "Effect",
+   "what": "Moves a sound between the left and right speakers."
+  },
+  {
+   "id": "vapor",
+   "name": "Vapor",
+   "kind": "Synth",
+   "what": "Makes breathy vowel sounds."
+  },
+  {
+   "id": "wires",
+   "name": "Wires",
+   "kind": "Drum",
+   "what": "Makes the sound of a snare drum."
+  },
+  {
+   "id": "zipper",
+   "name": "Zipper",
+   "kind": "Synth",
+   "what": "A synth that makes one pulse for each tooth on a zipper."
+  }
+ ]
+}

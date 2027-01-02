@@ -365,5 +365,52 @@ jobs:
         </ul>
       </section>
 
+      <hr>
+
+      <section class="styles-section" aria-labelledby="operator-design-heading">
+        <header class="styles-section__head">
+          <h2 id="operator-design-heading" class="section__title">Operator Design</h2>
+          <p>The parts used on the <a href="{{basePath}}operator-design/">Operator Design pages</a>. They’re always dark, because the drawings are light lines made for a black screen. Orange marks only what’s picked or pointed at. The components are in <code>src/app/components/operator-design/parts.jsx</code>.</p>
+        </header>
+
+        <h3 class="styles-section__group">Wide drawing with controls</h3>
+        <p>For one machine at a time. Each control shows its name, its value, what it does to the sound and what it does to the drawing.</p>
+        <div class="od">
+          <div class="od-wide">
+            <img class="od-drawing" src="https://thoughtgrain.github.io/website/opxy/art/span.svg" alt="" width="1920" height="800" loading="lazy">
+            <div class="od-row od-row--caption"><h4 class="od-c3 od-half"><a href="{{basePath}}operator-design/span/">Span</a></h4><span class="od-c3 od-half od-dim">Synth</span><p class="od-c6">Makes the sound of a long metal structure with many strings.</p>
+            <dl class="od-controls">
+              <div><dt><span>Slack</span><span>59</span></dt><dd><span class="od-dim">Drawing</span> The main cable hangs lower</dd></div>
+              <div><dt><span>Strings</span><span>24</span></dt><dd><span class="od-dim">Sound</span> Number of strings</dd><dd><span class="od-dim">Drawing</span> Number of vertical cables</dd></div>
+              <div><dt><span>Height</span><span>69</span></dt><dd><span class="od-dim">Drawing</span> The towers get taller</dd></div>
+              <div><dt><span>Load</span><span>19</span></dt><dd><span class="od-dim">Drawing</span> The road sags in the middle</dd></div>
+            </dl></div>
+          </div>
+        </div>
+
+        <h3 class="styles-section__group">Drawing grid</h3>
+        <p>For two or three machines side by side. The controls become a table, because four columns don’t fit.</p>
+        <div class="od">
+          <div class="od-cells" style="--n: 2">
+            <article class="od-cell">
+              <img class="od-drawing" src="https://thoughtgrain.github.io/website/opxy/art/spring.svg" alt="" width="1920" height="800" loading="lazy">
+              <div class="od-cell__caption"><h4><a href="{{basePath}}operator-design/spring/">Spring</a></h4><span class="od-dim">Effect</span><p class="od-dim">A reverb effect. The drawing shows the two springs inside a spring reverb.</p></div>
+              <table class="od-table"><caption class="visually-hidden">Spring controls</caption><thead><tr><th scope="col">Control</th><th scope="col">Value</th><th scope="col">Changes</th></tr></thead><tbody><tr><th scope="row">Length</th><td>191</td><td>Length of the spring</td></tr><tr><th scope="row">Tension</th><td>44</td><td>Tightness of the spring</td></tr><tr><th scope="row">Drip</th><td>44</td><td>Amount of splash on sharp sounds</td></tr><tr><th scope="row">Mix</th><td>44</td><td>Amount of reverb</td></tr></tbody></table>
+            </article>
+            <article class="od-cell">
+              <img class="od-drawing" src="https://thoughtgrain.github.io/website/opxy/art/umbrella.svg" alt="" width="1920" height="800" loading="lazy">
+              <div class="od-cell__caption"><h4><a href="{{basePath}}operator-design/umbrella/">Umbrella</a></h4><span class="od-dim">Effect</span><p class="od-dim">Lowers the volume for a moment each time a trigger plays.</p></div>
+              <table class="od-table"><caption class="visually-hidden">Umbrella controls</caption><thead><tr><th scope="col">Control</th><th scope="col">Value</th><th scope="col">Changes</th></tr></thead><tbody><tr><th scope="row">Depth</th><td>44</td><td>How far the volume drops</td></tr><tr><th scope="row">Threshold</th><td>-26</td><td>Level that starts the drop</td></tr><tr><th scope="row">Attack</th><td>2.3</td><td>Time for the volume to drop</td></tr><tr><th scope="row">Release</th><td>139</td><td>Time for the volume to return</td></tr></tbody></table>
+            </article>
+          </div>
+        </div>
+
+        <h3 class="styles-section__group">Labeled drawing</h3>
+        <p>Lines from parts of a drawing to the names of the controls that change them. The same names and values are in the text below it, so the labels are hidden from screen readers.</p>
+        <div class="od">
+          <div class="od-hero"><img class="od-drawing" src="https://thoughtgrain.github.io/website/opxy/art/drill.svg" alt="The Drill drawing" width="1920" height="800" loading="lazy"><span class="od-label od-label--bottom" style="left: 26%; top: 74%" aria-hidden="true"><b>Ratio<span class="od-label__value">2.00</span></b></span><span class="od-label od-label--bottom od-label--before" style="left: 60%; top: 46%" aria-hidden="true"><b>Teeth<span class="od-label__value">6</span></b></span><span class="od-label od-label--bottom od-label--before" style="left: 88.3%; top: 41%" aria-hidden="true"><b>Wear<span class="od-label__value">0</span></b></span><span class="od-label od-label--bottom od-label--before" style="left: 97.2%; top: 34%" aria-hidden="true"><b>Bite<span class="od-label__value">35</span></b></span></div>
+        </div>
+      </section>
+
     </div>
   </main>

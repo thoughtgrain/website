@@ -329,10 +329,12 @@ function writeReport(outDir) {
  *
  *   opxy-manifest.js  src/opxy/manifest.json   scripts/opxy-assets.mjs
  *   minty-data.js     src/minty/data.json      scripts/minty-data.mjs
+ *   operator-library.js  src/opxy/library.json  scripts/operator-library.mjs
  */
 const SERVER_DATA = {
   'opxy-manifest.js': path.join(ROOT, 'src', 'opxy', 'manifest.json'),
   'minty-data.js': path.join(ROOT, 'src', 'minty', 'data.json'),
+  'operator-library.js': path.join(ROOT, 'src', 'opxy', 'library.json'),
 };
 const serverDataSource = {};
 function readServerData(stub) {

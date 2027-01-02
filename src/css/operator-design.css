@@ -1,0 +1,197 @@
+/* =========================================================================
+   operator-design.css: the Operator Design pages
+
+   A printed manual for a set of screens. One dark page, thin rules across its
+   full width, columns of plain facts, and line drawings with no box round them.
+
+   It's always dark, because the drawings are light lines made for a black
+   screen and a light page would put a box round every one. The page colour is
+   also written into the SVGs by scripts/operator-library.mjs (PAGE there), so
+   change both together.
+
+   Everything is scoped to `.od`, so /styles/ can show the parts in a <div>. The overrides at the end reach the site's own
+   header and footer, through `body:has(main.od)`.
+   ========================================================================= */
+
+.od, body:has(main.od) {
+  --od-page: #100e0c;
+  --od-ink: #ece8e1;     /* 15.6:1 on the page */
+  --od-dim: #a39d94;     /* 7.1:1, for labels and captions */
+  --od-rust: #ea8567;    /* 7.3:1, for what's picked or pointed at, nothing else */
+  --od-rule: #3b3733;    /* a divider, never the only edge of a control */
+  --od-edge: #7d766d;    /* 4.2:1, for the edge of the search field */
+}
+
+.od {
+  --od-side: clamp(18px, 2.8vw, 40px);
+  --od-gap: clamp(14px, 1.7vw, 24px);
+
+  overflow-x: clip;
+  color: var(--od-ink);
+  background: var(--od-page);
+  font: 400 1.0625rem/1.45 'Hanken Grotesk', system-ui, sans-serif;
+}
+
+.od *, .od *::before { box-sizing: border-box; }
+.od :is(h1, h2, h3, h4, p, figure, dl, dt, dd, ul, ol) { max-width: none; margin: 0; padding: 0; }
+.od :is(ul, ol) { list-style: none; }
+.od li::marker { content: none; }
+.od img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; }
+
+.od :is(h1, h2, h3, h4) { color: var(--od-ink); font-family: inherit; font-style: normal; font-weight: 300; text-wrap: balance; }
+.od h1 { margin-left: -0.04em; font-size: clamp(3.25rem, 8.6vw, 7.75rem); line-height: 0.92; letter-spacing: -0.045em; }
+.od h2 { font-size: clamp(2rem, 3.9vw, 3.5rem); line-height: 1.04; letter-spacing: -0.035em; }
+.od :is(h3, h4) { font-size: clamp(1.375rem, 1.9vw, 1.6875rem); line-height: 1.15; letter-spacing: -0.025em; }
+
+.od a { color: inherit; text-decoration: underline; text-decoration-color: var(--od-edge); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.od a:hover { text-decoration-color: currentcolor; }
+.od :focus-visible { outline: 2px solid var(--od-rust); outline-offset: 4px; }
+
+.od-dim { color: var(--od-dim); }
+.od-mark { color: var(--od-rust); }
+.od-nowrap { white-space: nowrap; }
+.od-right { text-align: right; }
+.od-read { font-family: var(--font-serif); font-size: clamp(1.25rem, 1.55vw, 1.4rem); line-height: 1.5; text-wrap: pretty; }
+.od-read > p + p { margin-top: 1em; }
+
+/* --- The grid ----------------------------------------------------------- */
+.od-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 22px var(--od-gap);
+  padding: 22px var(--od-side);
+  border-top: 1px solid var(--od-rule);
+}
+.od-row--tall { padding-block: clamp(36px, 4.4vw, 64px) clamp(56px, 7vw, 104px); }
+.od-row--caption { border-top: 0; padding-bottom: clamp(36px, 4.4vw, 64px); }
+.od-title { align-items: end; border-top: 0; padding-block: clamp(28px, 4vw, 56px) 26px; }
+
+.od-c2 { grid-column: span 2; }
+.od-c3 { grid-column: span 3; }
+.od-c4 { grid-column: span 4; }
+.od-c5 { grid-column: span 5; }
+.od-c6 { grid-column: span 6; }
+.od-c8 { grid-column: span 8; }
+.od-c12 { grid-column: 1 / -1; }
+.od-end { grid-column-end: -1; }
+
+/* --- Drawings ----------------------------------------------------------- */
+.od .od-drawing { aspect-ratio: 480 / 200; object-fit: contain; }
+/* A picture with the header still on it: show the lower part, without the header. */
+.od .od-drawing--picture { object-fit: cover; object-position: bottom; filter: brightness(1.06); mix-blend-mode: lighten; }
+.od-wide, .od-hero { border-top: 1px solid var(--od-rule); overflow: hidden; }
+.od-hero { position: relative; }
+.od-screen { position: relative; margin-right: 30px; }
+.od figcaption { padding-top: 12px; }
+.od-screen + figcaption { padding-top: 16px; }
+
+.od-cells { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); border-top: 1px solid var(--od-rule); }
+.od .od-cell { display: flex; flex-direction: column; gap: 28px; padding: var(--od-side); border-left: 1px solid var(--od-rule); }
+.od .od-cell:first-child { border-left: 0; }
+.od-cell figcaption { padding-top: 0; }
+.od .od-cells--small .od-cell { padding: var(--od-gap); font-size: 1rem; }
+.od-cell__caption { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 18px; align-items: baseline; }
+.od-cell__caption p { grid-column: 1 / -1; }
+
+/* Lines from a drawing to a number beside it, or a control's name below it. */
+.od-label { position: absolute; }
+.od-label b { position: absolute; color: var(--od-rust); font-weight: 400; line-height: 26px; white-space: nowrap; }
+.od-label::before { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--od-rust); content: ''; }
+.od-label--right { right: 0; border-top: 1px solid var(--od-rust); }
+.od-label--right::before { top: -4px; left: -3px; }
+.od-label--right b { top: -13px; right: -22px; }
+.od-label--bottom { bottom: 0; border-left: 1px solid var(--od-rust); }
+.od-label--bottom::before { top: -3px; left: -4px; }
+.od-label--bottom b { bottom: -2px; left: 8px; }
+.od-label--before b { right: 8px; left: auto; }
+.od-label__value { padding-left: 6px; color: var(--od-ink); }
+
+/* --- Controls ----------------------------------------------------------- */
+.od .od-controls { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px var(--od-gap); padding-top: 18px; }
+.od-controls > div { padding-top: 10px; border-top: 1px solid var(--od-edge); }
+.od-controls .is-marked { border-color: var(--od-rust); }
+.od-controls .is-marked dt span:first-child { color: var(--od-rust); }
+.od .od-controls dt { display: flex; justify-content: space-between; gap: 10px; padding-bottom: 8px; font-size: clamp(1.25rem, 1.6vw, 1.4375rem); font-weight: 300; }
+.od .od-controls dd { display: grid; grid-template-columns: 66px minmax(0, 1fr); padding-top: 3px; font-size: 1rem; line-height: 1.4; }
+
+.od table { width: 100%; margin: 0; border: 0; border-collapse: collapse; background: none; text-align: left; font: inherit; }
+.od table :is(th, td) { padding: 8px 10px 8px 0; border: 0; border-top: 1px solid var(--od-rule); background: none; color: inherit; font: inherit; letter-spacing: 0; text-align: left; text-transform: none; vertical-align: top; }
+.od table thead :is(th, td) { border-top: 0; color: var(--od-dim); }
+.od-table { font-size: 1rem; }
+.od .od-cell > .od-table { margin-top: auto; }  /* names line up at the top of a row, tables at the bottom */
+.od-table th:first-child { width: 27%; }
+.od-table td:nth-child(2) { width: 21%; white-space: nowrap; }
+
+/* A control on a machine's own page: text, then both ends of its range. */
+.od-control { align-items: center; }
+.od .od-control dl > div { display: grid; grid-template-columns: 74px minmax(0, 1fr); padding-block: 3px; }
+
+/* --- Sections ----------------------------------------------------------- */
+.od-key li { position: relative; padding: 14px 0 14px 30px; border-top: 1px solid var(--od-rule); counter-increment: od-key; }
+.od-key li:first-child { padding-top: 0; border-top: 0; }
+.od-key li::before { position: absolute; left: 0; color: var(--od-rust); content: counter(od-key); }
+
+.od-search { display: block; width: 100%; padding: 8px 0 12px; border: 0; border-bottom: 1px solid var(--od-edge); border-radius: 0; background: none; color: var(--od-ink); font: 300 clamp(1.375rem, 2.2vw, 2rem)/1.3 'Hanken Grotesk', system-ui, sans-serif; appearance: none; }
+.od-search::placeholder { color: #8f887f; opacity: 1; }
+.od .od-search__count { min-height: 1.45em; padding-top: 10px; }
+
+.od-list { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px var(--od-gap); padding-top: 20px; }
+.od-list__pair { display: grid; align-content: start; gap: 40px; }
+.od .od-list__title { padding-bottom: 10px; color: var(--od-dim); font-size: 1rem; font-weight: 400; letter-spacing: 0; }
+.od-list li { margin: 0; line-height: 1.35; }
+.od-list li a { display: inline-block; padding: 3px 0; text-decoration: none; }
+.od-list li a:hover { text-decoration: underline; }
+.od-list .is-faded a { color: #6b655d; }
+
+.od .od-results + .od-read { padding-top: 26px; }
+.od .od-results tbody :is(th, td) { padding-block: 16px; }
+.od-results tbody td { white-space: nowrap; font-size: clamp(1.25rem, 1.9vw, 1.6875rem); font-weight: 300; }
+.od-decisions { display: grid; gap: 26px; }
+.od .od-decisions + p { padding-top: 32px; }
+.od-close-up { border-top: 1px solid var(--od-rule); }
+
+/* On /styles/, where the parts sit inside a narrower light page. */
+div.od { --od-side: 22px; margin: 24px 0 8px; }
+div.od .od-drawing { max-width: none; }
+
+@media (max-width: 820px) {
+  .od-row > * { grid-column: 1 / -1; }
+  .od-row > .od-half { grid-column: span 6; }
+  .od .od-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .od .od-controls dd { grid-template-columns: minmax(0, 1fr); }
+
+  .od-cells { grid-template-columns: minmax(0, 1fr); }
+  .od .od-cell { border-top: 1px solid var(--od-rule); border-left: 0; }
+  .od .od-cell:first-child { border-top: 0; }
+  .od-cells--small { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .od .od-cells--small .od-cell:nth-child(2) { border-top: 0; }
+  .od .od-cells--small .od-cell:nth-child(even) { border-left: 1px solid var(--od-rule); }
+
+  /* A wide drawing at phone width is too short to read, so its middle fills a taller frame. */
+  .od-wide .od-drawing { aspect-ratio: auto; height: 330px; object-fit: cover; }
+  .od-label__value { display: none; }
+  .od-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .od-list li a { padding: 6px 0; }
+}
+
+/* --- The site's header and footer, on these pages ------------------------- */
+body:has(main.od) {
+  --bg: var(--od-page);
+  --bg-raised: var(--od-page);
+  --bg-sunken: #0b0a08;
+  --fg: var(--od-ink);
+  --fg-muted: #c3bdb4;
+  --fg-subtle: var(--od-dim);
+  --border: var(--od-rule);
+  --border-strong: var(--od-edge);
+  --accent: var(--od-rust);
+  --accent-hover: #f3a58d;
+  --rule: var(--od-rule);
+
+  color-scheme: dark;
+}
+/* The header lines up with the page, which runs edge to edge here. */
+body:has(main.od) .site-nav__inner { max-width: none; padding-inline: clamp(18px, 2.8vw, 40px); }
+/* One theme, so no switch. Paper texture would show as specks on the drawings. */
+body:has(main.od) #theme-toggle { display: none; }
+body:has(main.od)::before, body:has(main.od)::after, body:has(main.od) .grain { display: none; }

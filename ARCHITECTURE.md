@@ -72,6 +72,9 @@ website/
 
   public/opxy/                 OP-XY's screen sheets and clips, copied as they are
                                (built by scripts/opxy-assets.mjs)
+    art/                       the line drawings on /operator-design/
+                               (built by scripts/operator-library.mjs, which
+                               reads src/opxy/machine-copy.txt for the text)
 
   .github/workflows/pages.yml  npm ci && npm run build → Pages
 ```
