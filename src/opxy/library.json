@@ -81,8 +81,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "ants",
@@ -117,20 +116,44 @@
      "drawing": ""
     }
    ],
-   "rounds": 3,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "rejected",
-     "variant": null,
+     "drawings": [
+      "rounds/ants-1-v1.svg",
+      "rounds/ants-1-v2.svg",
+      "rounds/ants-1-v3.svg",
+      "rounds/ants-1-v4.svg",
+      "rounds/ants-1-v5.svg"
+     ],
+     "picked": 0,
      "reason": "Five new, unique ones. v1 is kept aside for the sequencer idea.",
      "at": "2026-11-06T08:11:59"
     },
     {
      "round": 2,
-     "result": "rejected",
-     "variant": null,
+     "drawings": [
+      "rounds/ants-2-v1.svg",
+      "rounds/ants-2-v2.svg",
+      "rounds/ants-2-v3.svg",
+      "rounds/ants-2-v4.svg",
+      "rounds/ants-2-v5.svg"
+     ],
+     "picked": 0,
      "reason": "Too literal: drawn ants and ant scenes. Five unique, less literal versions; the lead shortlists two.",
+     "at": "2026-11-06T08:48:16"
+    },
+    {
+     "round": 3,
+     "drawings": [
+      "rounds/ants-3-v1.svg",
+      "rounds/ants-3-v2.svg",
+      "rounds/ants-3-v3.svg",
+      "rounds/ants-3-v4.svg",
+      "rounds/ants-3-v5.svg"
+     ],
+     "picked": null,
+     "reason": "",
      "at": "2026-11-06T08:48:16"
     }
    ]
@@ -208,8 +231,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "ariadne",
@@ -244,8 +266,7 @@
      "drawing": ""
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "balance",
@@ -320,8 +341,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "beacon",
@@ -396,19 +416,30 @@
      ]
     }
    ],
-   "rounds": 2,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "rejected",
-     "variant": null,
+     "drawings": [
+      "rounds/beacon-1-v1.svg",
+      "rounds/beacon-1-v2.svg",
+      "rounds/beacon-1-v3.svg",
+      "rounds/beacon-1-v4.svg",
+      "rounds/beacon-1-v5.svg"
+     ],
+     "picked": 0,
      "reason": "Try a lighthouse. Five new, unique variations of a lighthouse.",
      "at": "2026-11-06T08:11:59"
     },
     {
      "round": 2,
-     "result": "selected",
-     "variant": "v5",
+     "drawings": [
+      "rounds/beacon-2-v1.svg",
+      "rounds/beacon-2-v2.svg",
+      "rounds/beacon-2-v3.svg",
+      "rounds/beacon-2-v4.svg",
+      "rounds/beacon-2-v5.svg"
+     ],
+     "picked": 5,
      "reason": "Owner likes the angle of v5; simplify it, no cutaway, and the waves on the right become surface ripples.",
      "at": "2026-11-06T12:29:16"
     }
@@ -487,19 +518,30 @@
      ]
     }
    ],
-   "rounds": 2,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "selected",
-     "variant": "v1",
+     "drawings": [
+      "rounds/bell-1-v1.svg",
+      "rounds/bell-1-v2.svg",
+      "rounds/bell-1-v3.svg",
+      "rounds/bell-1-v4.svg",
+      "rounds/bell-1-v5.svg"
+     ],
+     "picked": 1,
      "reason": "Refine pick 1, with variations focused on the bell shape and its interaction; drop the signal visualization.",
      "at": "2026-11-06T08:11:59"
     },
     {
      "round": 2,
-     "result": "selected",
-     "variant": "v5",
+     "drawings": [
+      "rounds/bell-2-v1.svg",
+      "rounds/bell-2-v2.svg",
+      "rounds/bell-2-v3.svg",
+      "rounds/bell-2-v4.svg",
+      "rounds/bell-2-v5.svg"
+     ],
+     "picked": 5,
      "reason": "Owner likes v5; remove the hatched background and think about simple environmental grounding.",
      "at": "2026-11-06T12:31:45"
     }
@@ -538,12 +580,17 @@
      "drawing": "A second wave moves out of step"
     }
    ],
-   "rounds": 1,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "selected",
-     "variant": "v4",
+     "drawings": [
+      "rounds/bellows-1-v1.svg",
+      "rounds/bellows-1-v2.svg",
+      "rounds/bellows-1-v3.svg",
+      "rounds/bellows-1-v4.svg",
+      "rounds/bellows-1-v5.svg"
+     ],
+     "picked": 4,
      "reason": "Pick 1 is nice; add it.",
      "at": "2026-11-06T08:11:59"
     }
@@ -582,12 +629,17 @@
      "drawing": "The path bends"
     }
    ],
-   "rounds": 1,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "selected",
-     "variant": "v4",
+     "drawings": [
+      "rounds/canyon-1-v1.svg",
+      "rounds/canyon-1-v2.svg",
+      "rounds/canyon-1-v3.svg",
+      "rounds/canyon-1-v4.svg",
+      "rounds/canyon-1-v5.svg"
+     ],
+     "picked": 4,
      "reason": "Pick 1 is nice; needs refinement: the distance number clips, no letters at the dots.",
      "at": "2026-11-06T08:11:59"
     }
@@ -666,8 +718,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "carousel",
@@ -742,8 +793,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "chimes",
@@ -818,8 +868,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "coil",
@@ -894,8 +943,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "conductor",
@@ -930,8 +978,7 @@
      "drawing": ""
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "crane",
@@ -1006,8 +1053,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "crease",
@@ -1042,12 +1088,17 @@
      "drawing": "The original wave appears behind"
     }
    ],
-   "rounds": 1,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "selected",
-     "variant": "v5",
+     "drawings": [
+      "rounds/crease-1-v1.svg",
+      "rounds/crease-1-v2.svg",
+      "rounds/crease-1-v3.svg",
+      "rounds/crease-1-v4.svg",
+      "rounds/crease-1-v5.svg"
+     ],
+     "picked": 5,
      "reason": "Owner likes v5 (cleaned); v4 kept as a reference visual.",
      "at": "2026-11-06T12:32:19"
     }
@@ -1126,8 +1177,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "drill",
@@ -1202,19 +1252,30 @@
      ]
     }
    ],
-   "rounds": 2,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "rejected",
-     "variant": null,
+     "drawings": [
+      "rounds/drill-1-v1.svg",
+      "rounds/drill-1-v2.svg",
+      "rounds/drill-1-v3.svg",
+      "rounds/drill-1-v4.svg",
+      "rounds/drill-1-v5.svg"
+     ],
+     "picked": 0,
      "reason": "Be true to the name: an old crank-style hand drill. Five new variations.",
      "at": "2026-11-06T08:11:59"
     },
     {
      "round": 2,
-     "result": "selected",
-     "variant": "v3",
+     "drawings": [
+      "rounds/drill-2-v1.svg",
+      "rounds/drill-2-v2.svg",
+      "rounds/drill-2-v3.svg",
+      "rounds/drill-2-v4.svg",
+      "rounds/drill-2-v5.svg"
+     ],
+     "picked": 3,
      "reason": "Owner: v3 is the best, but it needs to be more refined and more readable visually.",
      "at": "2026-11-06T12:27:43"
     }
@@ -1253,12 +1314,17 @@
      "drawing": "The rows of dots change spacing"
     }
    ],
-   "rounds": 1,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "selected",
-     "variant": "v5",
+     "drawings": [
+      "rounds/ebb-1-v1.svg",
+      "rounds/ebb-1-v2.svg",
+      "rounds/ebb-1-v3.svg",
+      "rounds/ebb-1-v4.svg",
+      "rounds/ebb-1-v5.svg"
+     ],
+     "picked": 5,
      "reason": "Cleaning up v5 would work well.",
      "at": "2026-11-06T08:11:59"
     }
@@ -1297,12 +1363,17 @@
      "drawing": "More copies of the horn appear"
     }
    ],
-   "rounds": 1,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "selected",
-     "variant": "v1",
+     "drawings": [
+      "rounds/eddy-1-v1.svg",
+      "rounds/eddy-1-v2.svg",
+      "rounds/eddy-1-v3.svg",
+      "rounds/eddy-1-v4.svg",
+      "rounds/eddy-1-v5.svg"
+     ],
+     "picked": 1,
      "reason": "Really good; remove 'rotor: 0.82hz', which the header already shows.",
      "at": "2026-11-06T08:11:59"
     }
@@ -1381,8 +1452,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "fan",
@@ -1457,8 +1527,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "ferris",
@@ -1533,8 +1602,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "ferry",
@@ -1569,8 +1637,21 @@
      "drawing": ""
     }
    ],
-   "rounds": 1,
-   "picks": []
+   "rounds": [
+    {
+     "round": 1,
+     "drawings": [
+      "rounds/ferry-1-v1.svg",
+      "rounds/ferry-1-v2.svg",
+      "rounds/ferry-1-v3.svg",
+      "rounds/ferry-1-v4.svg",
+      "rounds/ferry-1-v5.svg"
+     ],
+     "picked": null,
+     "reason": "",
+     "at": "2026-11-05T23:13:30"
+    }
+   ]
   },
   {
    "id": "flipbook",
@@ -1645,8 +1726,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "flock",
@@ -1721,19 +1801,30 @@
      ]
     }
    ],
-   "rounds": 2,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "rejected",
-     "variant": null,
+     "drawings": [
+      "rounds/flock-1-v1.svg",
+      "rounds/flock-1-v2.svg",
+      "rounds/flock-1-v3.svg",
+      "rounds/flock-1-v4.svg",
+      "rounds/flock-1-v5.svg"
+     ],
+     "picked": 0,
      "reason": "Five new, unique iterations.",
      "at": "2026-11-06T08:11:59"
     },
     {
      "round": 2,
-     "result": "selected",
-     "variant": "v5",
+     "drawings": [
+      "rounds/flock-2-v1.svg",
+      "rounds/flock-2-v2.svg",
+      "rounds/flock-2-v3.svg",
+      "rounds/flock-2-v4.svg",
+      "rounds/flock-2-v5.svg"
+     ],
+     "picked": 5,
      "reason": "Owner: v5, slightly simplified, maybe with fills on the box.",
      "at": "2026-11-06T12:36:30"
     }
@@ -1812,8 +1903,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "funnel",
@@ -1888,8 +1978,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "fuse",
@@ -1964,8 +2053,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "gears",
@@ -2000,21 +2088,45 @@
      "drawing": "The holes in the gear move"
     }
    ],
-   "rounds": 3,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "rejected",
-     "variant": null,
+     "drawings": [
+      "rounds/gears-1-v1.svg",
+      "rounds/gears-1-v2.svg",
+      "rounds/gears-1-v3.svg",
+      "rounds/gears-1-v4.svg",
+      "rounds/gears-1-v5.svg"
+     ],
+     "picked": 0,
      "reason": "More literal, focused on the gears themselves. Five new variations.",
      "at": "2026-11-06T08:11:59"
     },
     {
      "round": 2,
-     "result": "selected",
-     "variant": "v4",
+     "drawings": [
+      "rounds/gears-2-v1.svg",
+      "rounds/gears-2-v2.svg",
+      "rounds/gears-2-v3.svg",
+      "rounds/gears-2-v4.svg",
+      "rounds/gears-2-v5.svg"
+     ],
+     "picked": 4,
      "reason": "Owner: v4 is the best option.",
      "at": "2026-11-06T12:35:29"
+    },
+    {
+     "round": 3,
+     "drawings": [
+      "rounds/gears-3-v1.svg",
+      "rounds/gears-3-v2.svg",
+      "rounds/gears-3-v3.svg",
+      "rounds/gears-3-v4.svg",
+      "rounds/gears-3-v5.svg"
+     ],
+     "picked": null,
+     "reason": "",
+     "at": "2026-11-17T15:08:07"
     }
    ]
   },
@@ -2091,8 +2203,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "gong",
@@ -2167,8 +2278,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "grater",
@@ -2243,8 +2353,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "harp",
@@ -2319,8 +2428,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "hinge",
@@ -2355,8 +2463,21 @@
      "drawing": ""
     }
    ],
-   "rounds": 1,
-   "picks": []
+   "rounds": [
+    {
+     "round": 1,
+     "drawings": [
+      "rounds/hinge-1-v1.svg",
+      "rounds/hinge-1-v2.svg",
+      "rounds/hinge-1-v3.svg",
+      "rounds/hinge-1-v4.svg",
+      "rounds/hinge-1-v5.svg"
+     ],
+     "picked": null,
+     "reason": "",
+     "at": "2026-11-05T23:13:30"
+    }
+   ]
   },
   {
    "id": "hourglass",
@@ -2431,8 +2552,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "jug",
@@ -2507,8 +2627,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "juggle",
@@ -2583,8 +2702,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "kettle",
@@ -2659,8 +2777,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "kiln",
@@ -2735,19 +2852,30 @@
      ]
     }
    ],
-   "rounds": 2,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "rejected",
-     "variant": null,
+     "drawings": [
+      "rounds/kiln-1-v1.svg",
+      "rounds/kiln-1-v2.svg",
+      "rounds/kiln-1-v3.svg",
+      "rounds/kiln-1-v4.svg",
+      "rounds/kiln-1-v5.svg"
+     ],
+     "picked": 0,
      "reason": "None of the five land. Five new, unique directions.",
      "at": "2026-11-06T08:11:59"
     },
     {
      "round": 2,
-     "result": "selected",
-     "variant": "v1",
+     "drawings": [
+      "rounds/kiln-2-v1.svg",
+      "rounds/kiln-2-v2.svg",
+      "rounds/kiln-2-v3.svg",
+      "rounds/kiln-2-v4.svg",
+      "rounds/kiln-2-v5.svg"
+     ],
+     "picked": 1,
      "reason": "Owner likes v1; how it interacts is the most interesting piece.",
      "at": "2026-11-06T12:24:47"
     }
@@ -2826,8 +2954,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "lathe",
@@ -2902,19 +3029,30 @@
      ]
     }
    ],
-   "rounds": 2,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "rejected",
-     "variant": null,
+     "drawings": [
+      "rounds/lathe-1-v1.svg",
+      "rounds/lathe-1-v2.svg",
+      "rounds/lathe-1-v3.svg",
+      "rounds/lathe-1-v4.svg",
+      "rounds/lathe-1-v5.svg"
+     ],
+     "picked": 0,
      "reason": "Five new unique variations; include a lathe profile view (the workpiece's profile turning on the lathe).",
      "at": "2026-11-06T08:11:59"
     },
     {
      "round": 2,
-     "result": "selected",
-     "variant": "v3",
+     "drawings": [
+      "rounds/lathe-2-v1.svg",
+      "rounds/lathe-2-v2.svg",
+      "rounds/lathe-2-v3.svg",
+      "rounds/lathe-2-v4.svg",
+      "rounds/lathe-2-v5.svg"
+     ],
+     "picked": 3,
      "reason": "Owner likes v3.",
      "at": "2026-11-06T12:29:59"
     }
@@ -2953,12 +3091,17 @@
      "drawing": "The pin moves across the plate"
     }
    ],
-   "rounds": 1,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "selected",
-     "variant": "v2",
+     "drawings": [
+      "rounds/lattice-1-v1.svg",
+      "rounds/lattice-1-v2.svg",
+      "rounds/lattice-1-v3.svg",
+      "rounds/lattice-1-v4.svg",
+      "rounds/lattice-1-v5.svg"
+     ],
+     "picked": 2,
      "reason": "Pick 1 is good; add it.",
      "at": "2026-11-06T08:11:59"
     }
@@ -3037,19 +3180,30 @@
      ]
     }
    ],
-   "rounds": 2,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "rejected",
-     "variant": null,
+     "drawings": [
+      "rounds/lichen-1-v1.svg",
+      "rounds/lichen-1-v2.svg",
+      "rounds/lichen-1-v3.svg",
+      "rounds/lichen-1-v4.svg",
+      "rounds/lichen-1-v5.svg"
+     ],
+     "picked": 0,
      "reason": "Five new, unique iterations.",
      "at": "2026-11-06T08:11:59"
     },
     {
      "round": 2,
-     "result": "selected",
-     "variant": "v1",
+     "drawings": [
+      "rounds/lichen-2-v1.svg",
+      "rounds/lichen-2-v2.svg",
+      "rounds/lichen-2-v3.svg",
+      "rounds/lichen-2-v4.svg",
+      "rounds/lichen-2-v5.svg"
+     ],
+     "picked": 1,
      "reason": "Owner likes v1; clean it up a bit, with more solid shapes.",
      "at": "2026-11-06T12:38:14"
     }
@@ -3088,8 +3242,7 @@
      "drawing": ""
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "loupe",
@@ -3164,8 +3317,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "louver",
@@ -3240,8 +3392,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "mangle",
@@ -3316,8 +3467,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "marble",
@@ -3352,8 +3502,21 @@
      "drawing": ""
     }
    ],
-   "rounds": 1,
-   "picks": []
+   "rounds": [
+    {
+     "round": 1,
+     "drawings": [
+      "rounds/marble-1-v1.svg",
+      "rounds/marble-1-v2.svg",
+      "rounds/marble-1-v3.svg",
+      "rounds/marble-1-v4.svg",
+      "rounds/marble-1-v5.svg"
+     ],
+     "picked": null,
+     "reason": "",
+     "at": "2026-11-05T23:13:30"
+    }
+   ]
   },
   {
    "id": "meikyu",
@@ -3388,8 +3551,7 @@
      "drawing": ""
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "musicbox",
@@ -3464,8 +3626,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "nave",
@@ -3500,12 +3661,17 @@
      "drawing": ""
     }
    ],
-   "rounds": 1,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "selected",
-     "variant": "v2",
+     "drawings": [
+      "rounds/nave-1-v1.svg",
+      "rounds/nave-1-v2.svg",
+      "rounds/nave-1-v3.svg",
+      "rounds/nave-1-v4.svg",
+      "rounds/nave-1-v5.svg"
+     ],
+     "picked": 2,
      "reason": "Pick 2 is nice; focus only on the left graphic and clean it up; the right one doesn't add to the interaction.",
      "at": "2026-11-06T08:11:59"
     }
@@ -3544,12 +3710,17 @@
      "drawing": "The marks on the base change"
     }
    ],
-   "rounds": 1,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "selected",
-     "variant": "v4",
+     "drawings": [
+      "rounds/pendula-1-v1.svg",
+      "rounds/pendula-1-v2.svg",
+      "rounds/pendula-1-v3.svg",
+      "rounds/pendula-1-v4.svg",
+      "rounds/pendula-1-v5.svg"
+     ],
+     "picked": 4,
      "reason": "v4 is great; needs cleanup.",
      "at": "2026-11-06T08:11:59"
     }
@@ -3628,8 +3799,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "press",
@@ -3704,8 +3874,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "punch",
@@ -3780,8 +3949,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "pylon",
@@ -3816,12 +3984,17 @@
      "drawing": "The bottom wave gets taller"
     }
    ],
-   "rounds": 1,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "selected",
-     "variant": "v5",
+     "drawings": [
+      "rounds/pylon-1-v1.svg",
+      "rounds/pylon-1-v2.svg",
+      "rounds/pylon-1-v3.svg",
+      "rounds/pylon-1-v4.svg",
+      "rounds/pylon-1-v5.svg"
+     ],
+     "picked": 5,
      "reason": "Liked v5; add it, with subtle iconography for ch1 and ch2 instead of text.",
      "at": "2026-11-06T08:11:59"
     }
@@ -3860,20 +4033,44 @@
      "drawing": ""
     }
    ],
-   "rounds": 3,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "rejected",
-     "variant": null,
+     "drawings": [
+      "rounds/rain-1-v1.svg",
+      "rounds/rain-1-v2.svg",
+      "rounds/rain-1-v3.svg",
+      "rounds/rain-1-v4.svg",
+      "rounds/rain-1-v5.svg"
+     ],
+     "picked": 0,
      "reason": "Five new, unique iterations.",
      "at": "2026-11-06T08:11:59"
     },
     {
      "round": 2,
-     "result": "rejected",
-     "variant": null,
+     "drawings": [
+      "rounds/rain-2-v1.svg",
+      "rounds/rain-2-v2.svg",
+      "rounds/rain-2-v3.svg",
+      "rounds/rain-2-v4.svg",
+      "rounds/rain-2-v5.svg"
+     ],
+     "picked": 0,
      "reason": "Owner's idea: raindrops on a window, the whole screen is the window; you see rain run down the glass and collect into drops that then fall. Five variants of that.",
+     "at": "2026-11-06T12:34:04"
+    },
+    {
+     "round": 3,
+     "drawings": [
+      "rounds/rain-3-v1.svg",
+      "rounds/rain-3-v2.svg",
+      "rounds/rain-3-v3.svg",
+      "rounds/rain-3-v4.svg",
+      "rounds/rain-3-v5.svg"
+     ],
+     "picked": null,
+     "reason": "",
      "at": "2026-11-06T12:34:04"
     }
    ]
@@ -3951,8 +4148,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "reel",
@@ -4027,8 +4223,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "relay",
@@ -4103,19 +4298,30 @@
      ]
     }
    ],
-   "rounds": 2,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "rejected",
-     "variant": null,
+     "drawings": [
+      "rounds/relay-1-v1.svg",
+      "rounds/relay-1-v2.svg",
+      "rounds/relay-1-v3.svg",
+      "rounds/relay-1-v4.svg",
+      "rounds/relay-1-v5.svg"
+     ],
+     "picked": 0,
      "reason": "More iterations: five new, unique variations.",
      "at": "2026-11-06T08:11:59"
     },
     {
      "round": 2,
-     "result": "selected",
-     "variant": "v3",
+     "drawings": [
+      "rounds/relay-2-v1.svg",
+      "rounds/relay-2-v2.svg",
+      "rounds/relay-2-v3.svg",
+      "rounds/relay-2-v4.svg",
+      "rounds/relay-2-v5.svg"
+     ],
+     "picked": 3,
      "reason": "Owner likes v3; needs cleanup and readability tweaks.",
      "at": "2026-11-06T12:33:06"
     }
@@ -4194,19 +4400,30 @@
      ]
     }
    ],
-   "rounds": 2,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "rejected",
-     "variant": null,
+     "drawings": [
+      "rounds/ringer-1-v1.svg",
+      "rounds/ringer-1-v2.svg",
+      "rounds/ringer-1-v3.svg",
+      "rounds/ringer-1-v4.svg",
+      "rounds/ringer-1-v5.svg"
+     ],
+     "picked": 0,
      "reason": "Five new, unique iterations.",
      "at": "2026-11-06T08:11:59"
     },
     {
      "round": 2,
-     "result": "selected",
-     "variant": "v2",
+     "drawings": [
+      "rounds/ringer-2-v1.svg",
+      "rounds/ringer-2-v2.svg",
+      "rounds/ringer-2-v3.svg",
+      "rounds/ringer-2-v4.svg",
+      "rounds/ringer-2-v5.svg"
+     ],
+     "picked": 2,
      "reason": "Owner: v2 straight on, keeping its current detail.",
      "at": "2026-11-06T12:37:44"
     }
@@ -4285,8 +4502,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "semaphore",
@@ -4361,8 +4577,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "shred",
@@ -4437,8 +4652,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "sieve",
@@ -4473,12 +4687,17 @@
      "drawing": "The original wave appears behind"
     }
    ],
-   "rounds": 1,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "selected",
-     "variant": "v3",
+     "drawings": [
+      "rounds/sieve-1-v1.svg",
+      "rounds/sieve-1-v2.svg",
+      "rounds/sieve-1-v3.svg",
+      "rounds/sieve-1-v4.svg",
+      "rounds/sieve-1-v5.svg"
+     ],
+     "picked": 3,
      "reason": "Liked v3; remove the words and letters from the illustration and add it. v5 is liked too (cleaned, kept as an alternative).",
      "at": "2026-11-06T08:11:59"
     }
@@ -4557,19 +4776,30 @@
      ]
     }
    ],
-   "rounds": 2,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "rejected",
-     "variant": null,
+     "drawings": [
+      "rounds/silt-1-v1.svg",
+      "rounds/silt-1-v2.svg",
+      "rounds/silt-1-v3.svg",
+      "rounds/silt-1-v4.svg",
+      "rounds/silt-1-v5.svg"
+     ],
+     "picked": 0,
      "reason": "None land. Five new, unique variations.",
      "at": "2026-11-06T08:11:59"
     },
     {
      "round": 2,
-     "result": "selected",
-     "variant": "v4",
+     "drawings": [
+      "rounds/silt-2-v1.svg",
+      "rounds/silt-2-v2.svg",
+      "rounds/silt-2-v3.svg",
+      "rounds/silt-2-v4.svg",
+      "rounds/silt-2-v5.svg"
+     ],
+     "picked": 4,
      "reason": "Owner likes v4; curious how it might animate.",
      "at": "2026-11-06T12:28:07"
     }
@@ -4648,8 +4878,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "sluice",
@@ -4724,8 +4953,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "span",
@@ -4800,8 +5028,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "spintop",
@@ -4876,8 +5103,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "spool",
@@ -4952,19 +5178,30 @@
      ]
     }
    ],
-   "rounds": 2,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "rejected",
-     "variant": null,
+     "drawings": [
+      "rounds/spool-1-v1.svg",
+      "rounds/spool-1-v2.svg",
+      "rounds/spool-1-v3.svg",
+      "rounds/spool-1-v4.svg",
+      "rounds/spool-1-v5.svg"
+     ],
+     "picked": 0,
      "reason": "Draw a spool: thread or yarn wound on a spool, somehow. Five new variations of that.",
      "at": "2026-11-06T08:11:59"
     },
     {
      "round": 2,
-     "result": "selected",
-     "variant": "v1",
+     "drawings": [
+      "rounds/spool-2-v1.svg",
+      "rounds/spool-2-v2.svg",
+      "rounds/spool-2-v3.svg",
+      "rounds/spool-2-v4.svg",
+      "rounds/spool-2-v5.svg"
+     ],
+     "picked": 1,
      "reason": "Owner likes v1; it should run off the side, not the top edge, and the spool rolling should be part of its animation.",
      "at": "2026-11-06T12:26:31"
     }
@@ -5043,8 +5280,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "stairs",
@@ -5119,8 +5355,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "theseus",
@@ -5155,8 +5390,7 @@
      "drawing": ""
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "throat",
@@ -5231,8 +5465,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "tide",
@@ -5307,19 +5540,30 @@
      ]
     }
    ],
-   "rounds": 2,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "rejected",
-     "variant": null,
+     "drawings": [
+      "rounds/tide-1-v1.svg",
+      "rounds/tide-1-v2.svg",
+      "rounds/tide-1-v3.svg",
+      "rounds/tide-1-v4.svg",
+      "rounds/tide-1-v5.svg"
+     ],
+     "picked": 0,
      "reason": "None of the five land. Five new, unique directions.",
      "at": "2026-11-06T08:11:59"
     },
     {
      "round": 2,
-     "result": "selected",
-     "variant": "v4",
+     "drawings": [
+      "rounds/tide-2-v1.svg",
+      "rounds/tide-2-v2.svg",
+      "rounds/tide-2-v3.svg",
+      "rounds/tide-2-v4.svg",
+      "rounds/tide-2-v5.svg"
+     ],
+     "picked": 4,
      "reason": "Owner likes v4; needs cleanup, and the waves should move.",
      "at": "2026-11-06T12:24:19"
     }
@@ -5358,12 +5602,17 @@
      "drawing": "The line moves away from the original"
     }
    ],
-   "rounds": 1,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "selected",
-     "variant": "v1",
+     "drawings": [
+      "rounds/tilt-1-v1.svg",
+      "rounds/tilt-1-v2.svg",
+      "rounds/tilt-1-v3.svg",
+      "rounds/tilt-1-v4.svg",
+      "rounds/tilt-1-v5.svg"
+     ],
+     "picked": 1,
      "reason": "Pick 1 is good; needs cleanup.",
      "at": "2026-11-06T08:11:59"
     }
@@ -5442,8 +5691,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "toro",
@@ -5478,8 +5726,7 @@
      "drawing": ""
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "train",
@@ -5554,8 +5801,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "umbrella",
@@ -5630,8 +5876,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "vane",
@@ -5706,8 +5951,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "vapor",
@@ -5742,13 +5986,31 @@
      "drawing": ""
     }
    ],
-   "rounds": 2,
-   "picks": [
+   "rounds": [
     {
      "round": 1,
-     "result": "rejected",
-     "variant": null,
+     "drawings": [
+      "rounds/vapor-1-v1.svg",
+      "rounds/vapor-1-v2.svg",
+      "rounds/vapor-1-v3.svg",
+      "rounds/vapor-1-v4.svg",
+      "rounds/vapor-1-v5.svg"
+     ],
+     "picked": 0,
      "reason": "More iterations visually: five new, unique variants. The owner liked v5's look but couldn't tell what it was.",
+     "at": "2026-11-06T12:27:05"
+    },
+    {
+     "round": 2,
+     "drawings": [
+      "rounds/vapor-2-v1.svg",
+      "rounds/vapor-2-v2.svg",
+      "rounds/vapor-2-v3.svg",
+      "rounds/vapor-2-v4.svg",
+      "rounds/vapor-2-v5.svg"
+     ],
+     "picked": null,
+     "reason": "",
      "at": "2026-11-06T12:27:05"
     }
    ]
@@ -5826,8 +6088,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   },
   {
    "id": "zipper",
@@ -5902,8 +6163,7 @@
      ]
     }
    ],
-   "rounds": 0,
-   "picks": []
+   "rounds": []
   }
  ]
 }

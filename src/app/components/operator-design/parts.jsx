@@ -74,17 +74,17 @@ export function ControlTable({ name, controls }) {
   );
 }
 
-/** A drawing as wide as the page, with its name, what it does and its controls below. */
-export function WideDrawing({ machine, children }) {
+/** A drawing as wide as the page. What it is comes first, then the drawing, then its controls. */
+export function WideDrawing({ machine }) {
   return (
     <article className="od-wide">
-      <Drawing file={machine.art} className="od-wide__drawing" />
-      <Row className="od-row--caption">
+      <Row>
         <h3 className="od-c3 od-half"><Link to={`/operator-design/${machine.id}/`}>{machine.name}</Link></h3>
         <span className="od-c3 od-half od-dim">{machine.kind}</span>
-        <p className="od-c6">{children || machine.what}</p>
-        <ControlStrip controls={machine.controls} />
+        <p className="od-c6">{machine.what}</p>
       </Row>
+      <Drawing file={machine.art} className="od-wide__drawing" />
+      <Row className="od-row--caption"><ControlStrip controls={machine.controls} /></Row>
     </article>
   );
 }
@@ -95,16 +95,79 @@ export function DrawingGrid({ machines }) {
     <div className="od-cells" style={{ '--n': machines.length }}>
       {machines.map((m) => (
         <article className="od-cell" key={m.id}>
-          <Drawing file={m.art} />
           <div className="od-cell__caption">
             <h3><Link to={`/operator-design/${m.id}/`}>{m.name}</Link></h3>
             <span className="od-dim">{m.kind}</span>
             <p className="od-dim">{m.what}</p>
           </div>
+          <Drawing file={m.art} />
           <ControlTable name={m.name} controls={m.controls} />
         </article>
       ))}
     </div>
+  );
+}
+
+/** One step of a process: its number and name, what happens, then what it looks like. */
+export function Step({ number, title, text, children }) {
+  return (
+    <li className="od-step">
+      <Row>
+        <h3 className="od-c5"><span className="od-mark">{number}</span> {title}</h3>
+        <div className="od-c6 od-end od-read">{text}</div>
+      </Row>
+      {children}
+    </li>
+  );
+}
+
+/**
+ * The five drawings from one round, with the picked one in orange (colored by
+ * scripts/operator-library.mjs). `names` says what each one shows.
+ */
+export function Round({ machine, round, names = [] }) {
+  return (
+    <ol className="od-cells od-cells--small" style={{ '--n': 5 }}>
+      {round.drawings.map((file, i) => {
+        const picked = round.picked === i + 1;
+        return (
+          <li className="od-cell" key={file}>
+            <Drawing file={file} alt={names[i] ? '' : `${machine.name}, round ${round.round}, drawing ${i + 1}`} />
+            <p><span className={picked ? 'od-mark' : 'od-dim'}>{i + 1}{picked && ', picked'}</span>{names[i] && <><br />{names[i]}</>}</p>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+/** What happened over a machine's rounds, in a few words. */
+function outcome({ rounds }) {
+  const last = rounds[rounds.length - 1];
+  const picked = rounds.filter((r) => r.picked).length;
+  const result = picked ? `${picked} picked` : last.picked === 0 ? 'none picked' : 'not decided yet';
+  return `${plural(rounds.length, 'round')}, ${result}`;
+}
+
+/**
+ * Every drawing from every round, small, grouped by machine. Each line of five
+ * is one round. The drawings have no alt text here: the line above them gives
+ * the machine and the result, and its link leads to the larger ones.
+ */
+export function AllRounds({ machines }) {
+  return (
+    <ul className="od-rounds">
+      {machines.filter((m) => m.rounds.length).map((m) => (
+        <li key={m.id}>
+          <h3><Link to={`/operator-design/${m.id}/#rounds`}>{m.name}</Link> <span className="od-dim">{outcome(m)}</span></h3>
+          <div className="od-rounds__drawings">
+            {m.rounds.map((r) => r.drawings.map((file) => <Drawing key={file} file={file} />))}
+          </div>
+        </li>
+      ))}
+    </ul>
   );
 }
 

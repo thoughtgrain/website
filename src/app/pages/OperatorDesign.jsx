@@ -14,7 +14,7 @@ import library from '../operator-library';
 import Link from '../Link';
 import { assetUrl } from '../opxy.js';
 import {
-  ControlStrip, Drawing, DrawingGrid, Intro, Labels, MachineList, Rights, Row, WideDrawing,
+  AllRounds, ControlStrip, Drawing, DrawingGrid, Intro, Labels, MachineList, Rights, Round, Row, Step, WideDrawing,
 } from '../components/operator-design/parts';
 
 const FONT = 'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400&display=swap';
@@ -32,134 +32,137 @@ function Page({ children }) {
 
 const Missing = () => <main id="main"><div className="container section"><h1>Operator Design</h1><p>The machines are missing from this build.</p></div></main>;
 
-const DRILL_IDEAS = [
-  ['The wood shaving', 'A long curl of wood'], ['The gear, close up', 'A gear wheel, cropped'], ['The whole drill', 'A carpenter’s brace'],
-  ['The gears and handle', 'A hand drill with its gear'], ['The drilled wood', 'A cut block of plywood'],
-];
+/** What each drawing shows, for the rounds the main page walks through. */
+const NAMES = {
+  'drill-1': ['A toothed wheel', 'Two gears and the sound wave', 'The sound wave as a road plan', 'The wheel, unrolled', 'A set of gears'],
+  'drill-2': ['The wood shaving', 'The gear, close up', 'The whole drill', 'The gears and handle', 'The drilled wood'],
+};
 
-/** The five drawings from Drill's second round. The third is the one I picked. */
-function DrillIdeas() {
-  return (
-    <div className="od-cells od-cells--small" style={{ '--n': 5 }}>
-      {DRILL_IDEAS.map(([text, alt], i) => (
-        <figure className="od-cell" key={text}>
-          <Drawing file={`drill-idea-${i + 1}.svg`} alt={alt} />
-          <figcaption><span className={i === 2 ? 'od-mark' : 'od-dim'}>{i === 2 ? '3, picked' : i + 1}</span><br />{text}</figcaption>
-        </figure>
-      ))}
-    </div>
-  );
-}
+/** Where the lines on a large drawing point. Only for machines I've placed by hand. */
+const LABELS = {
+  drill: [{ x: 26, y: 74 }, { x: 60, y: 46, before: true }, { x: 88.3, y: 41, before: true }, { x: 97.2, y: 34, before: true }],
+};
+
+const labelsFor = (m) => (LABELS[m.id] || []).map((l, i) => ({ ...l, text: m.controls[i].label, value: m.controls[i].value }));
 
 export function OperatorDesign() {
   if (!library) return <Missing />;
   const { machines, counts } = library;
   const get = (id) => machines.find((m) => m.id === id);
-  const ferris = get('ferris');
-  const cars = ferris.controls[0];
+  const drill = get('drill');
+  const bite = drill.controls[3];
 
   return (
     <Page>
       <header>
         <Row className="od-title">
           <h1 className="od-c6">Operator Design</h1>
-          <p className="od-c2 od-half">A visual language generator for the <span className="od-nowrap">OP-XY</span></p>
-          <p className="od-c2 od-half">{counts.machines} machines, {counts.drawings} drawings</p>
-          <p className="od-c2 od-dim">Started October 2026</p>
+          <p className="od-c6 od-lead">A visual language generator for the <span className="od-nowrap">OP-XY</span>, a portable synthesizer and sequencer made by Teenage Engineering. You describe a synth, effect or sequencer and its four controls. An AI agent draws five screens for it, and you pick one.</p>
         </Row>
-        <WideDrawing machine={get('span')}>Makes the sound of a long metal structure with many strings. The drawing is a suspension bridge.</WideDrawing>
+        <Row as="nav" className="od-nav" aria-label="On this page">
+          <a href="#process">How it works</a>
+          <a href="#parts">Parts of a screen</a>
+          <a href="#examples">Examples</a>
+          <a href="#machines">All {counts.machines} machines</a>
+          <a href="#drawings">All {counts.drawings} drawings</a>
+          <a href="#results">Results</a>
+          <Link to="/projects/operator-design/">Case study</Link>
+        </Row>
+        <Row>
+          <h2 className="od-c6 od-example">Example: Drill</h2>
+          <p className="od-c6">This is a finished screen for a synth called Drill. The orange lines show which part of the drawing each of its four controls changes.</p>
+        </Row>
+        <div className="od-hero od-hero--inside">
+          <Drawing file={drill.art} eager alt="An old hand drill going into a block of wood" />
+          <Labels items={labelsFor(drill)} side="bottom" />
+        </div>
       </header>
 
-      <Row as="nav" aria-label="On this page">
-        <a className="od-c3 od-half" href="#about">About</a>
-        <a className="od-c3 od-half" href="#machines">All machines</a>
-        <a className="od-c3 od-half" href="#process">Design process</a>
-        <Link className="od-c3 od-half" to="/projects/operator-design/">Case study</Link>
-      </Row>
-
-      <section aria-labelledby="about">
-        <Intro id="about" title="About this project">
-          <p>Operator Design is a visual language generator for the OP-XY, a portable synthesizer and sequencer made by Teenage Engineering. You describe a synth, effect or sequencer and its four controls. An AI agent then draws five screens for it, and you pick one.</p>
-          <p>Every drawing follows the same written rules: line drawings, eight greys, one brightest part, and a visible change for each control. A checking tool measures each drawing against those rules, so new screens match the existing ones.</p>
-          <p>There are {counts.machines} machines so far. For {counts.chosen} of them, I picked a drawing from rounds of five and wrote down why. Another {counts.concepts} are concepts with one drawing each. The other {counts.machines - counts.chosen - counts.concepts} are early designs, or ones where I haven’t picked a final drawing yet.</p>
+      <section aria-labelledby="process">
+        <Intro id="process" title="How it works">
+          <p>These are the four steps that made the Drill screen. Every machine with rounds of drawings went through the same ones.</p>
         </Intro>
+        <ol>
+          <Step number="1" title="Describe the machine" text={<p>I write down what the machine does and choose its four controls. {drill.what.replace('A synth that makes', 'Drill is a synth that makes')}</p>}>
+            <Row className="od-row--caption"><ControlStrip controls={drill.controls} /></Row>
+          </Step>
+          <Step number="2" title="Draw five ideas" text={<p>The AI agent draws five different ideas for the same sound. For Drill, the first five were mostly gears and waves. I rejected all of them and asked for something true to the name: an old hand drill with a crank.</p>}>
+            <Round machine={drill} round={drill.rounds[0]} names={NAMES['drill-1']} />
+          </Step>
+          <Step number="3" title="Pick one" text={<p>The second round was about a real drill. I picked the third drawing and wrote down why: it was the best of the five, but it needed to be easier to read. That note goes to the agent, which cleans up the drawing.</p>}>
+            <Round machine={drill} round={drill.rounds[1]} names={NAMES['drill-2']} />
+          </Step>
+          <Step number="4" title="Test the controls" text={<p>Turning a control has to change the drawing enough to see. A tool measures each one at both ends of its range, and if too few pixels change, the agent redraws it. This is the Bite control. As it goes up, the drill goes deeper into the wood.</p>}>
+            <div className="od-cells" style={{ '--n': 3 }}>
+              <figure className="od-cell"><Drawing file={bite.ends[0].art} alt="The drill touching the wood" /><figcaption>Lowest, {bite.ends[0].value}</figcaption></figure>
+              <figure className="od-cell"><Drawing file={drill.art} alt="The drill partly into the wood" /><figcaption>Starting value, {bite.value}</figcaption></figure>
+              <figure className="od-cell"><Drawing file={bite.ends[1].art} alt="The drill deep in the wood" /><figcaption>Highest, {bite.ends[1].value}</figcaption></figure>
+            </div>
+            <Row><p className="od-c12"><Link to="/operator-design/drill/">See all four Drill controls</Link></p></Row>
+          </Step>
+        </ol>
       </section>
 
-      <WideDrawing machine={get('train')} />
+      <section aria-labelledby="parts">
+        <Intro id="parts" title="Parts of a screen">
+          <p>Every drawing follows the same written rules: line drawings, eight greys, one brightest part, and a visible change for each control. That’s why a screen for a reverb and a screen for a drum look like they belong together. This one is Hourglass, an effect.</p>
+        </Intro>
+        <Row className="od-row--caption">
+          <figure className="od-c8">
+            <div className="od-screen">
+              <img src={assetUrl('art/close-up-hourglass.webp')} alt="The Hourglass screen: a header with four values, above an hourglass" width="2400" height="1100" loading="lazy" decoding="async" />
+              <Labels items={[{ text: '1', x: 100, y: 4.6 }, { text: '2', x: 62, y: 35 }, { text: '3', x: 53.6, y: 64 }, { text: '4', x: 64, y: 88 }]} />
+            </div>
+            <figcaption className="od-dim">The whole screen is 480 by 220 pixels.</figcaption>
+          </figure>
+          <ol className="od-c4 od-key">
+            <li><span>The header shows four controls and their values. Every machine has the same header.</span></li>
+            <li><span>The drawing shows how the machine changes the sound. Here, the sand stands for a short piece of audio.</span></li>
+            <li><span>The most important part is drawn in the lightest grey.</span></li>
+            <li><span>Each control changes one part of the drawing. Hold changes the height of this pile of sand, and Spray flattens it.</span></li>
+          </ol>
+        </Row>
+        <Row>
+          <p className="od-c12">Close up, you can see the individual pixels. This is part of <Link to="/operator-design/abacus/">Abacus</Link>, which plays a chord from one key. Each row of beads is one note.</p>
+        </Row>
+        <img className="od-close-up" src={assetUrl('art/close-up-abacus.webp')} alt="Part of the Abacus screen, close enough to see its square pixels" width="2800" height="1925" loading="lazy" decoding="async" />
+      </section>
 
-      <Row as="section" tall aria-labelledby="parts">
-        <h2 id="parts" className="od-c12">Parts of a screen</h2>
-        <figure className="od-c8">
-          <div className="od-screen">
-            <img src={assetUrl('art/close-up-hourglass.webp')} alt="The Hourglass screen: a header with four values, above an hourglass" width="2400" height="1100" loading="lazy" decoding="async" />
-            <Labels items={[{ text: '1', x: 100, y: 4.6 }, { text: '2', x: 62, y: 35 }, { text: '3', x: 53.6, y: 64 }, { text: '4', x: 64, y: 88 }]} />
-          </div>
-          <figcaption className="od-dim">Hourglass, an effect. 480 by 220 pixels, in eight greys.</figcaption>
-        </figure>
-        <ol className="od-c4 od-key">
-          <li><span>The header shows four controls and their values. Every machine has the same header.</span></li>
-          <li><span>The drawing shows how the machine changes the sound. Here, the sand stands for a short piece of audio.</span></li>
-          <li><span>The most important part is drawn in the lightest grey.</span></li>
-          <li><span>Each control changes one part of the drawing. Hold changes the height of this pile of sand, and Spray flattens it.</span></li>
-        </ol>
-        <ControlStrip controls={get('hourglass').controls} />
-      </Row>
-
-      <DrawingGrid machines={[get('spring'), get('umbrella')]} />
-      <DrawingGrid machines={[get('crane'), get('musicbox'), get('reel')]} />
+      <section aria-labelledby="examples">
+        <Intro id="examples" title="Examples">
+          <p>Each machine gets a drawing of something that works the way its sound does. A reverb is two springs, and a sequencer is a train that plays a step each time a car reaches the middle of the bridge.</p>
+        </Intro>
+        <WideDrawing machine={get('train')} />
+        <DrawingGrid machines={[get('spring'), get('umbrella')]} />
+        <DrawingGrid machines={[get('crane'), get('musicbox'), get('reel')]} />
+        <WideDrawing machine={get('span')} />
+      </section>
 
       <Row as="section" tall aria-labelledby="machines" data-od-search>
         <h2 id="machines" className="od-c5">All {counts.machines} machines</h2>
-        <div className="od-c6 od-end" data-od-field hidden>
-          <label className="od-dim" htmlFor="od-find">Search by name, category or what it does</label>
-          <input id="od-find" className="od-search" type="search" placeholder="Reverb" autoComplete="off" />
-          <p className="od-dim od-search__count" role="status" />
+        <div className="od-c6 od-end">
+          <p className="od-read">For {counts.chosen} of these, I picked a drawing from rounds of five. Another {counts.concepts} are concepts with one drawing each. The other {counts.machines - counts.chosen - counts.concepts} are early designs, or ones where I haven’t picked a final drawing yet.</p>
+          <div className="od-find" data-od-field hidden>
+            <label className="od-dim" htmlFor="od-find">Search by name, category or what it does</label>
+            <input id="od-find" className="od-search" type="search" placeholder="Reverb" autoComplete="off" />
+            <p className="od-dim od-search__count" role="status" />
+          </div>
         </div>
         <MachineList machines={machines} />
       </Row>
 
-      <article>
-        <img className="od-close-up" src={assetUrl('art/close-up-abacus.webp')} alt="Part of the Abacus screen, close enough to see its square pixels" width="2800" height="1925" loading="lazy" decoding="async" />
-        <Row className="od-row--caption">
-          <h3 className="od-c3 od-half"><Link to="/operator-design/abacus/">Abacus</Link></h3>
-          <span className="od-c3 od-half od-dim">Note player, close up</span>
-          <p className="od-c6">{get('abacus').what} This close-up shows the individual pixels.</p>
-          <ControlStrip controls={get('abacus').controls} />
-        </Row>
-      </article>
-
-      <section aria-labelledby="test">
-        <Intro id="test" title="Control test">
-          <p>Turning a control has to change the drawing enough to see. I measure each one at both ends of its range, and if too few pixels change, I redraw it. These three drawings show the Cars control on Ferris at its lowest, middle and highest settings.</p>
-        </Intro>
-        <div className="od-cells" style={{ '--n': 3 }}>
-          <figure className="od-cell"><Drawing file={cars.ends[0].art} alt={`A ferris wheel with ${cars.ends[0].value} cars`} /><figcaption>Lowest, {cars.ends[0].value} cars</figcaption></figure>
-          <figure className="od-cell"><Drawing file="ferris.svg" alt={`A ferris wheel with ${cars.value} cars`} /><figcaption>Middle, {cars.value} cars</figcaption></figure>
-          <figure className="od-cell"><Drawing file={cars.ends[1].art} alt={`A ferris wheel with ${cars.ends[1].value} cars`} /><figcaption>Highest, {cars.ends[1].value} cars</figcaption></figure>
-        </div>
-        <Row className="od-row--caption"><p className="od-c12">All Ferris controls. Cars is the one changing above.</p><ControlStrip controls={ferris.controls} highlight="Cars" /></Row>
-      </section>
-
-      <section aria-labelledby="process">
-        <Intro id="process" title="Design process">
-          <p>Each round produces five different drawings for the same sound. I pick one and write down why, or reject all five and say what’s wrong. These are the five for Drill, a synth with four controls: Ratio, Teeth, Wear and Bite. <Link to="/operator-design/drill/">See the finished Drill screen</Link></p>
-        </Intro>
-        <DrillIdeas />
-      </section>
-
       <section aria-labelledby="drawings">
         <Intro id="drawings" title={`All ${counts.drawings} drawings`}>
-          <p>This is every drawing from the {counts.passes} rounds so far. The {counts.picked} in orange are the ones I picked. I keep the rejected ones too, because the reasons I rejected them help with the next drawing.</p>
+          <p>These are all the drawings from all {counts.passes} rounds. Each line of five is one round, and the {counts.picked} in orange are my picks. Open a machine to see its drawings larger, with my reasons.</p>
+          <p>The {counts.concepts} concepts aren’t here, because they had one drawing each instead of a round of five.</p>
         </Intro>
-        <picture>
-          <source media="(max-width: 820px)" srcSet={assetUrl('art/all-tall.webp')} width="1400" height="3201" />
-          <img className="od-sheet" src={assetUrl('art/all-wide.webp')} alt={`${counts.drawings} small line drawings in a grid, with ${counts.picked} of them in orange`} width="3840" height="2488" loading="lazy" decoding="async" />
-        </picture>
+        <AllRounds machines={machines} />
       </section>
 
       <Row as="section" tall aria-labelledby="results">
         <h2 id="results" className="od-c5">Results</h2>
         <div className="od-c6 od-end">
+          <p className="od-read">Partway through, I changed the instructions for the AI. Each drawing now starts from how the machine makes its sound, not from a visual style. After that, I picked a drawing in the first round much more often.</p>
           <table className="od-results">
             <thead><tr><td /><th scope="col">Before</th><th scope="col">After</th></tr></thead>
             <tbody>
@@ -167,21 +170,14 @@ export function OperatorDesign() {
               <tr><th scope="row">Drawings of orbits or star charts</th><td>27 of 150</td><td>0 of 85</td></tr>
             </tbody>
           </table>
-          <p className="od-read">Between before and after, I changed the instructions for the AI. Each drawing now starts from how the machine makes its sound, not from a visual style. An AI reviewer also ranks each set of five. Its first choice matched mine 9 times out of 24, so I still pick every drawing myself.</p>
+          <p className="od-read">An AI reviewer also ranks each set of five. Its first choice matched mine 9 times out of 24, so I still pick every drawing myself. <Link to="/projects/operator-design/">Read the case study</Link></p>
         </div>
       </Row>
-
-      <WideDrawing machine={get('semaphore')} />
     </Page>
   );
 }
 
-/** Where the lines on a large drawing point. Only for machines I've placed by hand. */
-const LABELS = {
-  drill: [{ x: 26, y: 74 }, { x: 60, y: 46, before: true }, { x: 88.3, y: 41, before: true }, { x: 97.2, y: 34, before: true }],
-};
-
-const month = (at) => new Date(at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const day = (at) => new Date(at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 /**
  * The records were typed about "the owner", and call the drawings v1 to v5 or
  * "pick 1". On my own site that's me, and they're drawings.
@@ -199,7 +195,7 @@ export function OperatorMachine({ route }) {
   const m = machines[at];
   const previous = machines[(at - 1 + machines.length) % machines.length];
   const next = machines[(at + 1) % machines.length];
-  const labels = LABELS[id] && LABELS[id].map((l, i) => ({ ...l, text: m.controls[i].label, value: m.controls[i].value }));
+  const labels = labelsFor(m);
   const hasEnds = m.controls.some((c) => c.ends);
 
   return (
@@ -207,19 +203,18 @@ export function OperatorMachine({ route }) {
       <header>
         <Row className="od-title">
           <h1 className="od-c6">{m.name}</h1>
-          <p className="od-c2 od-half"><Link to="/operator-design/">Operator Design</Link></p>
-          <p className="od-c2 od-half">{m.kind}</p>
-          <p className="od-c2 od-dim">{m.from === 'concept' ? 'Concept, one drawing' : m.rounds ? `${m.rounds} ${m.rounds > 1 ? 'rounds' : 'round'} of five drawings` : 'Early design'}</p>
+          <p className="od-c6 od-lead">{m.what}</p>
         </Row>
-        <div className="od-hero">
+        <Row>
+          <p className="od-c6 od-half"><Link to="/operator-design/">Operator Design</Link></p>
+          <p className="od-c3 od-half">{m.kind}</p>
+          <p className="od-c3 od-dim">{m.from === 'concept' ? 'Concept, one drawing' : m.rounds.length ? `${m.rounds.length} ${m.rounds.length > 1 ? 'rounds' : 'round'} of five drawings` : 'Early design'}</p>
+        </Row>
+        <div className={`od-hero ${labels.length ? 'od-hero--inside' : ''}`}>
           <Drawing file={m.art} eager alt={`The ${m.name} drawing`} />
-          {labels && <Labels items={labels} side="bottom" />}
+          <Labels items={labels} side="bottom" />
         </div>
       </header>
-
-      <section aria-labelledby="about">
-        <Intro id="about" title="About this screen"><p>{m.what}</p></Intro>
-      </section>
 
       {m.controls.length > 0 && (
         <section aria-labelledby="controls">
@@ -244,28 +239,25 @@ export function OperatorMachine({ route }) {
         </section>
       )}
 
-      {id === 'drill' && (
-        <section aria-labelledby="options">
-          <Row><h2 id="options" className="od-c12">Second round of drawings</h2></Row>
-          <DrillIdeas />
+      {m.rounds.length > 0 && (
+        <section aria-labelledby="rounds">
+          <Intro id="rounds" title="Rounds of drawings">
+            <p>Each round is five ideas for the same sound. {m.rounds.some((r) => r.picked) ? 'The one I picked is in orange.' : 'I haven’t picked one yet.'}</p>
+          </Intro>
+          {m.rounds.map((r) => (
+            <div key={r.round}>
+              <Row>
+                <h3 className="od-c5">Round {r.round}</h3>
+                <div className="od-c6 od-end">
+                  <p className="od-dim">{day(r.at)}. {r.picked === null ? 'I haven’t decided yet.' : r.picked ? `Picked drawing ${r.picked}.` : 'Rejected all five.'}</p>
+                  {r.reason && <p className="od-read">{mine(r.reason)}</p>}
+                </div>
+              </Row>
+              <Round machine={m} round={r} names={NAMES[`${id}-${r.round}`]} />
+            </div>
+          ))}
+          {m.rounds.some((r) => r.picked !== null) && <Row><p className="od-c12"><Link to={`/projects/operator-design-demo/${id}/`}>See every step for {m.name}</Link></p></Row>}
         </section>
-      )}
-
-      {m.picks.length > 0 && (
-        <Row as="section" tall aria-labelledby="decisions">
-          <h2 id="decisions" className="od-c5">Decisions</h2>
-          <div className="od-c6 od-end">
-            <ol className="od-decisions">
-              {m.picks.map((p) => (
-                <li key={p.round}>
-                  <p className="od-dim">Round {p.round}, {month(p.at)}. {p.result === 'rejected' ? 'Rejected all five.' : `Picked drawing ${String(p.variant).replace('v', '')}.`}</p>
-                  <p className="od-read">{mine(p.reason)}</p>
-                </li>
-              ))}
-            </ol>
-            <p><Link to={`/projects/operator-design-demo/${id}/`}>See every step for {m.name}</Link></p>
-          </div>
-        </Row>
       )}
 
       <Row as="nav" aria-label="More machines">

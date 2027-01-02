@@ -9,6 +9,7 @@
  *
  *   public/opxy/art/<id>.svg            the drawing, without its header
  *   public/opxy/art/<id>-<n>-low.svg    control n at its lowest (and -high)
+ *   public/opxy/art/rounds/<id>-<round>-v1.svg   the five drawings of each round
  *   src/opxy/library.json               everything the pages say, server only
  *   src/content/operator.json           ids and names, for routes and titles
  *
@@ -75,6 +76,22 @@ const bare = (svg) => svg
   .replace(/<svg([^>]*?) width="480" height="220" viewBox="0 0 480 220"/, '<svg$1 width="1920" height="800" viewBox="0 20 480 200"')
   .replace(/\n\s*/g, '\n');
 
+/**
+ * The drawings from a round are shown small, where one-pixel lines nearly
+ * vanish. So their lines are thicker and lighter than on a finished screen, and
+ * the one I picked is orange: each grey becomes the same share of orange.
+ */
+const ORANGE = [255, 160, 130];
+function small(svg, picked) {
+  return bare(svg)
+    .replace(/stroke-width="([\d.]+)"/g, (_, w) => `stroke-width="${Math.round(w * 17) / 10}"`)
+    .replace(/#([0-9a-f]{2})\1\1\b/gi, (_, hex) => {
+      const light = Math.min(1, 0.22 + (parseInt(hex, 16) / 255) * 0.97);
+      const rgb = (picked ? ORANGE : [236, 232, 225]).map((c) => Math.round(c * light).toString(16).padStart(2, '0'));
+      return `#${rgb.join('')}`;
+    });
+}
+
 function findSvg(dir, name) {
   if (!existsSync(dir)) return null;
   const direct = path.join(dir, name);
@@ -82,9 +99,10 @@ function findSvg(dir, name) {
 }
 
 const copy = readCopy();
-// Only the drawings are rebuilt. The close-ups, the sheets of every drawing and Drill’s five ideas stay.
+// Everything is rebuilt except the two close-ups.
 mkdirSync(ART, { recursive: true });
-for (const f of readdirSync(ART)) if (!/^(all-|close-up|drill-idea)/.test(f)) rmSync(path.join(ART, f));
+for (const f of readdirSync(ART)) if (!/^close-up/.test(f)) rmSync(path.join(ART, f), { recursive: true });
+mkdirSync(path.join(ART, 'rounds'));
 
 const list = json(path.join(API, 'machines.json'));
 const machines = (Array.isArray(list) ? list : list.machines).filter((m) => m.origin !== 'library').map((m) => {
@@ -128,14 +146,25 @@ const passes = json(path.join(API, 'passes.json'));
 const all = Array.isArray(passes) ? passes : passes.passes;
 const counts = { machines: machines.length, passes: all.length, drawings: all.reduce((n, p) => n + p.variants.length, 0), picked: all.filter((p) => p.decision?.variant).length };
 for (const m of machines) {
-  m.rounds = all.filter((p) => p.machine === m.id).length;
-  m.picks = all.filter((p) => p.machine === m.id && p.decision).map((p) => ({ round: p.number, result: p.decision.result, variant: p.decision.variant, reason: p.decision.reason, at: p.decision.at }));
+  m.rounds = all.filter((p) => p.machine === m.id).sort((a, b) => a.number - b.number).map((p) => ({
+    round: p.number,
+    drawings: p.variants.map(({ variant }) => {
+      const file = `rounds/${m.id}-${p.number}-${variant}.svg`;
+      const source = path.join(REPO, 'screens', m.id, 'passes', p.id.split('/')[1], variant, 'rest.svg');
+      writeFileSync(path.join(ART, file), small(readFileSync(source, 'utf8'), p.decision?.variant === variant));
+      return file;
+    }),
+    // Which of the five I picked, from 1. Zero if I rejected them all, null if I haven't decided.
+    picked: p.decision ? Number((p.decision.variant || 'v0').slice(1)) : null,
+    reason: p.decision?.reason || '',
+    at: p.decision?.at || p.created,
+  }));
 }
-counts.chosen = machines.filter((m) => m.picks.some((p) => p.variant)).length;
+counts.chosen = machines.filter((m) => m.rounds.some((r) => r.picked)).length;
 counts.concepts = machines.filter((m) => m.from === 'concept').length;
 writeFileSync(path.join(ROOT, 'src/opxy/library.json'), `${JSON.stringify({ counts, machines }, null, 1)}\n`);
 writeFileSync(path.join(ROOT, 'src/content/operator.json'), `${JSON.stringify({ _comment: 'Written by scripts/operator-library.mjs. Routes and page titles for /operator-design/.', machines: machines.map(({ id, name, kind, what }) => ({ id, name, kind, what })) }, null, 1)}\n`);
-const files = readdirSync(ART);
+const files = readdirSync(ART, { recursive: true });
 console.log(counts, files.length, 'drawings', (files.reduce((n, f) => n + statSync(path.join(ART, f)).size, 0) / 1e6).toFixed(1), 'MB');
 console.log('no value:', machines.filter((m) => m.controls.some((c) => !c.value)).map((m) => m.id).join(', '));
 console.log('with both ends:', machines.filter((m) => m.controls.some((c) => c.ends)).length);

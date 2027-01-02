@@ -63,6 +63,7 @@
   border-top: 1px solid var(--od-rule);
 }
 .od-row--tall { padding-block: clamp(36px, 4.4vw, 64px) clamp(56px, 7vw, 104px); }
+/* The heading before a wide drawing has its own space above, so this only closes it. */
 .od-row--caption { border-top: 0; padding-bottom: clamp(36px, 4.4vw, 64px); }
 .od-title { align-items: end; border-top: 0; padding-block: clamp(28px, 4vw, 56px) 26px; }
 
@@ -89,7 +90,7 @@
 .od .od-cell { display: flex; flex-direction: column; gap: 28px; padding: var(--od-side); border-left: 1px solid var(--od-rule); }
 .od .od-cell:first-child { border-left: 0; }
 .od-cell figcaption { padding-top: 0; }
-.od .od-cells--small .od-cell { padding: var(--od-gap); font-size: 1rem; }
+.od .od-cells--small .od-cell { gap: 14px; padding: var(--od-gap); font-size: 1rem; }
 .od-cell__caption { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 18px; align-items: baseline; }
 .od-cell__caption p { grid-column: 1 / -1; }
 
@@ -122,6 +123,18 @@
 .od-table th:first-child { width: 27%; }
 .od-table td:nth-child(2) { width: 21%; white-space: nowrap; }
 
+/* --- Rounds of drawings --------------------------------------------------- */
+.od-step .od-read, .od-lead { font-family: var(--font-serif); font-size: clamp(1.25rem, 1.55vw, 1.4rem); line-height: 1.5; text-wrap: pretty; }
+.od .od-example { font-size: clamp(1.375rem, 1.9vw, 1.6875rem); line-height: 1.15; letter-spacing: -0.025em; }
+.od-nav a { grid-column: auto; }
+.od .od-nav { display: flex; flex-wrap: wrap; gap: 10px clamp(20px, 2.6vw, 40px); }
+
+.od .od-rounds { columns: 2; column-gap: calc(var(--od-side) * 1.5); padding: 0 var(--od-side) clamp(56px, 7vw, 104px); }
+.od-rounds > li { break-inside: avoid; padding: 12px 0 26px; border-top: 1px solid var(--od-rule); }
+.od .od-rounds h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; align-items: baseline; padding-bottom: 12px; font-size: 1.1875rem; font-weight: 400; letter-spacing: -0.01em; }
+.od-rounds h3 span { font-size: 1rem; letter-spacing: 0; }
+.od-rounds__drawings { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+
 /* A control on a machine's own page: text, then both ends of its range. */
 .od-control { align-items: center; }
 .od .od-control dl > div { display: grid; grid-template-columns: 74px minmax(0, 1fr); padding-block: 3px; }
@@ -143,11 +156,11 @@
 .od-list li a:hover { text-decoration: underline; }
 .od-list .is-faded a { color: #6b655d; }
 
+.od .od-results { margin-top: 26px; }
 .od .od-results + .od-read { padding-top: 26px; }
+.od .od-find { padding-top: 32px; }
 .od .od-results tbody :is(th, td) { padding-block: 16px; }
 .od-results tbody td { white-space: nowrap; font-size: clamp(1.25rem, 1.9vw, 1.6875rem); font-weight: 300; }
-.od-decisions { display: grid; gap: 26px; }
-.od .od-decisions + p { padding-top: 32px; }
 .od-close-up { border-top: 1px solid var(--od-rule); }
 
 /* On /styles/, where the parts sit inside a narrower light page. */
@@ -170,6 +183,10 @@ div.od .od-drawing { max-width: none; }
   /* A wide drawing at phone width is too short to read, so its middle fills a taller frame. */
   .od-wide .od-drawing { aspect-ratio: auto; height: 330px; object-fit: cover; }
   .od-label__value { display: none; }
+  .od-label--bottom b { left: 5px; font-size: 0.875rem; }
+  .od-label--before b { right: 5px; left: auto; }
+  .od .od-rounds { columns: 1; }
+  .od-rounds__drawings { gap: 8px; }
   .od-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .od-list li a { padding: 6px 0; }
 }
