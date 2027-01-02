@@ -1,0 +1,96 @@
+---
+slug: reviewing-designs-made-with-ai
+kind: Essay
+title: "Reviewing designs made with AI"
+summary: "When an AI agent draws the screens, a designer spends the day reviewing, testing and giving reasons. Here's how I did that for thirty synth screens, and the four steps I now follow."
+date: "01 January 2027"
+read: "5 min"
+tag1: "Building with AI"
+tag2: "Design"
+tag3: "Process"
+toc:
+  - id: "review-takes-longer-than-drawing"
+    label: "Review takes longer than drawing"
+  - id: "write-a-reason-for-every-decision"
+    label: "Write a reason for every decision"
+  - id: "let-scripts-check-what-can-be-measured"
+    label: "Let scripts check what can be measured"
+  - id: "use-the-design-before-you-choose"
+    label: "Use the design before you choose"
+  - id: "the-four-steps"
+    label: "The four steps"
+---
+
+On 6 November, I had 150 drawings to review. They were screens for thirty machines on a synthesizer, with five ideas for each machine. An AI agent had drawn all of them.
+
+I've been a designer for a long time. For most of it, I made one version of a screen and adjusted it: two pixels up, a slightly darker grey. That morning I didn't adjust anything. I looked at each set of five, picked one or rejected all five, and wrote down why.
+
+This post covers what I learned from that day, and how I work now.
+
+## Review takes longer than drawing
+
+When one version of a screen takes a day to make, we spend most of our time making it. We also get attached to it, and we keep fixing it when we should start again.
+
+An agent can draw a version in minutes. So now there are five versions, and the slow part is deciding which one is right.
+
+That's harder than it sounds, because all five look finished. The lines are tidy and the contrast is good, even when the idea is wrong. I used to treat a polished drawing as a sign that somebody had thought about it. I can't do that any more.
+
+**When AI makes the drawings, most of the design work is review.** Many of us haven't had much practice at explaining a review, because we used to fix the drawing ourselves.
+
+## Write a reason for every decision
+
+I built [a small server](../../projects/operator-design/) to manage those thirty screens. It has one strict rule: I can't pick a drawing, or reject all five, without typing a reason.
+
+It's mildly annoying, but the reasons turned out to be very useful.
+
+Here are three of the reasons I typed that day:
+
+- **Drill:** be true to the name, an old crank-style hand drill.
+- **Gears:** more literal, focused on the gears themselves.
+- **Spool:** draw a spool.
+
+Each one is a note about one drawing. Together, they showed a problem with my instructions. I had told the agents which layout to use, and I hadn't told them to draw the machine.
+
+So I changed the instructions. Each of the five drawings now starts from a question about the machine, such as what object is in its name, or how it works. Before that change, I picked a drawing from 12 of 27 sets. After it, I picked from 12 of 14.
+
+If I had only rejected the drawings, the agent would have tried again with the same bad instructions. The written reasons told me what to fix.
+
+## Let scripts check what can be measured
+
+Reviewing 150 drawings is tiring, and tired people miss things. So I don't look for anything a script can measure.
+
+A script checks these before I see a drawing:
+
+- Is the text big enough?
+- Is the contrast high enough?
+- Are two of the five drawings almost the same?
+- Does turning each knob change the drawing enough to see?
+
+If a drawing fails, it goes back to the agent. That leaves me with the questions a script can't answer. Is this the right picture for this sound? Can you tell what it is?
+
+I also tested whether an AI reviewer could choose for me. It had ranked every set, so I compared its first choice with mine. We agreed on 9 sets out of 24. Its comments were useful, but I still make the choice.
+
+## Use the design before you choose
+
+A screenshot leaves out everything that moves. It also leaves out the keyboard, the screen reader and the person holding a phone in one hand.
+
+One of the thirty machines is a ceramic bowl that you hit with a mallet. The AI reviewer ranked my choice lower, because the drawing was "the most expected picture" of the five. I picked it because of how it would move: the mallet swings and hits the bowl. But I had to imagine that, because I only had a still picture.
+
+Now all five drawings arrive with working knobs. I turn a knob, and all five change together.
+
+You can do the same with an app. Before you choose a design, tab through it. Turn on VoiceOver. Use it with one hand. A mockup will never show you a missing focus ring.
+
+## The four steps
+
+This is the order I follow now:
+
+1. **Ask.** Say what the design is for and why. Ask for five ideas that differ from each other.
+2. **Check.** Let a script reject anything that fails a measurement.
+3. **Use.** Try the working version, not a picture of it.
+4. **Decide.** Pick one or reject them all, and write down the reason.
+
+Then I use the reasons to write better instructions, and start again at step one.
+
+I still move things by two pixels sometimes, because some things are two pixels off. But most of my design work is now in the instructions and the reasons.
+
+If you work this way too, try writing a reason the next ten times you reject something. Then read all ten together, and see what they have in common.

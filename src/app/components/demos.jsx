@@ -210,7 +210,7 @@ const phasesFor = (routeCount, fileCount, dataFileCount) => [
   {
     label: 'Write entries',
     body: 'One HTML shell per route, at the path it will be served from. Each carries its own data-route and data-base. Still empty inside.',
-    tree: ['index.html', 'about/index.html', 'notes/one-ink/index.html', `…${Math.max(routeCount - 3, 0)} more`],
+    tree: ['index.html', 'about/index.html', 'notes/one-color-for-magpie/index.html', `…${Math.max(routeCount - 3, 0)} more`],
   },
   {
     label: 'Bundle',
@@ -285,12 +285,12 @@ export function LoaderCompare() {
       <pre className="demo__code"><code>{isBrowser
         ? `import.meta.glob('../content/**/*.mdx', { eager: true })
 
-// → { '../content/notes/10-one-ink.mdx': { frontmatter, default } }`
+// → { '../content/notes/10-one-color-for-magpie.mdx': { frontmatter, default } }`
         : `readdirSync(CONTENT, { withFileTypes: true })
   // …then, per file:
   out['../content/' + dir + '/' + file] = { frontmatter, default: null }
 
-// → { '../content/notes/10-one-ink.mdx': { frontmatter, default } }`}</code></pre>
+// → { '../content/notes/10-one-color-for-magpie.mdx': { frontmatter, default } }`}</code></pre>
       <p className="demo__step-body">
         {isBrowser
           ? 'Vite’s glob, compiled MDX modules, used to render every page.'

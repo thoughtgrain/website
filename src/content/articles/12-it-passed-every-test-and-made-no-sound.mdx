@@ -2,73 +2,77 @@
 slug: it-passed-every-test-and-made-no-sound
 kind: Essay
 title: "It passed every test and made no sound"
-summary: "An agent can write the code and the tests that prove it works. Three stories from two music machines about the gap between passing and working, and what to put in it."
+summary: "AI agents can write code and tests quickly, but the tests can miss the same things the code does. Three examples from two music devices, and what I do about it."
 date: "01 January 2027"
-read: "6 min"
+read: "5 min"
 tag1: "Building with AI"
 tag2: "Testing"
 tag3: "Firmware"
 toc:
-  - id: "the-silence"
-    label: "The silence"
-  - id: "tests-know-what-you-knew"
-    label: "Tests know what you knew"
-  - id: "ask-what-would-have-caught-it"
-    label: "Ask what would have caught it"
-  - id: "say-what-you-havent-checked"
-    label: "Say what you haven't checked"
+  - id: "the-simulator-left-out-a-switch"
+    label: "The simulator left out a switch"
+  - id: "code-and-tests-can-share-a-mistake"
+    label: "Code and tests can share a mistake"
+  - id: "make-sure-a-test-can-fail"
+    label: "Make sure a test can fail"
+  - id: "list-what-you-havent-tested"
+    label: "List what you haven't tested"
 ---
 
-In December I put my own firmware on a Polyend Tracker for the first time. It's a looper called [Loopsie](../../projects/loopsie/), and I'd been running it in a simulator for days. Every test passed. The simulator had saved whole recordings to prove it.
+In December, I installed my own firmware on a Polyend Tracker for the first time. Firmware is the software that runs on a device. Mine is called [Loopsie](../../projects/loopsie/), and it turns the Tracker into a looper, which records short pieces of music and repeats them.
 
-It booted. The screen came up.
+I had been running Loopsie in a simulator on my computer for days. Every test passed.
 
-And from every output, nothing. Not quiet. Nothing at all.
+The Tracker started, and the screen came on. There was no sound from any output.
 
-## The silence
+## The simulator left out a switch
 
-The audio hardware on that board keeps its output switched off when it starts, and waits for the firmware to turn it on. Mine never did. It was making music perfectly well, behind a closed door.
+On that Tracker, the audio output is switched off when the device starts. The firmware has to turn it on. Mine didn't.
 
-The simulator couldn't have told me, because it saves the sound just before the door.
+The simulator couldn't show me this. It saves the sound to a file before the point where that switch would be, so it doesn't include the switch at all.
 
-So I opened it, flashed again, and got hiss. I'd sent the audio through a second chip without waking that one up. The build after that made a sound.
+I turned the output on, installed the firmware again, and heard a hiss. I had sent the audio through a second processor without starting it. I fixed that, and the next version played music.
 
-Here's what stuck with me. Neither of those was a mistake in the looper. The looper was fine, and the tests were right to say so. **The bugs were all in the part the tests were standing on.**
+Neither bug was in the looper. **Both were in hardware setup that my simulator left out, so no test could fail.**
 
-## Tests know what you knew
+## Code and tests can share a mistake
 
-When an agent writes your code, it will happily write your tests too. They'll be thorough. They'll be green. And they'll check the same picture of the world that the code was written from.
+If you ask an AI agent to write some code, it will usually write tests too. There will be a lot of them, and they will pass.
 
-If that picture leaves out a switch, the tests leave it out as well. It's like proofreading your own letter: you'll catch the typos, and you'll sail right past the page you forgot to write.
+But the agent writes the code and the tests from the same information. If that information leaves out a switch, the code won't turn the switch on, and no test will check for it.
 
-You can't fix that with more of the same tests. A thousand green checks inside the simulator would have told me a thousand times that the music was lovely.
+More tests of the same kind don't help. I could have run a thousand more in the simulator, and all of them would have passed.
 
-What helps is something from *outside* the picture. Real hardware is the best one. A person who works differently from you is close behind. When you can't have either, you can build a stand-in for the outside that's as rude as the real thing.
+What helps is a check that uses different information. Here are three, starting with the best:
 
-## Ask what would have caught it
+- Run it on the real device.
+- Ask someone who works differently from you to try it.
+- Write a test that copies how the real device misbehaves.
 
-My favourite example of that is a button nobody pressed.
+The next example is the third kind.
 
-[Magpie](../../projects/magpie/), my firmware for the MPC Sample, had a habit of changing screens by itself. Hit a pad hard and you'd land on another page. It looked random, and random bugs invite a patch: ignore that button, add a delay, move on.
+## Make sure a test can fail
 
-The cause turned out to be physical. Hitting a pad shakes the whole panel, and the panel sometimes reports buttons that nobody touched. Two other people building firmware for the same box had found it first and written it down, and their notes are how I found the cause.
+[Magpie](../../projects/magpie/) is my firmware for another device, the Akai MPC Sample. For a while it changed screens by itself. You would hit a pad hard, and a different page would open.
 
-A test that presses buttons politely would never find this. So the fix came with a very impolite one. It plays long random sessions and shakes the panel on purpose: presses that never end, releases with no press, taps too short to be a finger.
+It looked random. With a bug like that, it's tempting to add a delay and hope.
 
-The old build changed screens 1,946 times for no reason, in 360,000 events. The new one got through 2.9 million without doing it once.
+The cause was physical. Hitting a pad shakes the whole panel, and the shaking can make the device report buttons that nobody pressed. Two other people who make firmware for the same device had already found this and written it down. That's how I learned the cause.
 
-That second number is nice. The first one matters more. It means the test can *see* the bug. **A test that has never failed hasn't told you anything yet.**
+A test that presses one button at a time will never find this. I wrote a new test that copies the shaking. It plays long, random sessions and adds false button presses: some that never end, some that are too short to be a finger.
 
-So after every fix, I ask the same question: what would have caught this? Sometimes the answer is a new test. Sometimes it's a line on a list that says "check that it makes a sound at all". Not everything has to be clever.
+I ran it on the old version and the fixed one. The old version changed screens for no reason 1,946 times in 360,000 events. The fixed version didn't do it once in 2.9 million.
 
-## Say what you haven't checked
+The first number is the important one. It shows that the test can find the bug. **If you have never seen a test fail, you don't know whether it works.**
 
-There's one more habit, and it's the cheapest. It's a rule in Loopsie's instructions for agents: never claim a check that wasn't run. "Not tried on a Tracker" is fine to write, and expected.
+So after I fix a bug, I ask what would have caught it. Sometimes the answer is a new test. Sometimes it's a line on a checklist, such as "check that it makes a sound". I have that one now.
 
-It sounds like a rule about manners. It's really about where you look next.
+## List what you haven't tested
 
-An agent's summary of its own work tends to arrive in one tone of voice, and the tone is *done*. What was tested, what was assumed and what was only read all sound the same. Ask for the unchecked part as its own list, and the tone splits in two. Now you can see the gap, and you can go and stand in it.
+Loopsie's instructions for AI agents include this rule: never say a check was done if it wasn't. An agent can write "Not tried on a Tracker", and I expect it to.
 
-Loopsie's list says the processor load has never been measured on the real machine. I have an estimate, from an emulator, to go with it. It says "estimate" everywhere it appears, because I remember the last time something passed every check I had.
+The rule exists because an agent's summary usually sounds certain all the way through. What it tested, what it assumed and what it only read are all described in the same way. If you ask for the untested things as a separate list, you can see what to check next.
 
-It came up beautifully. You just couldn't hear it.
+Loopsie has a list like that. It says I have never measured how hard the processor is working on a real Tracker. I have an estimate from an emulator, and it is labelled "estimate" everywhere it appears.
+
+Next time an agent tells you something works, ask what it hasn't tested. Then test the first thing on that list yourself.

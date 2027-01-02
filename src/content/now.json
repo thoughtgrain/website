@@ -3,19 +3,19 @@
   "items": [
     {
       "label": "Writing",
-      "bodyHtml": "Project pages for <a href=\"../projects/magpie/\">Magpie</a>, <a href=\"../projects/magpie-for-iphone/\">its iPhone app</a> and <a href=\"../projects/loopsie/\">Loopsie</a>, and a few posts about <a href=\"../notes/three-posts-about-building-with-ai/\">building with AI</a>. The <a href=\"../notes/\">notes</a> have the day-to-day version."
+      "bodyHtml": "Project pages for <a href=\"../projects/magpie/\">Magpie</a>, <a href=\"../projects/magpie-for-iphone/\">its iPhone app</a> and <a href=\"../projects/loopsie/\">Loopsie</a>, and a few posts about <a href=\"../notes/three-posts-about-building-with-ai/\">building with AI</a>. The <a href=\"../notes/\">notes</a> cover smaller updates."
     },
     {
       "label": "Building",
-      "bodyHtml": "Magpie, on the MPC Sample and on the phone. Loopsie, for the original Polyend Tracker. Both make a sound, which wasn't true of Loopsie two weeks ago."
+      "bodyHtml": "Magpie, on the MPC Sample and on the phone. Loopsie, for the original Polyend Tracker. Magpie and Loopsie both run on the real devices. The phone app has not been tried on a phone yet."
     },
     {
       "label": "Moss and Air",
-      "bodyHtml": "Slowly designing <a href=\"../notes/a-drum-machine-for-the-sb-01/\">a drum machine of my own</a> to sit next to a Superlative SB-01. Not in a hurry."
+      "bodyHtml": "Designing <a href=\"../notes/a-drum-machine-for-the-sb-01/\">a drum machine of my own</a> to use next to a Superlative SB-01 synth."
     },
     {
-      "label": "Thinking about",
-      "bodyHtml": "How to turn the <a href=\"../projects/operator-design/\">OP-XY screen records</a> into something other people can search and build on."
+      "label": "Planning",
+      "bodyHtml": "A new site section for <a href=\"../projects/operator-design/\">Operator Design</a>, with a searchable list of every screen."
     }
   ]
 }
