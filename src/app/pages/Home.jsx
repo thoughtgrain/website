@@ -47,7 +47,7 @@ export default function Home() {
 
       <section id="notes" className="container section">
         <header className="section__head">
-          <h2 className="section__title">From the notebook</h2>
+          <h2 className="section__title">Recent notes</h2>
           <Link className="btn btn--link" to="/notes/">All notes</Link>
         </header>
         <ul className="note-list">

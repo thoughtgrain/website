@@ -69,7 +69,7 @@ export function About() {
       <section className="container--narrow section">
         <header className="page-header page-header--left">
           <span className="kicker">About</span>
-          <h1 className="about__title">Hello.</h1>
+          <h1 className="about__title">About me</h1>
         </header>
 
         <div className="about__intro">
@@ -111,7 +111,7 @@ export function About() {
       <section className="container section">
         <header className="about__section-head">
           <span className="kicker">Work history</span>
-          <h2 className="section__title">What I’ve done, in reverse.</h2>
+          <h2 className="section__title">Jobs, most recent first</h2>
         </header>
 
         <ol className="cv">
@@ -162,10 +162,9 @@ export function Learning() {
   return (
     <main id="main">
       <div className="container--narrow section">
-        <PageHeader kicker="Learning" title="What I’m chasing.">
+        <PageHeader kicker="Learning" title="What I’m learning">
           <p className="lead">
-            A standing log of what I am trying to get better at, why it feels worth the
-            time, and the resources I keep returning to. Updated quarterly.
+            Skills I’m learning, why I’m learning them, and the resources I use. Updated every three months.
           </p>
         </PageHeader>
 
@@ -201,10 +200,9 @@ export function Gear() {
   return (
     <main id="main">
       <div className="container--narrow section">
-        <PageHeader kicker="Gear" title="The tools, honestly.">
+        <PageHeader kicker="Gear" title="Tools I use">
           <p className="lead">
-            No affiliate links. No carousels. The things I actually use and why, updated
-            when something changes, which is rarely.
+            The hardware and software I use, with a reason for each. There are no affiliate links.
           </p>
         </PageHeader>
 
@@ -235,7 +233,7 @@ export function Colophon() {
       <div className="container--narrow section">
         <PageHeader kicker="Colophon" title="How this site is made.">
           <p className="lead">
-            A personal site has a duty to declare its methods. This one does too.
+            The typefaces, tools and code used to make this site.
           </p>
         </PageHeader>
 

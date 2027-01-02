@@ -79,7 +79,7 @@ export function Apps() {
     <main id="main">
       <div className="container section">
         <header className="page-header page-header--left">
-          <span className="kicker">Making</span>
+          <span className="kicker">Projects</span>
           <h1>Apps</h1>
           <p className="lead">Apps I build. Each page lists the features and the requirements.</p>
         </header>
@@ -107,7 +107,7 @@ export default function Projects({ route }) {
     <main id="main">
       <div className="container section">
         <header className="page-header page-header--left">
-          <span className="kicker">Making</span>
+          <span className="kicker">Projects</span>
           <h1>{category ? category.label : 'All projects'}</h1>
           <p className="lead">
             {category

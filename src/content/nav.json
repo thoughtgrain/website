@@ -5,60 +5,60 @@
       "id": "start",
       "label": "Start",
       "items": [
-        { "label": "Home", "href": "",        "note": "The front porch", "enabled": true },
-        { "label": "Now",  "href": "now/",    "note": "This month",       "enabled": true }
+        { "label": "Home", "href": "",        "note": "Introduction and recent notes", "enabled": true },
+        { "label": "Now",  "href": "now/",    "note": "What I’m doing this month",       "enabled": true }
       ]
     },
     {
       "id": "writing",
       "label": "Writing",
       "items": [
-        { "label": "Notes",   "href": "notes/",   "note": "Fragments",      "enabled": true  },
-        { "label": "Essays",  "href": "essays/",  "note": "The long ones",  "enabled": false },
-        { "label": "Studies", "href": "studies/", "note": "Small evidence", "enabled": false }
+        { "label": "Notes",   "href": "notes/",   "note": "Short posts",      "enabled": true  },
+        { "label": "Essays",  "href": "essays/",  "note": "Long articles",  "enabled": false },
+        { "label": "Studies", "href": "studies/", "note": "Research on one question", "enabled": false }
       ]
     },
     {
       "id": "making",
-      "label": "Making",
+      "label": "Projects",
       "items": [
         { "label": "Apps",          "href": "apps/",                      "note": "Software you can install", "enabled": false },
         { "label": "All projects",  "href": "projects/",                  "note": "Everything I’ve made", "enabled": false },
         { "label": "Code",          "href": "projects/cat/code/",         "note": "Software & libraries", "enabled": false },
         { "label": "Design",        "href": "projects/cat/design/",       "note": "Type, identity, posters", "enabled": false },
-        { "label": "Accessibility", "href": "projects/cat/accessibility/","note": "A11y work & tools",     "enabled": false },
-        { "label": "Hardware",      "href": "projects/cat/hardware/",     "note": "Physical things",       "enabled": false },
-        { "label": "Experiments",   "href": "projects/cat/experiments/",  "note": "Weekend builds",        "enabled": false },
+        { "label": "Accessibility", "href": "projects/cat/accessibility/","note": "Accessibility work and tools",     "enabled": false },
+        { "label": "Hardware",      "href": "projects/cat/hardware/",     "note": "Physical devices",       "enabled": false },
+        { "label": "Experiments",   "href": "projects/cat/experiments/",  "note": "Small prototypes",        "enabled": false },
         { "label": "Moss and Air",  "href": "projects/moss-and-air/",     "note": "Music-producer alias",  "enabled": false }
       ]
     },
     {
       "id": "enjoying",
-      "label": "Enjoying",
+      "label": "Favorites",
       "items": [
-        { "label": "Everything", "href": "enjoying/",  "note": "All of the below, mixed", "enabled": false },
-        { "label": "Reading",    "href": "reading/",   "note": "Currently",               "enabled": false },
-        { "label": "Bookshelf",  "href": "bookshelf/", "note": "Permanent spots",         "enabled": false },
-        { "label": "Music",      "href": "music/",     "note": "Albums that mattered",    "enabled": false },
-        { "label": "Movies",     "href": "movies/",    "note": "A diary",                 "enabled": false },
-        { "label": "Podcasts",   "href": "podcasts/",  "note": "In rotation",             "enabled": false },
-        { "label": "Products",   "href": "products/",  "note": "Things I’m into",         "enabled": false }
+        { "label": "All favorites", "href": "enjoying/",  "note": "Books, music, films and more", "enabled": false },
+        { "label": "Reading",    "href": "reading/",   "note": "Current and upcoming books",               "enabled": false },
+        { "label": "Bookshelf",  "href": "bookshelf/", "note": "Favorite books",         "enabled": false },
+        { "label": "Music",      "href": "music/",     "note": "Favorite albums",    "enabled": false },
+        { "label": "Movies",     "href": "movies/",    "note": "Films I’ve watched",                 "enabled": false },
+        { "label": "Podcasts",   "href": "podcasts/",  "note": "Shows I listen to",             "enabled": false },
+        { "label": "Products",   "href": "products/",  "note": "Products I use",         "enabled": false }
       ]
     },
     {
       "id": "learning",
       "label": "Learning",
       "items": [
-        { "label": "Learning", "href": "learning/", "note": "What I’m chasing", "enabled": false },
-        { "label": "Gear",     "href": "gear/",     "note": "Tools, honestly",  "enabled": false }
+        { "label": "Learning", "href": "learning/", "note": "Skills I’m learning", "enabled": false },
+        { "label": "Gear",     "href": "gear/",     "note": "Tools I use",  "enabled": false }
       ]
     },
     {
       "id": "about",
       "label": "About",
       "items": [
-        { "label": "About",    "href": "about/",    "note": "The long version", "enabled": true },
-        { "label": "Colophon", "href": "colophon/", "note": "Credits",          "enabled": true }
+        { "label": "About",    "href": "about/",    "note": "Work history and contact", "enabled": true },
+        { "label": "Colophon", "href": "colophon/", "note": "How this site is made",          "enabled": true }
       ]
     }
   ],
