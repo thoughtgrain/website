@@ -48,7 +48,7 @@ export default function Home() {
       <section id="notes" className="container section">
         <header className="section__head">
           <h2 className="section__title">Recent notes</h2>
-          <Link className="btn btn--link" to="/notes/">All notes</Link>
+          <Link className="btn btn--link" to="/notes/">More notes</Link>
         </header>
         <ul className="note-list">
           {content.notes.slice(0, RECENT_NOTES).map((n) => (

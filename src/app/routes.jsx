@@ -13,7 +13,7 @@
  */
 
 import Home from './pages/Home';
-import Notes from './pages/Notes';
+import Notes, { NotesArchive } from './pages/Notes';
 import Note from './pages/Note';
 import Writing from './pages/Writing';
 import Article from './pages/Article';
@@ -32,6 +32,7 @@ const ROUTES = [
   [/^\/$/, Home],
 
   [/^\/notes\/$/, Notes],
+  [/^\/notes\/archive\/$/, NotesArchive],
   [/^\/notes\/[^/]+\/$/, Note],
 
   [/^\/(essays|studies)\/$/, Writing],

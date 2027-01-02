@@ -230,7 +230,7 @@ inside the tag is the better way to do it now.
 
 ### 4.3 Notes can be text or image
 
-A note's body is text by default. If the frontmatter has `image:` (and `imageAlt:`), the row renders a `<figure>` instead. If both an `image:` and a body are present, the first body paragraph becomes the caption.
+A note can have one picture. Set `image:` to a file under `src/assets/screens/` without its extension (`"loopsie/pads"`), plus `imageAlt:`, `imageWidth:`, `imageHeight:` and, if it helps, `caption:`. The list shows the picture under the note's first sentence, and the note's own page adds the description and the caption. `/notes/` shows the newest months, and `/notes/archive/` lists every note by title.
 
 Notes are sorted by `date` and `month`, newest first, so a new one goes in with the next free number and lands at the top. Two notes on the same day are ordered by filename, higher number first.
 
@@ -312,7 +312,7 @@ Dark mode overrides the same custom properties under `[data-theme="dark"]`.
 
 ### 8.2 `kit.css` — components
 
-The reusable patterns: `.btn`, `.tag`, `.kicker`, `.input`, `.essay-card`, `.project-tile`, `.note-item`, `.site-nav`, `.site-footer`, `.subscribe-card`, `.reader`. BEM-ish: `.essay-card__title`, `.note-item__figure`. No utility classes.
+The reusable patterns: `.btn`, `.tag`, `.kicker`, `.input`, `.essay-card`, `.project-tile`, `.note-item`, `.site-nav`, `.site-footer`, `.subscribe-card`, `.reader`. BEM-ish: `.essay-card__title`, `.note-item__image`. No utility classes.
 
 ### 8.3 `site.css` — page-specific
 
