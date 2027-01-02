@@ -1,7 +1,7 @@
 ---
 slug: operator-design
 title: "Operator design"
-summary: "An MCP server for designing OP-XY screens with AI agents. This case study covers each change I made to the workflow, what was going wrong before it, and what the records show afterwards."
+summary: "A visual language generator for the OP-XY: an MCP server that AI agents use to draw screens in one consistent style. This case study covers each change I made to the workflow, what was going wrong before it, and what the records show afterwards."
 kind: "Project"
 category: "Design"
 layout: "operator"
@@ -25,13 +25,13 @@ demo: "operator-design-demo"
 
 On the OP-XY, a machine is a synth, an effect, or a player that sends notes to another track. When you select a machine, the screen shows that machine's page. The built-in pages by Teenage Engineering draw the thing you are editing: the drum page draws the drum, and the filter page draws the filter curve. When you turn a knob, part of the drawing moves, and the distance it moves roughly matches how much the sound changed.
 
-A machine ported from a Eurorack module can have no drawing. In that case, its page shows four parameter names and four values in the header, and the rest of the screen is empty. It works. It also looks like a spreadsheet cell in a room full of instruments.
+A machine ported from a Eurorack module can have no drawing. In that case, its page shows four parameter names and four values in the header, and the rest of the screen is empty. It works, but it looks like a spreadsheet next to the built-in pages.
 
 I use the same brief for every screen. Find the one object the sound acts on. Draw it in the device's greys. Make every knob move something visible, in proportion to the change in sound.
 
 <ScreenCells machine="kiln" cells="rest,playing" caption="Kiln models a struck ceramic bowl. The glaze control shortens the ring, and the crack control detunes it. Left: at rest. Right: while a note is playing. The drawing uses eight greys on black." />
 
-An agent draws most of the candidates, and there are thirty screens. Left alone, it reaches for the same few pictures. In the first pass over all thirty machines, 27 of the 150 ideas involved an orbit, a planet or a star chart. Some of that was my fault, because I had put "star atlas" on the list of drawing styles and was then surprised by stars.
+An agent draws most of the candidates, and there are thirty screens. Without specific instructions, it draws the same few subjects. In the first pass over all thirty machines, 27 of the 150 ideas involved an orbit, a planet or a star chart. Some of that was my fault, because I had put "star atlas" on the list of drawing styles and was then surprised by stars.
 
 A style guide was not going to fix that, so I wrote rules that a program can check. Then I changed the rules each time the records showed they were wrong. This page covers what I changed, why, and what happened next.
 
@@ -46,7 +46,7 @@ The device sets fixed limits on contrast, text size, shapes and redraw rate.
 - The device can redraw about twenty nodes per frame before the frame rate drops.
 - Nothing moves at rest. When no note is playing, the screen is a still picture.
 
-I wrote these limits down before I built any tools. Each number links to the line in [open-xy](https://github.com/etcetc000/open-xy)'s documentation that it came from, pinned to a commit. That sounds fussy. It is also how I can tell, months later, which rules come from the device and which ones I made up.
+I wrote these limits down before I built any tools. Each number links to the line in [open-xy](https://github.com/etcetc000/open-xy)'s documentation that it came from, pinned to a commit. It takes longer, but months later I can tell which rules come from the device and which ones I made up.
 
 I documented three more things the same way:
 
@@ -64,15 +64,15 @@ The server reads these documents, runs the checks they describe, and controls ch
 4. **7 November: drawings instead of descriptions.** An agent could stop after writing five ideas. Now a pass can't close until all five are drawn.
 5. **17 November: choose at full size, with working knobs.** I had been choosing from pictures the chat app had resized. This one is too new to measure.
 
-The next sections take these one at a time, starting with the day that made me want them.
+The next sections describe each change, starting with the screen that showed me I needed them.
 
-## Ten rounds on one screen
+## The first screen: ten rounds
 
 Toro was the first machine, a synth with a wavefolder. Its screen took ten rounds in one day, before there was a server.
 
 The rounds went through a star chart of Taurus, a patent drawing of a mechanical bull, a rock painting, five abstract ideas, five visual styles, and then several rounds of bulls. I spent a long time on bulls. The one that shipped is a field of stacked blocks, and it came from round three.
 
-Two things came out of that day. A good idea can be in an early round and get lost under later ones, so every round is now kept and recorded. And hand-drawn animals kept failing on this screen, so the guidelines say to avoid them.
+I learned two things. A good idea can come early and then be forgotten, so the server now saves every round. And hand-drawn animals kept failing on this screen, so the guidelines say to avoid them.
 
 ## Why each pass has five variants
 
@@ -92,9 +92,9 @@ A written rule was not enough, because an agent can follow it loosely and still 
 
 If two variants are too similar, the pass is marked `needs_revision`, and the weaker one is redone with a new direction. The number of variants cannot drop to four.
 
-## Directions from the machine, not from a list
+## Directions based on the machine
 
-This is the change that made the most difference.
+This change improved the results the most.
 
 At first, the server took its directions from a list of layouts that had worked before: a section drawing, a stack in depth, an orbit, a woven field. It paired each one with a drawing style. Every pass had five different drawings, and all the checks passed.
 
@@ -105,7 +105,7 @@ On 6 November I reviewed the first passes for the thirty machines. I rejected mo
 - Spool: "Draw a spool."
 - Beacon: "Try a lighthouse."
 
-The five were different from each other, and none of them was about the machine. The server had been handing out layouts, so it got layouts back. A difference check can't catch that.
+The five were different from each other, and none of them was about the machine. The server had told the agents which layout to use, so they drew layouts. Checking that the five were different could not catch that.
 
 <ScreenPass machine="drill" pass="01-subject" caption="Drill's first pass, with directions taken from the list of layouts. All five passed every check. I rejected all five." />
 
@@ -137,25 +137,25 @@ The change could also go too far. Ants, a player based on ant trails, came back 
 
 A subject pass used to ask for five written candidates. An agent could follow the tools exactly, write five good sentences, and stop.
 
-Sentences are easy to like. A sentence about a bell hanging on a cable leaves out everything that could be wrong with the picture. Since 7 November, every variant must be a finished 480 by 220 frame, and `design_pass_submit` sends back anything else.
+A written description hides problems. A sentence about a bell hanging on a cable does not show whether the drawing is clear. Since 7 November, every variant must be a finished 480 by 220 frame, and `design_pass_submit` sends back anything else.
 
-## Why the server cannot pick
+## Why a person picks
 
 A person selects the variant. The server records which one, who selected it, and why, and it refuses a selection that has no reason.
 
-A reviewing agent does rank the five in its notes, which gave me a way to check whether I could hand the choice over. Across the 24 first and second passes that ended in a pick, its top choice matched mine 9 times.
+A reviewing agent does rank the five in its notes, which gave me a way to check whether the agent could choose for me. Across the 24 first and second passes that ended in a pick, its top choice matched mine 9 times.
 
-Its reasoning was usually good. For Kiln, a struck ceramic bowl, it put a cutaway of the kiln first and called v1 "the most expected picture". That was fair. I picked v1, and the reason on file is that how it interacts is the most interesting piece. The agent was judging a still, and I was thinking about the mallet swinging.
+Its reasoning was usually good. For Kiln, a struck ceramic bowl, it put a cutaway of the kiln first and called v1 "the most expected picture". That was fair. I picked v1, and the reason on file is that how it interacts is the most interesting piece. The agent judged a still picture. I was thinking about how the mallet would move.
 
 <ScreenPass machine="kiln" pass="02-subject" caption="Kiln's second pass. The reviewing agent ranked v3 first. I selected v1 because of how it would move." />
 
 `design_pass_reject` matters as much as selecting. It closes a pass where none of the five worked, and the reason becomes the brief for the next one. Kiln's first pass ended that way.
 
-<ScreenPass machine="kiln" pass="01-subject" caption="Kiln's rejected first pass. All five variants are different directions, and all five passed the linter. None of them is a bowl you would recognise from across the room." />
+<ScreenPass machine="kiln" pass="01-subject" caption="Kiln's rejected first pass. All five variants are different directions, and all five passed the linter. None of them is clearly a bowl." />
 
-## Choosing at full size, with the knobs working
+## Choosing at full size, with working knobs
 
-Until 17 November, I chose from whatever the chat app showed me. It scaled the pictures however it liked. The process said to judge at the device's real size, and the moment when that mattered most was the one I didn't control.
+Until 17 November, I chose from whatever the chat app showed me. It scaled the pictures however it liked. The process said to judge at the device's real size, but I could not do that in the chat app.
 
 The bench is a local page that fixes this. It shows the five variants side by side at actual size, or one at a time in the same spot, where small differences are easier to see. It can also draw them at the panel's real resolution. A laptop screen makes everything look sharper than an OP-XY will.
 
@@ -167,7 +167,7 @@ Only one pass has been through the bench so far, so I can't say yet whether it c
 
 The open-xy guidelines say that a control should be seen as much as it is heard. If a quiet control moves a large part of the drawing, the screen overstates its effect. If a loud control moves only a small mark, the screen understates it.
 
-Each control uses one visual channel: rotation, position, uniform scale, shape, shade or count. I score each control from one to five for how much it changes the sound, and that score sets how far the drawing must move. The minimums are numbers, not vibes:
+Each control uses one visual channel: rotation, position, uniform scale, shape, shade or count. I score each control from one to five for how much it changes the sound, and that score sets how far the drawing must move. Each channel has a minimum:
 
 - Position: 24 pixels
 - Rotation: 30 degrees
@@ -199,7 +199,7 @@ The server is written in Python and uses only the standard library, so there are
 
 That sounds slow, and it is. One proposal, a strip that shows where a close-up sits in the whole sample, took 19 revisions. It also turned up a fault in the process. Each reviewer was given the proposed change cut off at 14,000 characters, so a reviewer could approve a change without having seen all of it. Reviewers now get the full text, or a note that says it was cut.
 
-A compact profile has sixteen tools with short descriptions, so it fits in the context window of a small local model. Screens are grey by default. A person can turn on colour in a config file. An agent cannot, however nicely it asks. Red is always refused, because the device uses it to show recording.
+A compact profile has sixteen tools with short descriptions, so it fits in the context window of a small local model. Screens are grey by default. A person can turn on colour in a config file. An agent cannot. Red is always refused, because the device uses it to show recording.
 
 ## Demonstration
 
@@ -211,6 +211,6 @@ A compact profile has sixteen tools with short descriptions, so it fits in the c
 
 ## Pending work
 
-Some checks need a physical OP-XY and are marked as pending: how the actual font measures, how the device draws the thinnest lines, and how the motion looks in use. The next step is to photograph an OP-XY beside each contact sheet. After that, I will add the first audited screens to the library.
+I will add the first audited screens to the library.
 
 The repo can hold more modules, such as sequencing workflows, preset design and sound-design notes. It currently has one module, one process and one server.

@@ -31,7 +31,7 @@ Use the buttons to compare the stock page with the custom screen.
 
 <StockOrScreen />
 
-For <Name />, the brief names that object in one sentence: <Field name="subject" />. If I cannot write that sentence, the machine keeps the stock page and the process stops here. That sounds like giving up. It's the opposite: a screen that can't name its subject is worse than no screen.
+For <Name />, the brief names that object in one sentence: <Field name="subject" />. If I cannot write that sentence, the machine keeps the stock page and the process stops here. A stock page is clearer than a drawing with no clear subject.
 
 ## Describe the sound and the controls
 
@@ -39,13 +39,13 @@ Before any drawing, the brief records what the machine is, what it sounds like, 
 
 <Intake />
 
-This is the paperwork step, and I've learned not to skip it. Every later step uses this record. The drawing must represent this sound, and the controls it shows must match the machine's controls.
+Every later step uses this record. The drawing must represent this sound, and the controls it shows must match the machine's controls.
 
 <Reached when="scores">
 
 ## Score how much each control changes the sound
 
-This is the step that surprises people, because it's about listening, not looking. Each control gets a score from one to five for how much it changes the sound across its full range.
+This step is about sound, not pictures. Each control gets a score from one to five for how much it changes the sound across its full range.
 
 The score sets how far that control must move something on the screen. A control that barely changes the sound gets a small movement. A control that changes it a lot gets a large one.
 
@@ -93,7 +93,7 @@ In a frames pass, the server compares pixels. Any two rest frames must differ on
 
 <Uniqueness pass="first" />
 
-If a pair fails, the pass is marked `needs_revision`, and the weaker drawing must be redone with a new direction. The number of designs stays at five. Never four.
+If a pair fails, the pass is marked `needs_revision`, and the weaker drawing must be redone with a new direction. The number of designs always stays at five.
 
 ## Record the decision
 
@@ -159,7 +159,7 @@ The reviewer ranked <Field name="rankTop" /> first. I selected <Field name="pick
 
 <Reached when="agreed">
 
-The reviewer and I chose the same design, <Field name="pick" />: “<Field name="pickReason" />.” That happens, and it's nice when it does. It still doesn't make the ranking a decision.
+The reviewer and I chose the same design, <Field name="pick" />: “<Field name="pickReason" />.” I still have to record the decision myself.
 
 </Reached>
 
@@ -215,7 +215,7 @@ The contact sheet shows every frame together. A person uses it to check that the
 
 ## Compare the drawing with a reference
 
-A drawing can pass every automated check and still look like clip art. Before review, the rest frame is placed beside a reference at 1:1 and checked against three blunt questions. Is every element in the same drawing language? Is exactly one element the brightest? Does anything look like an icon?
+A drawing can pass every automated check and still look like clip art. Before review, the rest frame is placed beside a reference at 1:1 and checked with three questions. Is every element in the same drawing language? Is exactly one element the brightest? Does anything look like an icon?
 
 <BeforeAfter />
 
@@ -247,6 +247,6 @@ The server reports which steps are finished for <Name />.
 
 <Status />
 
-Some pending items are work I still have to do. Others need a physical OP-XY, such as measuring the actual font and checking the motion in use. The record marks those items as pending instead of estimating them.
+Unfinished steps are marked as pending.
 
 [The case study](/projects/operator-design/) explains why the server works this way. The code, the process documents and every record used on this page are [on GitHub](https://github.com/thoughtgrain/operator-design).
