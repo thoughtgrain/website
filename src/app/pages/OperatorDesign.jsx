@@ -41,7 +41,8 @@ const API_FILES = [
   ['machines/drill.json', 'Everything about one machine. Change “drill” to any id in the list'],
   ['passes.json', 'Every round of five drawings, with what I decided and why'],
   ['search.json', 'A search index for the machines, rounds and rules'],
-  ['guidelines.json', 'The written rules for drawing a screen'],
+  ['guides/protocol.md', 'The steps for drawing a screen, as plain text. The other guides are beside it'],
+  ['guidelines.json', 'All the written rules, split by heading'],
   ['patterns.json', 'Types of drawing, and when to use each one'],
 ];
 const API_EXAMPLE = `const api = '${API}';
@@ -209,6 +210,12 @@ export function OperatorDesign() {
                 {API_FILES.map(([file, text]) => <tr key={file}><th scope="row"><a href={API + file}>{file.split('/').map((part, i) => <Fragment key={part}>{i > 0 && <>/<wbr /></>}{part}</Fragment>)}</a></th><td>{text}</td></tr>)}
               </tbody>
             </table>
+          </div>
+        </Row>
+        <Row>
+          <h3 className="od-c5">For AI agents</h3>
+          <div className="od-c6 od-end">
+            <p>Give your agent <a href={`${API.replace('v1/', '')}llms.txt`}>llms.txt</a>. It explains how to find a screen, how to draw a new one by the same rules, and when to stop and ask you.</p>
           </div>
         </Row>
         <Row className="od-row--last">
